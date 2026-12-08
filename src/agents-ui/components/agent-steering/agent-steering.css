@@ -1,0 +1,145 @@
+/* Agent Steering – palette, step icons, connector, shimmer, note landing and the queue bar.
+   Every selector is scoped under .aui-agent-steering. */
+.aui-agent-steering {
+  --st-title: rgb(0, 0, 0);
+  --st-strong: rgba(0, 0, 0, 0.88);
+  --st-sub: rgba(0, 0, 0, 0.61);
+  --st-mute: rgba(0, 0, 0, 0.45);
+  --st-faint: rgba(0, 0, 0, 0.27);
+  --st-surface: rgb(255, 255, 255);
+  --st-line: rgba(0, 0, 0, 0.06);
+  --st-rail: rgba(0, 0, 0, 0.15);
+  --st-soft: rgba(0, 0, 0, 0.03);
+  --st-soft-ring: rgba(0, 0, 0, 0.06);
+  --st-focus-ring: rgba(0, 0, 0, 0.15);
+  --st-count: rgba(0, 0, 0, 0.06);
+  --st-icon: rgba(0, 0, 0, 0.447);
+  --st-send: rgba(0, 0, 0, 0.88);
+  --st-send-ink: rgb(252, 252, 252);
+  --st-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.06), 0 1px 1px -1px rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --st-accent: rgba(0, 96, 226, 0.765);
+  --st-accent-soft: rgba(0, 96, 226, 0.09);
+  --st-accent-ring: rgba(0, 96, 226, 0.34);
+  --st-done: rgb(48, 164, 108);
+  --st-paused: rgb(230, 150, 20);
+  --st-outline: rgba(77, 141, 255, 0.8);
+  --st-ease: cubic-bezier(0.32, 0.72, 0.24, 1);
+  color: var(--st-strong);
+  font-feature-settings: normal;
+}
+:where(.dark, [data-theme=dark]) .aui-agent-steering,
+.aui-agent-steering:where(.dark, [data-theme=dark]) {
+  --st-title: rgb(255, 255, 255);
+  --st-strong: rgba(255, 255, 255, 0.9);
+  --st-sub: rgba(255, 255, 255, 0.62);
+  --st-mute: rgba(255, 255, 255, 0.45);
+  --st-faint: rgba(255, 255, 255, 0.28);
+  --st-surface: rgb(28, 28, 31);
+  --st-line: rgba(255, 255, 255, 0.08);
+  --st-rail: rgba(255, 255, 255, 0.15);
+  --st-soft: rgba(255, 255, 255, 0.04);
+  --st-soft-ring: rgba(255, 255, 255, 0.08);
+  --st-focus-ring: rgba(255, 255, 255, 0.16);
+  --st-count: rgba(255, 255, 255, 0.08);
+  --st-icon: rgba(255, 255, 255, 0.5);
+  --st-send: rgba(255, 255, 255, 0.92);
+  --st-send-ink: rgb(20, 20, 22);
+  --st-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.4);
+  --st-accent: rgb(79, 176, 254);
+  --st-accent-soft: rgba(79, 176, 254, 0.12);
+  --st-accent-ring: rgba(79, 176, 254, 0.45);
+  --st-done: rgb(95, 200, 138);
+  --st-paused: rgb(255, 178, 36);
+}
+
+/* status dot in the header: a ring that breathes out while running */
+.aui-agent-steering .st-pulse::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: inherit;
+  opacity: 0;
+}
+.aui-agent-steering[data-status=running] .st-pulse::after {
+  animation: aui-agent-steering-pulse 1.6s ease-out infinite;
+}
+@keyframes aui-agent-steering-pulse {
+  from { transform: scale(0.6); opacity: 0.45; }
+  to { transform: scale(1.8); opacity: 0; }
+}
+
+/* the thin rail that runs down from the active step icon, past its notes */
+.aui-agent-steering .st-step[data-status=active]:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 7.5px;
+  top: 25px;
+  bottom: -3px;
+  width: 0.5px;
+  background: var(--st-rail);
+}
+
+.aui-agent-steering .st-icon[data-status=done] {
+  animation: aui-agent-steering-pop 0.36s var(--st-ease);
+}
+@keyframes aui-agent-steering-pop {
+  from { transform: scale(0.6); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+.aui-agent-steering .st-spin {
+  animation: aui-agent-steering-spin 0.9s linear infinite;
+}
+.aui-agent-steering[data-status=paused] .st-spin { animation-play-state: paused; }
+@keyframes aui-agent-steering-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* the active step's title shimmers while the run is going */
+.aui-agent-steering[data-status=running] .st-step[data-status=active] .st-step-title {
+  color: transparent;
+  background-image: linear-gradient(90deg, var(--st-strong) 0%, var(--st-strong) 40%, var(--st-faint) 50%, var(--st-strong) 60%, var(--st-strong) 100%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: aui-agent-steering-shimmer 2.2s linear infinite;
+}
+@keyframes aui-agent-steering-shimmer {
+  from { background-position-x: 100%; }
+  to { background-position-x: 0; }
+}
+
+/* a note that just reached its step lights up, then settles */
+.aui-agent-steering .st-note[data-fresh] {
+  animation: aui-agent-steering-land 1.4s ease;
+}
+@keyframes aui-agent-steering-land {
+  0%, 30% { background-color: var(--st-accent-soft); box-shadow: inset 0 0 0 0.5px var(--st-accent-ring); }
+  100% { background-color: var(--st-soft); box-shadow: inset 0 0 0 0.5px var(--st-soft-ring); }
+}
+
+/* accent bar on the left edge of a queued note */
+.aui-agent-steering .st-chip::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  border-radius: 0 2px 2px 0;
+  background: var(--st-accent);
+}
+
+.aui-agent-steering textarea::placeholder { color: var(--st-mute); opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .aui-agent-steering .st-pulse::after,
+  .aui-agent-steering .st-spin,
+  .aui-agent-steering .st-icon,
+  .aui-agent-steering .st-note { animation: none !important; }
+  .aui-agent-steering[data-status=running] .st-step[data-status=active] .st-step-title {
+    animation: none;
+    background: none;
+    color: var(--st-strong);
+  }
+}

@@ -1,0 +1,306 @@
+/* Agent Queue – everything Tailwind can't express. Scoped under .aui-agent-queue. */
+
+.aui-agent-queue {
+  --aq-ease: cubic-bezier(0.32, 0.72, 0.24, 1);
+  --aq-card: #ffffff;
+  --aq-strong: #000000;
+  --aq-ink: rgba(0, 0, 0, 0.88);
+  --aq-text: rgba(0, 0, 0, 0.61);
+  --aq-muted: rgba(0, 0, 0, 0.45);
+  --aq-faint: rgba(0, 0, 0, 0.27);
+  --aq-line: rgba(0, 0, 0, 0.06);
+  --aq-wash: rgba(0, 0, 0, 0.02);
+  --aq-fill: rgba(0, 0, 0, 0.06);
+  --aq-hover: rgba(0, 0, 0, 0.04);
+  --aq-grid: rgba(0, 0, 0, 0.06);
+  --aq-grid-base: rgba(0, 0, 0, 0.1);
+  --aq-icon: rgba(0, 0, 0, 0.447);
+  --aq-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.06), 0 1px 1px -1px rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --aq-lift: 0 0 0 0.5px rgba(0, 0, 0, 0.08), 0 1px 2px 0 rgba(0, 0, 0, 0.06), 0 2px 6px -3px rgba(0, 0, 0, 0.08);
+  --aq-pop: 0 0 0 0.5px rgba(0, 0, 0, 0.08), 0 12px 28px -10px rgba(0, 0, 0, 0.18), 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --aq-accent: rgba(0, 96, 226, 0.765);
+  --aq-focus: rgba(0, 96, 226, 0.7);
+  --aq-brand-bg: rgba(0, 143, 245, 0.098);
+  --aq-brand-fg: rgba(0, 109, 203, 0.95);
+  --aq-warn: #e6c24d;
+  --aq-warn-bg: rgba(255, 156, 0, 0.16);
+  --aq-warn-fg: #b25e00;
+  --aq-warn-edge: color-mix(in srgb, #f28a2e 36%, transparent);
+  --aq-ok-bg: rgba(0, 164, 51, 0.098);
+  --aq-ok-fg: rgba(0, 125, 46, 0.88);
+  --aq-ok-edge: color-mix(in srgb, #5fc88a 30%, transparent);
+  --aq-error-bg: rgba(245, 43, 0, 0.094);
+  --aq-error-ink: rgba(215, 36, 0, 0.855);
+  --aq-error-edge: color-mix(in srgb, #f04438 34%, transparent);
+  --aq-llm-bg: color-mix(in srgb, #a651f0 10%, transparent);
+  --aq-llm-edge: color-mix(in srgb, #a651f0 30%, transparent);
+  --aq-llm-ink: #8a35d6;
+  --aq-llm-sq: color-mix(in srgb, #a651f0 22%, transparent);
+  --aq-tool-bg: color-mix(in srgb, #14b3f0 8.5%, transparent);
+  --aq-tool-edge: color-mix(in srgb, #14b3f0 28%, transparent);
+  --aq-tool-ink: #08658c;
+  --aq-tool-sq: color-mix(in srgb, #14b3f0 20%, transparent);
+  --aq-agent-bg: rgba(0, 0, 0, 0.045);
+  --aq-agent-edge: rgba(0, 0, 0, 0.1);
+  --aq-agent-ink: rgba(0, 0, 0, 0.61);
+  --aq-agent-sq: rgba(0, 0, 0, 0.1);
+  --aq-human-bg: rgba(0, 96, 226, 0.08);
+  --aq-human-edge: rgba(0, 96, 226, 0.26);
+  --aq-human-ink: #0070d6;
+  --aq-human-sq: rgba(0, 96, 226, 0.18);
+  --aq-depth: color-mix(in srgb, #a651f0 90%, transparent);
+  --aq-depth-fill: color-mix(in srgb, #a651f0 14%, transparent);
+  --aq-depth-fade: color-mix(in srgb, #a651f0 0%, transparent);
+
+  background: var(--aq-card);
+  box-shadow: var(--aq-shadow);
+  color: var(--aq-ink);
+}
+:where(.dark, [data-theme=dark]) .aui-agent-queue, .aui-agent-queue:where(.dark, [data-theme=dark]) {
+  --aq-card: #1c1c1f;
+  --aq-strong: #ffffff;
+  --aq-ink: rgba(255, 255, 255, 0.9);
+  --aq-text: rgba(255, 255, 255, 0.62);
+  --aq-muted: rgba(255, 255, 255, 0.45);
+  --aq-faint: rgba(255, 255, 255, 0.28);
+  --aq-line: rgba(255, 255, 255, 0.08);
+  --aq-wash: rgba(255, 255, 255, 0.024);
+  --aq-fill: rgba(255, 255, 255, 0.08);
+  --aq-hover: rgba(255, 255, 255, 0.06);
+  --aq-grid: rgba(255, 255, 255, 0.08);
+  --aq-grid-base: rgba(255, 255, 255, 0.12);
+  --aq-icon: rgba(255, 255, 255, 0.55);
+  --aq-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.4);
+  --aq-lift: 0 0 0 0.5px rgba(255, 255, 255, 0.12), 0 1px 2px 0 rgba(0, 0, 0, 0.4), 0 2px 6px -3px rgba(0, 0, 0, 0.5);
+  --aq-pop: 0 0 0 0.5px rgba(255, 255, 255, 0.12), 0 12px 28px -10px rgba(0, 0, 0, 0.6);
+  --aq-accent: #4fb0fe;
+  --aq-focus: rgba(77, 141, 255, 0.8);
+  --aq-brand-bg: rgba(0, 119, 255, 0.227);
+  --aq-brand-fg: #70b8ff;
+  --aq-warn: #ffb35c;
+  --aq-warn-bg: rgba(251, 106, 0, 0.145);
+  --aq-warn-fg: #ffb35c;
+  --aq-warn-edge: color-mix(in srgb, #f2a15c 36%, transparent);
+  --aq-ok-bg: rgba(0, 240, 74, 0.12);
+  --aq-ok-fg: #5fc88a;
+  --aq-ok-edge: color-mix(in srgb, #7dcf9f 36%, transparent);
+  --aq-error-bg: rgba(255, 53, 35, 0.17);
+  --aq-error-ink: #ff8a7a;
+  --aq-error-edge: color-mix(in srgb, #ff6b5f 40%, transparent);
+  --aq-llm-bg: color-mix(in srgb, #b98af0 16%, transparent);
+  --aq-llm-edge: color-mix(in srgb, #b98af0 38%, transparent);
+  --aq-llm-ink: #d1b3f5;
+  --aq-llm-sq: color-mix(in srgb, #b98af0 34%, transparent);
+  --aq-tool-bg: color-mix(in srgb, #5cc6ee 13%, transparent);
+  --aq-tool-edge: color-mix(in srgb, #5cc6ee 34%, transparent);
+  --aq-tool-ink: #5cc6ee;
+  --aq-tool-sq: color-mix(in srgb, #5cc6ee 30%, transparent);
+  --aq-agent-bg: rgba(255, 255, 255, 0.07);
+  --aq-agent-edge: rgba(255, 255, 255, 0.14);
+  --aq-agent-ink: rgba(255, 255, 255, 0.7);
+  --aq-agent-sq: rgba(255, 255, 255, 0.14);
+  --aq-human-bg: color-mix(in srgb, #4fb0fe 14%, transparent);
+  --aq-human-edge: color-mix(in srgb, #4fb0fe 36%, transparent);
+  --aq-human-ink: #4fb0fe;
+  --aq-human-sq: color-mix(in srgb, #4fb0fe 30%, transparent);
+  --aq-depth: color-mix(in srgb, #b98af0 95%, transparent);
+  --aq-depth-fill: color-mix(in srgb, #b98af0 22%, transparent);
+  --aq-depth-fade: color-mix(in srgb, #b98af0 0%, transparent);
+}
+
+/* kind tints, picked per element */
+.aui-agent-queue [data-kind=llm] { --k-bg: var(--aq-llm-bg); --k-edge: var(--aq-llm-edge); --k-ink: var(--aq-llm-ink); --k-sq: var(--aq-llm-sq); }
+.aui-agent-queue [data-kind=tool] { --k-bg: var(--aq-tool-bg); --k-edge: var(--aq-tool-edge); --k-ink: var(--aq-tool-ink); --k-sq: var(--aq-tool-sq); }
+.aui-agent-queue [data-kind=agent] { --k-bg: var(--aq-agent-bg); --k-edge: var(--aq-agent-edge); --k-ink: var(--aq-agent-ink); --k-sq: var(--aq-agent-sq); }
+.aui-agent-queue [data-kind=human] { --k-bg: var(--aq-human-bg); --k-edge: var(--aq-human-edge); --k-ink: var(--aq-human-ink); --k-sq: var(--aq-human-sq); }
+
+.aui-agent-queue :focus-visible { outline: 2px solid var(--aq-focus); outline-offset: 2px; }
+
+.aui-agent-queue .aui-aq__label {
+  color: var(--aq-muted); font-size: 10px; line-height: 16px; font-weight: 500; letter-spacing: 0.5px; text-transform: uppercase;
+  overflow: hidden; white-space: nowrap;
+}
+.aui-agent-queue .aui-aq__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; color: var(--aq-text); }
+.aui-agent-queue .aui-aq__num { font-variant-numeric: tabular-nums; }
+
+/* ---------------------------------------------------------------- header */
+.aui-agent-queue .aui-aq__head { border-bottom: 0.5px solid var(--aq-line); }
+.aui-agent-queue .aui-aq__mark { color: var(--aq-accent); }
+.aui-agent-queue .aui-aq__title { color: var(--aq-strong); }
+.aui-agent-queue .aui-aq__name { color: var(--aq-muted); }
+.aui-agent-queue .aui-aq__pill { background: var(--aq-fill); color: var(--aq-text); white-space: nowrap; flex-shrink: 0; }
+.aui-agent-queue .aui-aq__pill[data-status=live], .aui-agent-queue .aui-aq__pill[data-status=running] { background: var(--aq-brand-bg); color: var(--aq-brand-fg); }
+.aui-agent-queue .aui-aq__pill[data-status=limited] { background: var(--aq-warn-bg); color: var(--aq-warn-fg); }
+.aui-agent-queue .aui-aq__pill[data-status=done] { background: var(--aq-ok-bg); color: var(--aq-ok-fg); }
+.aui-agent-queue .aui-aq__pill[data-status=failed] { background: var(--aq-error-bg); color: var(--aq-error-ink); }
+.aui-agent-queue .aui-aq__pulse { width: 6px; height: 6px; border-radius: 50%; background: currentColor; animation: aui-aq-pulse 1.4s ease-in-out infinite; }
+
+.aui-agent-queue .aui-aq__btn {
+  background: var(--aq-card); color: var(--aq-strong); box-shadow: var(--aq-shadow);
+  transition: background-color 0.14s ease;
+}
+.aui-agent-queue .aui-aq__btn:hover { background: color-mix(in srgb, var(--aq-card), var(--aq-strong) 4%); color: var(--aq-strong); }
+.aui-agent-queue .aui-aq__btn .aui-aq__btn-icon { color: var(--aq-icon); }
+.aui-agent-queue .aui-aq__btn[aria-pressed=true] { background: var(--aq-wash); color: var(--aq-brand-fg); }
+.aui-agent-queue .aui-aq__btn[data-kind=danger], .aui-agent-queue .aui-aq__btn[data-kind=danger] .aui-aq__btn-icon { color: var(--aq-error-ink); }
+.aui-agent-queue .aui-aq__stepper { background: var(--aq-card); box-shadow: var(--aq-shadow); }
+.aui-agent-queue .aui-aq__stepper-value { color: var(--aq-strong); font-variant-numeric: tabular-nums; }
+.aui-agent-queue .aui-aq__step, .aui-agent-queue .aui-aq__close { color: var(--aq-icon); transition: background-color 0.14s ease, color 0.14s ease; }
+.aui-agent-queue .aui-aq__step:hover, .aui-agent-queue .aui-aq__close:hover { background: var(--aq-hover); color: var(--aq-strong); }
+
+/* ---------------------------------------------------------------- numbers */
+.aui-agent-queue .aui-aq__stats { border-bottom: 0.5px solid var(--aq-line); }
+.aui-agent-queue .aui-aq__stat + .aui-aq__stat { border-left: 0.5px solid var(--aq-line); }
+.aui-agent-queue .aui-aq__dd { overflow: hidden; transition: color 0.24s ease; white-space: nowrap; line-height: 24px; }
+.aui-agent-queue .aui-aq__big { color: var(--aq-ink); font-size: 15px; line-height: 24px; font-weight: 500; transition: color 0.24s ease; }
+.aui-agent-queue .aui-aq__of { color: var(--aq-muted); font-size: 13px; line-height: 24px; font-weight: 500; }
+.aui-agent-queue .aui-aq__stat[data-warn] .aui-aq__big { color: var(--aq-warn-fg); }
+
+/* ---------------------------------------------------------------- flow */
+.aui-agent-queue .aui-aq__flow { border-bottom: 0.5px solid var(--aq-line); transition: height 0.36s var(--aq-ease); }
+.aui-agent-queue .aui-aq__head-count { color: var(--aq-ink); font-size: 12px; line-height: 16px; font-weight: 500; }
+.aui-agent-queue .aui-aq__empty { color: var(--aq-muted); font-size: 12px; line-height: 16px; pointer-events: none; animation: aui-aq-fade 0.3s var(--aq-ease); }
+.aui-agent-queue .aui-aq__well {
+  background: var(--aq-wash); border-radius: 6px; box-shadow: inset 0 0 0 0.5px var(--aq-line);
+  opacity: 0; transition: opacity 0.3s var(--aq-ease);
+}
+.aui-agent-queue .aui-aq__well[data-on] { opacity: 1; }
+
+.aui-agent-queue .aui-aq__slot {
+  background: var(--aq-wash); border-radius: 8px; box-shadow: inset 0 0 0 0.5px var(--aq-line);
+  transition: translate 0.56s var(--aq-ease), width 0.56s var(--aq-ease), background-color 0.3s ease, box-shadow 0.3s ease;
+  animation: aui-aq-slot 0.42s var(--aq-ease);
+}
+.aui-agent-queue .aui-aq__logo { background: var(--aq-card); box-shadow: var(--aq-shadow); color: var(--aq-strong); }
+.aui-agent-queue .aui-aq__logo svg { width: 14px; height: 14px; }
+.aui-agent-queue .aui-aq__who-name { color: var(--aq-strong); font-size: 13px; line-height: 16px; font-weight: 500; }
+.aui-agent-queue .aui-aq__who-detail { color: var(--aq-muted); font-size: 12px; line-height: 16px; }
+.aui-agent-queue .aui-aq__rail {
+  border-radius: 6px; box-shadow: inset 0 0 0 0.5px var(--aq-line);
+  background-image: repeating-linear-gradient(-45deg, transparent 0 6px, var(--aq-wash) 6px 6.5px);
+}
+.aui-agent-queue .aui-aq__rail-text { color: var(--aq-faint); font-size: 12px; line-height: 16px; }
+
+.aui-agent-queue .aui-aq__bin { background: var(--aq-wash); border-radius: 8px; box-shadow: inset 0 0 0 0.5px var(--aq-line); transition: translate 0.56s var(--aq-ease), height 0.36s var(--aq-ease), width 0.36s var(--aq-ease); }
+.aui-agent-queue .aui-aq__bin-icon { background: var(--aq-ok-bg); color: var(--aq-ok-fg); }
+.aui-agent-queue .aui-aq__bin[data-kind=failed] .aui-aq__bin-icon { background: var(--aq-error-bg); color: var(--aq-error-ink); }
+.aui-agent-queue .aui-aq__bin-count { color: var(--aq-strong); font-size: 20px; line-height: 28px; font-weight: 500; letter-spacing: -0.2px; transition: top 0.36s var(--aq-ease); }
+.aui-agent-queue .aui-aq__bin[data-kind=failed] .aui-aq__bin-count { color: var(--aq-error-ink); }
+.aui-agent-queue .aui-aq__bin-hit { box-shadow: 0 0 0 1px var(--aq-ok-fg); opacity: 0; pointer-events: none; }
+.aui-agent-queue .aui-aq__bin[data-kind=failed] .aui-aq__bin-hit { box-shadow: 0 0 0 1px var(--aq-error-ink); }
+.aui-agent-queue .aui-aq__bin-hit[data-on] { animation: aui-aq-hit 0.7s ease-out 0.38s 1 both; }
+
+/* ---------------------------------------------------------------- jobs */
+.aui-agent-queue .aui-aq__job {
+  display: block; padding: 0; border: 0; cursor: pointer; text-align: left; font: inherit;
+  background: var(--aq-card); border-radius: 6px; box-shadow: var(--aq-shadow); overflow: hidden;
+  transition:
+    translate 0.56s var(--aq-ease), width 0.56s var(--aq-ease), height 0.56s var(--aq-ease), border-radius 0.56s var(--aq-ease),
+    background-color 0.32s var(--aq-ease), box-shadow 0.32s var(--aq-ease), opacity 0.24s var(--aq-ease);
+}
+.aui-agent-queue .aui-aq__job[data-new] { animation: aui-aq-drop 0.52s var(--aq-ease); }
+.aui-agent-queue .aui-aq__job[data-shape=chip] { box-shadow: var(--aq-lift); }
+.aui-agent-queue .aui-aq__job[data-shape=chip]:hover { background: color-mix(in srgb, var(--aq-card), var(--aq-strong) 3%); }
+.aui-agent-queue .aui-aq__job[data-shape=square] { border-radius: 3px; background: var(--k-sq); box-shadow: none; }
+.aui-agent-queue .aui-aq__job[data-shape=gone] { opacity: 0; border-radius: 3px; box-shadow: none; pointer-events: none; }
+.aui-agent-queue .aui-aq__job[aria-expanded=true] { box-shadow: var(--aq-lift), 0 0 0 1.5px var(--k-edge); }
+
+.aui-agent-queue .aui-aq__fill {
+  border-radius: 6px; background: var(--k-bg); box-shadow: inset 0 0 0 0.5px var(--k-edge);
+  clip-path: inset(0 calc((1 - var(--p, 0)) * 100%) 0 0 round 6px);
+  transition: clip-path 0.26s linear, opacity 0.3s var(--aq-ease), background-color 0.3s ease, box-shadow 0.3s ease;
+  overflow: hidden;
+}
+.aui-agent-queue .aui-aq__job[data-shape=chip] .aui-aq__fill,
+.aui-agent-queue .aui-aq__job[data-shape=square] .aui-aq__fill { opacity: 0; }
+.aui-agent-queue .aui-aq__job[data-status=running] .aui-aq__fill { animation: aui-aq-grow 0.56s var(--aq-ease); }
+.aui-agent-queue .aui-aq__job[data-status=running] .aui-aq__fill::before {
+  content: ""; position: absolute; inset: 0; opacity: 0.7;
+  background: linear-gradient(90deg, transparent, var(--aq-card), transparent) no-repeat;
+  background-size: 60px 100%;
+  animation: aui-aq-sweep 1.5s linear infinite;
+}
+.aui-agent-queue .aui-aq__job[data-status=running] .aui-aq__fill::after,
+.aui-agent-queue .aui-aq__job[data-status=done][data-shape=bar] .aui-aq__fill::after {
+  content: ""; position: absolute; top: 0; bottom: 0; width: 28px;
+  left: calc(var(--p, 0) * 100% - 28px);
+  background: linear-gradient(90deg, transparent, var(--k-edge));
+  animation: aui-aq-glow 1.1s ease-in-out infinite alternate;
+  transition: left 0.26s linear;
+}
+.aui-agent-queue .aui-aq__job[data-halted] .aui-aq__fill { opacity: 0.55; }
+.aui-agent-queue .aui-aq__job[data-halted] .aui-aq__fill::before,
+.aui-agent-queue .aui-aq__job[data-halted] .aui-aq__fill::after { animation-play-state: paused; }
+.aui-agent-queue .aui-aq__job[data-status=done] { --k-bg: var(--aq-ok-bg); --k-edge: var(--aq-ok-edge); }
+.aui-agent-queue .aui-aq__job[data-status=failed] { --k-bg: var(--aq-error-bg); --k-edge: var(--aq-error-edge); }
+.aui-agent-queue .aui-aq__job[data-status=failed][data-shape=bar] { animation: aui-aq-shake 0.42s ease-in-out; }
+
+.aui-agent-queue .aui-aq__job-in { transition: opacity 0.2s ease 0.16s; }
+.aui-agent-queue .aui-aq__job[data-shape=square] .aui-aq__job-in,
+.aui-agent-queue .aui-aq__job[data-shape=gone] .aui-aq__job-in { opacity: 0; transition: opacity 0.12s ease; }
+.aui-agent-queue .aui-aq__job-icon { background: var(--k-bg); color: var(--k-ink); }
+.aui-agent-queue .aui-aq__job-icon[data-logo] { background: var(--aq-card); box-shadow: var(--aq-shadow); color: var(--aq-strong); }
+.aui-agent-queue .aui-aq__job-icon svg { width: 11px; height: 11px; }
+.aui-agent-queue .aui-aq__job-name { color: var(--aq-ink); font-size: 12px; line-height: 16px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.aui-agent-queue .aui-aq__job-meta { color: var(--aq-muted); font-size: 12px; line-height: 16px; font-variant-numeric: tabular-nums; }
+.aui-agent-queue .aui-aq__job[data-status=running]:not([data-halted]) .aui-aq__job-meta { color: var(--k-ink); }
+.aui-agent-queue .aui-aq__badge { font-size: 10px; line-height: 16px; font-weight: 500; }
+.aui-agent-queue .aui-aq__badge[data-kind=high] { background: var(--aq-warn-bg); color: var(--aq-warn-fg); }
+.aui-agent-queue .aui-aq__badge[data-kind=retry] { background: var(--aq-error-bg); color: var(--aq-error-ink); }
+
+/* ---------------------------------------------------------------- card */
+.aui-agent-queue .aui-aq__pop {
+  background: var(--aq-card); box-shadow: var(--aq-pop);
+  transition: translate 0.56s var(--aq-ease);
+  animation: aui-aq-open 0.2s var(--aq-ease);
+}
+.aui-agent-queue .aui-aq__pop[role=tooltip] { pointer-events: none; }
+.aui-agent-queue .aui-aq__pop-icon { background: var(--k-bg); color: var(--k-ink); }
+.aui-agent-queue .aui-aq__pop-icon[data-logo] { background: var(--aq-card); box-shadow: var(--aq-shadow); color: var(--aq-strong); }
+.aui-agent-queue .aui-aq__pop-icon svg { width: 15px; height: 15px; }
+.aui-agent-queue .aui-aq__pop-name { color: var(--aq-strong); font-size: 13px; line-height: 18px; font-weight: 500; }
+.aui-agent-queue .aui-aq__pop-kind { color: var(--aq-muted); font-size: 12px; line-height: 16px; }
+.aui-agent-queue .aui-aq__pop-stats { background: var(--aq-wash); box-shadow: inset 0 0 0 0.5px var(--aq-line); }
+.aui-agent-queue .aui-aq__pop-dd { color: var(--aq-ink); font-size: 13px; line-height: 20px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.aui-agent-queue .aui-aq__pop-error { color: var(--aq-error-ink); font-size: 12px; line-height: 16px; }
+
+/* ---------------------------------------------------------------- chart */
+.aui-agent-queue .aui-aq__grid { height: 0.5px; background: var(--aq-grid); }
+.aui-agent-queue .aui-aq__grid[data-base] { background: var(--aq-grid-base); }
+.aui-agent-queue .aui-aq__tick { position: absolute; right: calc(100% + 8px); top: -8px; color: var(--aq-muted); font-size: 12px; line-height: 16px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.aui-agent-queue .aui-aq__bp-label { top: auto; }
+.aui-agent-queue .aui-aq__band { fill: var(--aq-warn); opacity: 0.07; }
+.aui-agent-queue .aui-aq__stop0 { stop-color: var(--aq-depth-fade); }
+.aui-agent-queue .aui-aq__stop1 { stop-color: var(--aq-depth-fill); }
+.aui-agent-queue .aui-aq__area { stroke: none; }
+.aui-agent-queue .aui-aq__line { fill: none; stroke: var(--aq-depth); stroke-width: 1.25px; stroke-linejoin: round; stroke-linecap: round; }
+.aui-agent-queue .aui-aq__bp { stroke: var(--aq-faint); stroke-width: 1px; stroke-dasharray: 3 3; }
+.aui-agent-queue .aui-aq__dot { background: var(--aq-depth); box-shadow: 0 0 0 3px var(--aq-card); transition: top 0.36s var(--aq-ease); }
+.aui-agent-queue .aui-aq__dot::after {
+  content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--aq-depth);
+  animation: aui-aq-ping 1.6s ease-out infinite;
+}
+.aui-agent-queue .aui-aq__axis { color: var(--aq-muted); font-size: 12px; line-height: 16px; }
+
+/* ---------------------------------------------------------------- keyframes */
+@keyframes aui-aq-fade { from { opacity: 0; } }
+@keyframes aui-aq-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+@keyframes aui-aq-slot { from { transform: translateX(-8px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes aui-aq-drop { from { transform: translateY(-10px) scale(0.6); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes aui-aq-grow { from { clip-path: inset(0 100% 0 0 round 6px); } }
+@keyframes aui-aq-sweep { from { background-position-x: -60px; } to { background-position-x: calc(100% + 60px); } }
+@keyframes aui-aq-glow { from { filter: opacity(0.45); } to { filter: opacity(1); } }
+@keyframes aui-aq-ping { from { transform: scale(1); opacity: 0.5; } to { transform: scale(2.8); opacity: 0; } }
+@keyframes aui-aq-hit { 0% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(1.6); } }
+@keyframes aui-aq-open { from { opacity: 0; transform: translateY(-4px) scale(0.98); } to { opacity: 1; transform: none; } }
+@keyframes aui-aq-shake {
+  0%, 100% { transform: none; }
+  20% { transform: translateX(-3px); }
+  40% { transform: translateX(3px); }
+  60% { transform: translateX(-2px); }
+  80% { transform: translateX(2px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aui-agent-queue *, .aui-agent-queue *::before, .aui-agent-queue *::after { animation: none !important; transition: none !important; }
+}

@@ -1,0 +1,347 @@
+/* Agent Metro Map – palette, rails, stations, trains, cards and motion. Every selector is scoped under .aui-agent-metro-map. */
+.aui-agent-metro-map {
+  --amm-card: rgb(255, 255, 255);
+  --amm-raised: rgb(255, 255, 255);
+  --amm-title: rgb(0, 0, 0);
+  --amm-strong: rgba(0, 0, 0, 0.88);
+  --amm-sub: rgba(0, 0, 0, 0.61);
+  --amm-mute: rgba(0, 0, 0, 0.45);
+  --amm-rule: rgba(0, 0, 0, 0.08);
+  --amm-blue: rgba(0, 96, 226, 0.85);
+  --amm-hub: rgba(0, 0, 0, 0.55);
+  --amm-amber: rgb(232, 160, 20);
+  --amm-amber-ink: rgb(178, 94, 0);
+  --amm-red: rgb(229, 72, 77);
+  --amm-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.06), 0 1px 1px -1px rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --amm-shadow-hl: 0 0 0 0.5px rgba(0, 0, 0, 0.16), 0 1px 1px -1px rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --amm-tile-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.08);
+  --amm-pop-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.08), 0 12px 28px -10px rgba(0, 0, 0, 0.18), 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --amm-chip: rgba(0, 0, 0, 0.04);
+  --amm-chip-ink: rgba(0, 0, 0, 0.61);
+  --amm-chip-blue: rgba(0, 96, 226, 0.09);
+  --amm-chip-blue-ink: rgb(0, 112, 214);
+  --amm-chip-green: rgba(0, 164, 51, 0.098);
+  --amm-chip-green-ink: rgba(0, 125, 46, 0.88);
+  --amm-chip-amber: rgba(255, 156, 0, 0.15);
+  --amm-chip-red: rgba(229, 72, 77, 0.12);
+  --amm-primary: rgb(0, 0, 0);
+  --amm-primary-ink: rgb(255, 255, 255);
+  --amm-focus: rgba(0, 96, 226, 0.7);
+  --amm-light: rgb(255, 255, 255);
+  --amm-ease: cubic-bezier(0.32, 0.72, 0.24, 1);
+  font-feature-settings: normal;
+}
+:where(.dark, [data-theme=dark]) .aui-agent-metro-map,
+.aui-agent-metro-map:where(.dark, [data-theme=dark]) {
+  --amm-card: rgb(28, 28, 30);
+  --amm-raised: rgb(44, 44, 47);
+  --amm-title: rgb(255, 255, 255);
+  --amm-strong: rgba(255, 255, 255, 0.9);
+  --amm-sub: rgba(255, 255, 255, 0.62);
+  --amm-mute: rgba(255, 255, 255, 0.46);
+  --amm-rule: rgba(255, 255, 255, 0.08);
+  --amm-blue: rgba(77, 141, 255, 0.9);
+  --amm-hub: rgba(255, 255, 255, 0.62);
+  --amm-amber: rgb(230, 194, 77);
+  --amm-amber-ink: rgb(255, 179, 92);
+  --amm-red: rgb(255, 99, 105);
+  --amm-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.08), 0 1px 2px 0 rgba(0, 0, 0, 0.4);
+  --amm-shadow-hl: 0 0 0 0.5px rgba(255, 255, 255, 0.2), 0 1px 2px 0 rgba(0, 0, 0, 0.4);
+  --amm-tile-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.14), 0 1px 2px 0 rgba(0, 0, 0, 0.4);
+  --amm-pop-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.1), 0 12px 28px -10px rgba(0, 0, 0, 0.6);
+  --amm-chip: rgba(255, 255, 255, 0.07);
+  --amm-chip-ink: rgba(255, 255, 255, 0.62);
+  --amm-chip-blue: rgba(77, 141, 255, 0.14);
+  --amm-chip-blue-ink: rgb(127, 176, 255);
+  --amm-chip-green: rgba(70, 200, 120, 0.14);
+  --amm-chip-green-ink: rgb(111, 211, 152);
+  --amm-chip-amber: rgba(255, 170, 60, 0.16);
+  --amm-chip-red: rgba(255, 99, 105, 0.14);
+  --amm-primary: rgb(255, 255, 255);
+  --amm-primary-ink: rgb(28, 28, 30);
+  --amm-focus: rgba(77, 141, 255, 0.75);
+}
+
+/* ---------- legend ---------- */
+.aui-agent-metro-map .amm-legend {
+  background: var(--amm-raised);
+  box-shadow: var(--amm-shadow);
+  color: var(--amm-strong);
+  transition: box-shadow 0.2s ease, opacity 0.26s ease;
+}
+.aui-agent-metro-map .amm-legend:hover { background: var(--amm-raised); color: var(--amm-strong); }
+.aui-agent-metro-map .amm-legend[data-hl] { box-shadow: var(--amm-shadow-hl); }
+.aui-agent-metro-map[data-pointing] .amm-legend:not([data-hl]) { opacity: 0.45; }
+.aui-agent-metro-map .amm-legend:focus-visible { outline: 2px solid var(--amm-focus); outline-offset: 2px; box-shadow: var(--amm-shadow); }
+.aui-agent-metro-map .amm-swatch {
+  display: block;
+  flex: none;
+  width: 12px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--amm-c);
+}
+.aui-agent-metro-map .amm-tile {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+  background: var(--amm-raised);
+  box-shadow: var(--amm-tile-shadow);
+  color: var(--amm-title);
+}
+.aui-agent-metro-map .amm-tile svg { width: 11px; height: 11px; }
+
+/* ---------- rails ---------- */
+.aui-agent-metro-map .amm-line {
+  transition: opacity 0.26s ease;
+  animation: amm-fade 0.5s ease backwards;
+  animation-delay: calc(80ms + var(--amm-i) * 90ms);
+}
+.aui-agent-metro-map[data-pointing] .amm-line:not([data-hl]) { opacity: 0.25; }
+.aui-agent-metro-map .amm-rail {
+  fill: none;
+  stroke: var(--amm-c);
+  stroke-width: 2.25px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.aui-agent-metro-map .amm-rail--ahead { stroke-opacity: 0.24; }
+.aui-agent-metro-map .amm-rail[data-grow] {
+  stroke-dasharray: 1;
+  animation: amm-draw 1.1s ease-in-out both;
+}
+.aui-agent-metro-map .amm-light path {
+  fill: none;
+  stroke: var(--amm-light);
+  stroke-width: 2.25px;
+  stroke-opacity: 0.28;
+}
+.aui-agent-metro-map .amm-probe { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+/* ---------- stations ---------- */
+.aui-agent-metro-map .amm-ring {
+  fill: var(--amm-raised);
+  stroke: var(--amm-c);
+  stroke-width: 2px;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.2s var(--amm-ease), stroke 0.2s ease, opacity 0.26s ease;
+  animation: amm-fade 0.4s ease 0.3s backwards;
+}
+.aui-agent-metro-map .amm-ring[data-state=ahead] { stroke: color-mix(in srgb, var(--amm-c) 30%, var(--amm-card)); }
+.aui-agent-metro-map .amm-ring[data-state=waiting] {
+  stroke: var(--amm-amber);
+  fill: color-mix(in srgb, var(--amm-amber) 25%, var(--amm-card));
+  animation: amm-fade 0.4s ease 0.3s backwards, amm-ask 2s ease-in-out infinite;
+}
+.aui-agent-metro-map .amm-ring[data-state=failed] {
+  stroke: var(--amm-red);
+  fill: color-mix(in srgb, var(--amm-red) 20%, var(--amm-card));
+}
+.aui-agent-metro-map .amm-ring[data-point] { transform: scale(1.15); }
+.aui-agent-metro-map[data-pointing] .amm-ring:not([data-hl]) { opacity: 0.35; }
+
+.aui-agent-metro-map .amm-station {
+  position: absolute;
+  width: 0;
+  height: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  outline: none;
+  transition: opacity 0.26s ease;
+  animation: amm-fade 0.4s ease 0.3s backwards;
+}
+.aui-agent-metro-map[data-pointing] .amm-station:not([data-hl]) { opacity: 0.35; }
+.aui-agent-metro-map .amm-dot {
+  position: absolute;
+  left: -7px;
+  top: -7px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+}
+.aui-agent-metro-map .amm-station:focus-visible .amm-dot { outline: 2px solid var(--amm-focus); outline-offset: 2px; }
+.aui-agent-metro-map .amm-name {
+  position: absolute;
+  left: 0;
+  top: 0;
+  max-width: 140px;
+  overflow: hidden;
+  padding: 0 3px;
+  border-radius: 4px;
+  background: var(--amm-card);
+  color: var(--amm-strong);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  letter-spacing: -0.15px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  transition: color 0.2s ease;
+}
+.aui-agent-metro-map .amm-station[data-state=now] .amm-name,
+.aui-agent-metro-map[data-pointing] .amm-station[data-hl] .amm-name { color: var(--amm-title); }
+.aui-agent-metro-map .amm-station[data-state=ahead] .amm-name { color: var(--amm-mute); }
+.aui-agent-metro-map[data-pointing] .amm-station[data-hl][data-state=ahead] .amm-name { color: var(--amm-strong); }
+.aui-agent-metro-map .amm-station[data-state=waiting] .amm-name { color: var(--amm-amber-ink); }
+.aui-agent-metro-map .amm-station[data-state=failed] .amm-name { color: var(--amm-red); }
+
+/* ---------- trains ---------- */
+.aui-agent-metro-map .amm-train {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  background: linear-gradient(color-mix(in srgb, var(--amm-c) 14%, transparent), color-mix(in srgb, var(--amm-c) 14%, transparent)), var(--amm-raised);
+  box-shadow: 0 0 0 0.5px color-mix(in srgb, var(--amm-c) 45%, transparent), 0 1px 3px 0 rgba(0, 0, 0, 0.08);
+  pointer-events: none;
+  transition: opacity 0.26s ease;
+}
+.aui-agent-metro-map .amm-train[data-dim] { opacity: 0.3; }
+.aui-agent-metro-map .amm-train[data-gone] { opacity: 0; }
+.aui-agent-metro-map .amm-mark {
+  display: grid;
+  grid-template-columns: repeat(3, 2.5px);
+  grid-auto-rows: 2.5px;
+  gap: 1px;
+  justify-content: center;
+  align-content: center;
+  width: 11px;
+  height: 11px;
+}
+.aui-agent-metro-map .amm-mark i {
+  display: block;
+  border-radius: 0.75px;
+  background: var(--amm-c);
+  opacity: 0;
+}
+.aui-agent-metro-map .amm-mark i[data-on] { opacity: 1; }
+.aui-agent-metro-map .amm-mark i[data-twinkle] { opacity: 1; animation: amm-pixel 1.2s ease-in-out infinite both; }
+.aui-agent-metro-map .amm-mark--card { width: 16px; height: 16px; grid-template-columns: repeat(3, 3px); grid-auto-rows: 3px; gap: 1.5px; }
+
+/* ---------- cards ---------- */
+.aui-agent-metro-map .amm-card {
+  z-index: 50;
+  display: grid;
+  gap: 8px;
+  width: 256px;
+  padding: 10px 10px 11px;
+  border-radius: 8px;
+  background: var(--amm-card);
+  box-shadow: var(--amm-pop-shadow);
+  color: var(--amm-sub);
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: -0.15px;
+  outline: none;
+  animation: amm-pop 0.18s var(--amm-ease) both;
+}
+.aui-agent-metro-map .amm-card-top { display: flex; align-items: center; gap: 4px; min-height: 20px; }
+.aui-agent-metro-map .amm-chip {
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: var(--amm-chip);
+  color: var(--amm-chip-ink);
+  font-size: 11px;
+  line-height: 16px;
+  white-space: nowrap;
+}
+.aui-agent-metro-map .amm-chip[data-state=done] { background: var(--amm-chip-green); color: var(--amm-chip-green-ink); }
+.aui-agent-metro-map .amm-chip[data-state=now] { background: var(--amm-chip-blue); color: var(--amm-chip-blue-ink); }
+.aui-agent-metro-map .amm-chip[data-state=waiting] { background: var(--amm-chip-amber); color: var(--amm-amber-ink); }
+.aui-agent-metro-map .amm-chip[data-state=failed] { background: var(--amm-chip-red); color: var(--amm-red); }
+.aui-agent-metro-map .amm-card-time { margin-left: 2px; color: var(--amm-mute); }
+.aui-agent-metro-map .amm-close {
+  width: 22px;
+  height: 22px;
+  margin: -2px -4px -2px auto;
+  border-radius: 5px;
+  color: var(--amm-mute);
+}
+.aui-agent-metro-map .amm-close:hover { background: var(--amm-chip); color: var(--amm-strong); }
+.aui-agent-metro-map .amm-close svg { width: 12px; height: 12px; }
+.aui-agent-metro-map .amm-close:focus-visible { outline: 2px solid var(--amm-focus); outline-offset: 0; box-shadow: none; }
+.aui-agent-metro-map .amm-card-title { color: var(--amm-title); font-size: 13px; font-weight: 500; line-height: 18px; }
+.aui-agent-metro-map .amm-card-name { flex: 1; min-width: 0; padding-left: 2px; color: var(--amm-title); font-size: 13px; font-weight: 500; line-height: 20px; }
+.aui-agent-metro-map .amm-card-text { color: var(--amm-sub); }
+.aui-agent-metro-map .amm-card-list,
+.aui-agent-metro-map .amm-card-tools,
+.aui-agent-metro-map .amm-card-stops,
+.aui-agent-metro-map .amm-card-actions { padding-top: 8px; border-top: 0.5px solid var(--amm-rule); }
+.aui-agent-metro-map .amm-card-list,
+.aui-agent-metro-map .amm-card-tools { display: grid; gap: 4px; }
+.aui-agent-metro-map .amm-card-list li { display: flex; align-items: center; gap: 6px; }
+.aui-agent-metro-map .amm-card-who { color: var(--amm-strong); font-weight: 500; }
+.aui-agent-metro-map .amm-card-muted { margin-left: auto; color: var(--amm-mute); }
+.aui-agent-metro-map .amm-card-tools li { display: flex; align-items: center; gap: 6px; color: var(--amm-strong); }
+.aui-agent-metro-map .amm-card-model { display: flex; align-items: center; gap: 6px; color: var(--amm-mute); }
+.aui-agent-metro-map .amm-card-stops { position: relative; display: grid; gap: 2px; }
+.aui-agent-metro-map .amm-card-stops li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 20px;
+  padding-left: 2px;
+  color: var(--amm-mute);
+}
+.aui-agent-metro-map .amm-card-stops li[data-reached] { color: var(--amm-strong); }
+.aui-agent-metro-map .amm-card-stops li + li::before {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: -9px;
+  width: 3px;
+  height: 14px;
+  background: color-mix(in srgb, var(--amm-c) 30%, var(--amm-card));
+}
+.aui-agent-metro-map .amm-card-stops li[data-link] + li[data-link]::before { background: var(--amm-c); }
+.aui-agent-metro-map .amm-stop-dot {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--amm-raised);
+  box-shadow: inset 0 0 0 2.5px color-mix(in srgb, var(--amm-c) 30%, var(--amm-card));
+}
+.aui-agent-metro-map .amm-card-stops li[data-reached] .amm-stop-dot { box-shadow: inset 0 0 0 2.5px var(--amm-c); }
+.aui-agent-metro-map .amm-card-actions { display: flex; justify-content: flex-end; gap: 6px; }
+.aui-agent-metro-map .amm-btn {
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 6px;
+  background: var(--amm-raised);
+  box-shadow: var(--amm-shadow);
+  color: var(--amm-title);
+  font-size: 13px;
+  font-weight: 500;
+  transition: box-shadow 0.16s, opacity 0.16s;
+}
+.aui-agent-metro-map .amm-btn:hover { background: var(--amm-raised); color: var(--amm-title); box-shadow: var(--amm-shadow-hl); }
+.aui-agent-metro-map .amm-btn--primary,
+.aui-agent-metro-map .amm-btn--primary:hover { background: var(--amm-primary); color: var(--amm-primary-ink); box-shadow: none; }
+.aui-agent-metro-map .amm-btn--primary:hover { opacity: 0.88; }
+.aui-agent-metro-map .amm-btn:focus-visible { outline: 2px solid var(--amm-focus); outline-offset: 2px; }
+
+/* ---------- motion ---------- */
+@keyframes amm-fade { from { opacity: 0; } }
+@keyframes amm-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes amm-pixel { 0%, 100% { opacity: 1; } 50% { opacity: 0.2; } }
+@keyframes amm-ask { 0%, 100% { stroke-width: 2px; } 50% { stroke-width: 4px; } }
+@keyframes amm-pop { from { opacity: 0; transform: translateY(-4px) scale(0.98); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .aui-agent-metro-map *,
+  .aui-agent-metro-map *::before { animation: none !important; transition: none !important; }
+}

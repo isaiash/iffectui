@@ -1,0 +1,144 @@
+/* Agent Recap – palette, chart marks, card states and replay motion.
+   Every selector is scoped under .aui-agent-recap. */
+.aui-agent-recap {
+  --rc-card: rgb(255, 255, 255);
+  --rc-card-hot: rgb(250, 250, 250);
+  --rc-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.06), 0 1px 1px -1px rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --rc-shadow-hot: 0 0 0 0.5px rgba(0, 0, 0, 0.1), 0 1px 3px 0 rgba(0, 0, 0, 0.06);
+  --rc-shadow-btn-hover: 0 0 0 0.5px rgba(0, 0, 0, 0.12), 0 1px 3px 0 rgba(0, 0, 0, 0.08);
+  --rc-title: rgb(0, 0, 0);
+  --rc-strong: rgba(0, 0, 0, 0.88);
+  --rc-sub: rgba(0, 0, 0, 0.61);
+  --rc-mute: rgba(0, 0, 0, 0.45);
+  --rc-faint: rgba(0, 0, 0, 0.27);
+  --rc-chip: rgba(0, 0, 0, 0.05);
+  --rc-lane: rgb(244, 244, 245);
+  --rc-lane-n: rgba(166, 81, 240, 0.06);
+  --rc-grid: rgba(0, 0, 0, 0.043);
+  --rc-line: rgba(0, 0, 0, 0.42);
+  --rc-area: rgba(0, 0, 0, 0.07);
+  --rc-cursor: rgba(0, 0, 0, 0.27);
+  --rc-done: rgba(0, 0, 0, 0.55);
+  --rc-needs: rgb(242, 138, 46);
+  --rc-failed: rgb(240, 68, 56);
+  --rc-ok-bg: rgba(95, 200, 138, 0.1);
+  --rc-ok: rgb(30, 138, 79);
+  --rc-btn-hover: rgba(0, 0, 0, 0.04);
+  --rc-tip-bg: rgb(24, 24, 27);
+  --rc-tip-ink: rgb(250, 250, 250);
+  --rc-focus: rgba(0, 96, 226, 0.7);
+  --rc-ease: cubic-bezier(0.32, 0.72, 0.24, 1);
+  color: var(--rc-strong);
+  container: recap / inline-size;
+  font-feature-settings: normal;
+}
+:where(.dark, [data-theme=dark]) .aui-agent-recap,
+.aui-agent-recap:where(.dark, [data-theme=dark]) {
+  --rc-card: rgb(28, 28, 31);
+  --rc-card-hot: rgb(34, 34, 38);
+  --rc-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.4);
+  --rc-title: rgb(255, 255, 255);
+  --rc-strong: rgba(255, 255, 255, 0.9);
+  --rc-sub: rgba(255, 255, 255, 0.62);
+  --rc-mute: rgba(255, 255, 255, 0.45);
+  --rc-faint: rgba(255, 255, 255, 0.28);
+  --rc-chip: rgba(255, 255, 255, 0.08);
+  --rc-lane: rgb(22, 22, 24);
+  --rc-lane-n: rgba(255, 255, 255, 0.08);
+  --rc-grid: rgba(255, 255, 255, 0.05);
+  --rc-line: rgba(255, 255, 255, 0.5);
+  --rc-area: rgba(255, 255, 255, 0.08);
+  --rc-cursor: rgba(255, 255, 255, 0.28);
+  --rc-done: rgba(255, 255, 255, 0.65);
+  --rc-needs: rgb(242, 161, 92);
+  --rc-failed: rgb(255, 107, 95);
+  --rc-ok-bg: rgba(125, 207, 159, 0.16);
+  --rc-ok: rgb(47, 178, 106);
+  --rc-btn-hover: rgba(255, 255, 255, 0.06);
+  --rc-tip-bg: rgb(250, 250, 250);
+  --rc-tip-ink: rgb(17, 17, 19);
+  --rc-focus: rgba(77, 141, 255, 0.8);
+}
+
+.aui-agent-recap.aui-rc__surface, .aui-agent-recap .aui-rc__surface { background: var(--rc-card); box-shadow: var(--rc-shadow); }
+.aui-agent-recap .aui-rc__title { color: var(--rc-title); }
+.aui-agent-recap .aui-rc__strong { color: var(--rc-strong); }
+.aui-agent-recap .aui-rc__mute { color: var(--rc-mute); }
+.aui-agent-recap .aui-rc__faint { color: var(--rc-faint); }
+.aui-agent-recap .aui-rc__chip { background: var(--rc-chip); color: var(--rc-sub); }
+.aui-agent-recap .aui-rc__lane { background: var(--rc-lane); }
+.aui-agent-recap .aui-rc__lane-n { background: var(--rc-lane-n); color: var(--rc-sub); }
+.aui-agent-recap .aui-rc__kind { stroke: currentColor; stroke-width: 1.4; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.aui-agent-recap .aui-rc__sr {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden;
+  clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+
+/* ---------- chart ---------- */
+.aui-agent-recap .aui-rc__chart { cursor: crosshair; }
+.aui-agent-recap .aui-rc__frame { border-top: 1px solid var(--rc-grid); border-bottom: 1px solid var(--rc-grid); pointer-events: none; }
+.aui-agent-recap .aui-rc__grid line { stroke: var(--rc-grid); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.aui-agent-recap .aui-rc__line { stroke: var(--rc-line); stroke-width: 1.5; fill: none; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.aui-agent-recap .aui-rc__area-stop { stop-color: var(--rc-area); }
+.aui-agent-recap .aui-rc__cursor { background: var(--rc-cursor); pointer-events: none; }
+.aui-agent-recap .aui-rc__dot {
+  width: 5px; height: 5px; border-radius: 50%; pointer-events: none;
+  background: var(--rc-done); box-shadow: 0 0 0 1.5px var(--rc-card);
+  translate: -2.5px -2.5px; transform: scale(0);
+  transition: transform 0.36s var(--rc-ease), background-color 0.24s ease;
+}
+.aui-agent-recap .aui-rc__dot[data-kind=needs] { background: var(--rc-needs); }
+.aui-agent-recap .aui-rc__dot[data-kind=failed] { background: var(--rc-failed); }
+.aui-agent-recap .aui-rc__dot[data-on] { transform: scale(1); }
+.aui-agent-recap .aui-rc__dot[data-on][data-hot] { transform: scale(1.6); }
+.aui-agent-recap .aui-rc__tip {
+  background: var(--rc-tip-bg); color: var(--rc-tip-ink); pointer-events: none;
+  translate: -50% calc(-100% - 12px); white-space: nowrap;
+}
+
+/* ---------- cards ---------- */
+.aui-agent-recap .aui-rc__card {
+  background: var(--rc-card); box-shadow: var(--rc-shadow);
+  opacity: 0; filter: blur(2px); transform: translateY(4px);
+  transition: opacity 0.32s ease, filter 0.32s ease, transform 0.42s var(--rc-ease), box-shadow 0.16s ease, background-color 0.16s ease;
+}
+.aui-agent-recap .aui-rc__card[data-seen] { opacity: 1; filter: none; transform: none; }
+.aui-agent-recap .aui-rc__card[data-hot] { background: var(--rc-card-hot); box-shadow: var(--rc-shadow-hot); }
+.aui-agent-recap .aui-rc__mark {
+  background: var(--rc-card); box-shadow: var(--rc-shadow); color: var(--rc-strong);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.aui-agent-recap .aui-rc__mark[data-ok] { background: var(--rc-ok-bg); color: var(--rc-ok); box-shadow: none; }
+.aui-agent-recap .aui-rc__card-title { color: var(--rc-strong); transition: color 0.2s ease; }
+.aui-agent-recap .aui-rc__card[data-state=resolved] .aui-rc__card-title,
+.aui-agent-recap .aui-rc__card[data-state=undone] .aui-rc__card-title { color: var(--rc-mute); }
+.aui-agent-recap .aui-rc__detail { color: var(--rc-mute); }
+.aui-agent-recap .aui-rc__card[data-kind=failed][data-state=open] .aui-rc__detail { color: var(--rc-failed); }
+.aui-agent-recap .aui-rc__state { background: var(--rc-ok-bg); color: var(--rc-ok); }
+.aui-agent-recap .aui-rc__state[data-tone=muted] { background: var(--rc-chip); color: var(--rc-mute); }
+
+/* buttons (shadcn Button, restyled) */
+.aui-agent-recap .aui-rc__btn {
+  color: var(--rc-mute); background: transparent; box-shadow: none;
+  transition: background-color 0.16s ease, color 0.16s ease, transform 0.16s ease, opacity 0.16s ease;
+}
+.aui-agent-recap .aui-rc__btn:hover:not(:disabled) { background: var(--rc-btn-hover); color: var(--rc-strong); }
+.aui-agent-recap .aui-rc__btn--main { background: var(--rc-card); box-shadow: var(--rc-shadow); color: var(--rc-strong); }
+.aui-agent-recap .aui-rc__btn--main:hover:not(:disabled) { background: var(--rc-card); box-shadow: var(--rc-shadow-btn-hover); }
+.aui-agent-recap .aui-rc__btn:active:not(:disabled) { transform: scale(0.97); }
+.aui-agent-recap .aui-rc__btn:disabled { opacity: 0.6; pointer-events: none; }
+.aui-agent-recap .aui-rc__btn:focus-visible { outline: 2px solid var(--rc-focus); outline-offset: 2px; box-shadow: none; }
+.aui-agent-recap .aui-rc__spin {
+  width: 11px; height: 11px; border-radius: 50%; flex: none;
+  border: 1.5px solid currentColor; border-right-color: transparent;
+  animation: aui-rc-spin 0.7s linear infinite;
+}
+@keyframes aui-rc-spin { to { transform: rotate(360deg); } }
+
+@container recap (max-width: 640px) {
+  .aui-agent-recap .aui-rc__board { grid-template-columns: minmax(0, 1fr); }
+  .aui-agent-recap .aui-rc__cards { min-height: 0 !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .aui-agent-recap *, .aui-agent-recap *::before, .aui-agent-recap *::after { transition: none !important; animation: none !important; }
+}

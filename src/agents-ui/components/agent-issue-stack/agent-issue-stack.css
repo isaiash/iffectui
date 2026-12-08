@@ -1,0 +1,120 @@
+/* Agent Issue Stack – palette, stack depths, cycle strips, pixel wave. Every selector is scoped under .aui-agent-issue-stack. */
+.aui-agent-issue-stack {
+  --ais-card: rgb(255, 255, 255);
+  --ais-fg: rgb(0, 0, 0);
+  --ais-strong: rgba(0, 0, 0, 0.88);
+  --ais-text: rgba(0, 0, 0, 0.61);
+  --ais-sub: rgba(0, 0, 0, 0.45);
+  --ais-bar: rgba(0, 0, 0, 0.62);
+  --ais-urgent: rgb(229, 83, 61);
+  --ais-tint-mix: 12%;
+  --ais-focus: rgba(0, 96, 226, 0.7);
+  --ais-shadow-front: 0 0 0 0.5px rgba(0, 0, 0, 0.07), 0 10px 28px -12px rgba(0, 0, 0, 0.16), 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --ais-shadow-back: 0 0 0 0.5px rgba(0, 0, 0, 0.06), 0 1px 1px -1px rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --ais-ease: cubic-bezier(0.32, 0.72, 0, 1);
+}
+:where(.dark, [data-theme=dark]) .aui-agent-issue-stack,
+.aui-agent-issue-stack:where(.dark, [data-theme=dark]) {
+  --ais-card: rgb(28, 28, 30);
+  --ais-fg: rgb(255, 255, 255);
+  --ais-strong: rgba(255, 255, 255, 0.9);
+  --ais-text: rgba(255, 255, 255, 0.62);
+  --ais-sub: rgba(255, 255, 255, 0.45);
+  --ais-bar: rgba(255, 255, 255, 0.7);
+  --ais-urgent: rgb(255, 106, 77);
+  --ais-tint-mix: 20%;
+  --ais-focus: rgba(77, 141, 255, 0.8);
+  --ais-shadow-front: 0 0 0 0.5px rgba(255, 255, 255, 0.1), 0 10px 28px -12px rgba(0, 0, 0, 0.7);
+  --ais-shadow-back: 0 0 0 0.5px rgba(255, 255, 255, 0.08), 0 1px 2px 0 rgba(0, 0, 0, 0.4);
+}
+
+.aui-agent-issue-stack .ais-tile { background: color-mix(in srgb, var(--ais-tint) var(--ais-tint-mix), transparent); }
+.aui-agent-issue-stack .ais-bars { fill: var(--ais-bar); }
+.aui-agent-issue-stack .ais-bars--urgent { fill: var(--ais-urgent); }
+
+/* focus ring only for the keyboard */
+.aui-agent-issue-stack .ais-stack:focus-visible,
+.aui-agent-issue-stack .ais-btn:focus-visible {
+  outline: 2px solid var(--ais-focus);
+  outline-offset: 2px;
+}
+.aui-agent-issue-stack .ais-btn:focus-visible { box-shadow: var(--ais-shadow-back); }
+
+/* nav buttons */
+.aui-agent-issue-stack .ais-btn {
+  background: var(--ais-card);
+  color: var(--ais-text);
+  box-shadow: var(--ais-shadow-back);
+  transition: color 0.14s ease;
+}
+.aui-agent-issue-stack .ais-btn:hover { background: var(--ais-card); color: var(--ais-strong); }
+
+/* ---------------------------------------------------------------- stack */
+.aui-agent-issue-stack[data-variant=stack] .ais-card {
+  grid-area: 1 / 1;
+  height: 164px;
+  border-radius: 14px;
+  transform-origin: 50% 0;
+  box-shadow: var(--ais-shadow-back);
+  transition: transform 0.42s var(--ais-ease), opacity 0.32s ease, box-shadow 0.32s ease;
+  touch-action: pan-y;
+}
+.aui-agent-issue-stack[data-variant=stack] .ais-strip { display: none; }
+.aui-agent-issue-stack[data-variant=stack] .ais-full { opacity: 0; transition: opacity 0.24s ease; }
+.aui-agent-issue-stack[data-variant=stack] .ais-card[data-depth='0'] {
+  transform: translateX(var(--ais-drag, 0px));
+  box-shadow: var(--ais-shadow-front);
+}
+.aui-agent-issue-stack[data-variant=stack] .ais-card[data-depth='0'] .ais-full,
+.aui-agent-issue-stack[data-variant=stack] .ais-card[data-leaving] .ais-full { opacity: 1; }
+.aui-agent-issue-stack[data-variant=stack] .ais-card[data-depth='1'] { transform: translateY(-10px) scale(0.95); opacity: 0.85; }
+.aui-agent-issue-stack[data-variant=stack] .ais-card[data-depth='2'] { transform: translateY(-20px) scale(0.9); opacity: 0.6; }
+.aui-agent-issue-stack[data-variant=stack] .ais-card[data-depth='3'] { transform: translateY(-30px) scale(0.85); opacity: 0.35; }
+.aui-agent-issue-stack[data-variant=stack] .ais-card[data-depth='4'] { transform: translateY(-30px) scale(0.85); opacity: 0; }
+/* the card that goes slides down and fades, then joins the back */
+.aui-agent-issue-stack[data-variant=stack] .ais-card[data-leaving] { transform: translateY(28px) scale(0.96); opacity: 0; }
+.aui-agent-issue-stack[data-variant=stack] .ais-card[data-entering] { transform: translateY(28px) scale(0.96); opacity: 0; transition: none; }
+.aui-agent-issue-stack[data-variant=stack] .ais-card.ais-dragging { transition: box-shadow 0.32s ease; }
+
+/* ---------------------------------------------------------------- cycle */
+.aui-agent-issue-stack[data-variant=cycle] .ais-card {
+  position: absolute;
+  top: 0; left: 14px; right: 14px; height: 44px;
+  border-radius: 11px;
+  box-shadow: var(--ais-shadow-back);
+  transition: top 0.64s var(--ais-ease), left 0.64s var(--ais-ease), right 0.64s var(--ais-ease), height 0.64s var(--ais-ease),
+    border-radius 0.64s var(--ais-ease), box-shadow 0.64s var(--ais-ease), opacity 0.36s ease;
+}
+.aui-agent-issue-stack[data-variant=cycle] .ais-card[data-depth=open] { top: 52px; left: 0; right: 0; height: 164px; border-radius: 14px; box-shadow: var(--ais-shadow-front); }
+.aui-agent-issue-stack[data-variant=cycle] .ais-card[data-depth=next] { top: 0; }
+.aui-agent-issue-stack[data-variant=cycle] .ais-card[data-depth=prev] { top: 224px; }
+.aui-agent-issue-stack[data-variant=cycle] .ais-card[data-depth=gone-next] { top: -22px; left: 24px; right: 24px; opacity: 0; }
+.aui-agent-issue-stack[data-variant=cycle] .ais-card[data-depth=gone-prev] { top: 246px; left: 24px; right: 24px; opacity: 0; }
+
+.aui-agent-issue-stack[data-variant=cycle] .ais-strip { opacity: 1; filter: blur(0); transition: opacity 0.26s ease 0.24s, filter 0.26s ease 0.24s; }
+.aui-agent-issue-stack[data-variant=cycle] .ais-card[data-depth=open] .ais-strip { opacity: 0; filter: blur(4px); transition: opacity 0.16s ease, filter 0.16s ease; }
+.aui-agent-issue-stack[data-variant=cycle] .ais-full {
+  position: absolute; top: 0; left: 50%; width: 360px;
+  opacity: 0; filter: blur(6px); transform: translate(-50%, 6px);
+  transition: opacity 0.2s ease, filter 0.2s ease, transform 0.2s ease;
+}
+.aui-agent-issue-stack[data-variant=cycle] .ais-card[data-depth=open] .ais-full {
+  opacity: 1; filter: blur(0); transform: translate(-50%, 0);
+  transition: opacity 0.38s ease 0.18s, filter 0.38s ease 0.18s, transform 0.48s var(--ais-ease) 0.18s;
+}
+
+/* in a narrow container the strips keep only the tile and the title */
+@container (max-width: 320px) {
+  .aui-agent-issue-stack .ais-strip-ref { display: none; }
+}
+
+/* ---------------------------------------------------------------- the working agent's pixels twinkle in a diagonal wave */
+.aui-agent-issue-stack .ais-px--wave { animation: ais-pixel 1.2s ease-in-out infinite; }
+@keyframes ais-pixel { 0%, 100% { opacity: 1; } 50% { opacity: 0.2; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .aui-agent-issue-stack .ais-card,
+  .aui-agent-issue-stack .ais-full,
+  .aui-agent-issue-stack .ais-strip { transition: none !important; }
+  .aui-agent-issue-stack .ais-px--wave { animation: none; }
+}

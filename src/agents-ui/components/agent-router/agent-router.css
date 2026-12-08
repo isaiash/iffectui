@@ -1,0 +1,152 @@
+/* Agent Router – keyframes, connectors and the light. Everything is scoped under .aui-agent-router. */
+.aui-agent-router {
+  --art-card: #ffffff;
+  --art-ink: #000000;
+  --art-ink-2: rgba(0, 0, 0, 0.88);
+  --art-sub: rgba(0, 0, 0, 0.61);
+  --art-mute: rgba(0, 0, 0, 0.45);
+  --art-track: rgba(0, 0, 0, 0.06);
+  --art-chip: rgba(0, 0, 0, 0.06);
+  --art-well: #f4f4f5;
+  --art-well-shadow: inset 0 1px 3px 0 rgba(0, 0, 0, 0.06), inset 0 0 0 1px rgba(0, 0, 0, 0.04);
+  --art-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.06), 0 1px 1px -1px rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --art-shadow-hover: 0 0 0 0.5px rgba(0, 0, 0, 0.1), 0 2px 6px -2px rgba(0, 0, 0, 0.12);
+  --art-mail-shadow: 0 0 0 1px rgba(0, 0, 0, 0.06), 0 1px 2px 0 rgba(0, 0, 0, 0.04);
+  --art-mail-shadow-hover: 0 0 0 1px rgba(0, 0, 0, 0.12), 0 4px 14px -6px rgba(0, 0, 0, 0.12);
+  --art-pop: 0 0 0 0.5px rgba(0, 0, 0, 0.1), 0 20px 44px -12px rgba(0, 0, 0, 0.28), 0 6px 14px -4px rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+  --art-line: rgba(0, 0, 0, 0.06);
+  --art-hover: rgba(0, 0, 0, 0.05);
+  --art-link: rgb(128, 199, 254);
+  --art-ghost: rgba(0, 0, 0, 0.18);
+  --art-light: rgb(0, 143, 245);
+  --art-blue: rgba(0, 109, 203, 0.95);
+  --art-blue-bg: rgba(0, 143, 245, 0.098);
+  --art-human-bg: rgb(228, 240, 250);
+  --art-pink: rgb(194, 31, 120);
+  --art-pink-bg: rgba(238, 62, 158, 0.1);
+  --art-orange: rgb(178, 94, 0);
+  --art-orange-bar: rgb(242, 161, 92);
+  --art-router: rgba(0, 96, 226, 0.78);
+  --art-person: rgba(0, 0, 0, 0.88);
+  --art-focus: rgba(0, 96, 226, 0.7);
+  --art-floor-light: rgba(255, 255, 255, 0.9);
+  --art-ease: cubic-bezier(0.32, 0.72, 0.24, 1);
+  --art-red: rgb(229, 72, 77);
+  --art-purple: rgb(142, 78, 198);
+}
+.dark .aui-agent-router,
+.aui-agent-router:where(.dark, [data-theme=dark]),
+[data-theme=dark] .aui-agent-router {
+  --art-card: #1c1c1e;
+  --art-ink: #ffffff;
+  --art-ink-2: rgba(255, 255, 255, 0.9);
+  --art-sub: rgba(255, 255, 255, 0.62);
+  --art-mute: rgba(255, 255, 255, 0.46);
+  --art-track: rgba(255, 255, 255, 0.07);
+  --art-chip: rgba(255, 255, 255, 0.07);
+  --art-well: #161618;
+  --art-well-shadow: inset 0 1px 4px 0 rgba(0, 0, 0, 0.5), inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+  --art-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.08), 0 1px 2px 0 rgba(0, 0, 0, 0.4);
+  --art-shadow-hover: 0 0 0 0.5px rgba(255, 255, 255, 0.14), 0 2px 6px -2px rgba(0, 0, 0, 0.5);
+  --art-mail-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 1px 2px 0 rgba(0, 0, 0, 0.04);
+  --art-mail-shadow-hover: 0 0 0 1px rgba(255, 255, 255, 0.14), 0 4px 14px -6px rgba(0, 0, 0, 0.5);
+  --art-pop: 0 0 0 0.5px rgba(255, 255, 255, 0.12), 0 20px 44px -12px rgba(0, 0, 0, 0.75), 0 6px 14px -4px rgba(0, 0, 0, 0.5), 0 1px 2px 0 rgba(0, 0, 0, 0.4);
+  --art-line: rgba(255, 255, 255, 0.08);
+  --art-hover: rgba(255, 255, 255, 0.07);
+  --art-link: rgb(53, 102, 142);
+  --art-ghost: rgba(255, 255, 255, 0.2);
+  --art-light: rgb(79, 176, 254);
+  --art-blue: rgb(108, 188, 255);
+  --art-blue-bg: rgba(79, 176, 254, 0.14);
+  --art-human-bg: rgb(37, 46, 55);
+  --art-pink: rgb(240, 109, 181);
+  --art-pink-bg: rgba(240, 109, 181, 0.16);
+  --art-orange: rgb(255, 179, 92);
+  --art-router: rgba(77, 141, 255, 0.85);
+  --art-person: rgba(255, 255, 255, 0.9);
+  --art-floor-light: rgba(255, 255, 255, 0.75);
+  --art-focus: rgba(77, 141, 255, 0.8);
+  --art-red: rgb(255, 107, 97);
+  --art-purple: rgb(185, 140, 240);
+}
+
+/* Cards rise in, queue items drop in, connectors draw themselves */
+.aui-agent-router .art-in { animation: art-in 380ms var(--art-ease) backwards; }
+@keyframes art-in { from { opacity: 0; transform: translateY(6px) scale(0.98); } to { opacity: 1; transform: none; } }
+.aui-agent-router .art-drop { animation: art-drop 420ms var(--art-ease) backwards; }
+@keyframes art-drop { from { opacity: 0; transform: translateY(-6px) scale(0.97); } to { opacity: 1; transform: none; } }
+
+.aui-agent-router .art-link {
+  fill: none;
+  stroke: var(--art-link);
+  stroke-width: 1.5px;
+  stroke-dasharray: 1 1;
+  opacity: 0.55;
+  transition: opacity 0.3s ease;
+  animation: art-draw 520ms var(--art-ease) 120ms both;
+}
+.aui-agent-router .art-link[data-on] { opacity: 1; }
+.aui-agent-router .art-link[data-dim] { opacity: 0.2; }
+.aui-agent-router .art-link[data-hidden] { opacity: 0; }
+@keyframes art-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.aui-agent-router .art-ghost { fill: none; stroke: var(--art-ghost); stroke-width: 1.5px; stroke-dasharray: 3 3; opacity: 0; transition: opacity 0.4s ease 0.2s; }
+.aui-agent-router .art-ghost[data-on] { opacity: 1; }
+.aui-agent-router .art-dot { fill: var(--art-card); stroke: var(--art-link); stroke-width: 1.5px; transition: opacity 0.3s ease; }
+.aui-agent-router .art-dot[data-ghost] { stroke: var(--art-ghost); }
+.aui-agent-router .art-dot[data-dim] { opacity: 0.2; }
+
+/* Fading cards while one agent is looked at */
+.aui-agent-router .art-fade { transition: opacity 0.3s ease, box-shadow 0.2s ease; }
+.aui-agent-router .art-fade[data-dim] { opacity: 0.4; }
+
+/* Pixel marks twinkle while their agent works */
+.aui-agent-router .art-px[data-off] { opacity: 0; }
+.aui-agent-router .art-mark[data-active] .art-px { opacity: 1; animation: art-pixel 1.2s ease-in-out infinite; }
+@keyframes art-pixel { 0%, 100% { opacity: 1; } 50% { opacity: 0.2; } }
+
+.aui-agent-router .art-spin { animation: art-spin 0.9s linear infinite; }
+@keyframes art-spin { to { transform: rotate(360deg); } }
+
+.aui-agent-router .art-meter-fill { transition: width 0.7s var(--art-ease), background-color 0.4s ease; }
+
+/* Activity line shimmers while the agent works */
+.aui-agent-router .art-shine {
+  background-image: linear-gradient(90deg, var(--art-sub) 0, var(--art-sub) 35%, var(--art-ink) 50%, var(--art-sub) 65%, var(--art-sub) 100%);
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: art-shine 2s linear infinite;
+}
+@keyframes art-shine { from { background-position: 100% 0; } to { background-position: 0 0; } }
+
+/* Task queues keep one height and fade out at the bottom */
+.aui-agent-router .art-inbox { -webkit-mask-image: linear-gradient(#000 calc(100% - 56px), transparent); mask-image: linear-gradient(#000 calc(100% - 56px), transparent); }
+
+/* Human tag: the count slides out when someone waits */
+.aui-agent-router .art-human-more { display: grid; grid-template-columns: 0fr; opacity: 0; transition: grid-template-columns 0.32s var(--art-ease), opacity 0.24s ease 0.08s; }
+.aui-agent-router .art-human-more[data-on] { grid-template-columns: 1fr; opacity: 1; }
+.aui-agent-router .art-human[data-glow] { animation: art-glow 1.1s ease-out both; }
+@keyframes art-glow { 0% { box-shadow: 0 0 0 0 rgba(242, 161, 92, 0); } 25% { box-shadow: 0 0 0 1px rgba(242, 161, 92, 0.6), 0 0 14px 2px rgba(242, 161, 92, 0.45); } 100% { box-shadow: 0 0 0 0 rgba(242, 161, 92, 0); } }
+
+/* Gradient Floor: the card the light reaches glows from the edge it came in by */
+.aui-agent-router .art-floor { position: absolute; inset: 0; border-radius: inherit; overflow: hidden; pointer-events: none; animation: art-got 950ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes art-got { 0%, 30% { opacity: 1; } 100% { opacity: 0; } }
+.aui-agent-router .art-floor__blob,
+.aui-agent-router .art-floor__light { position: absolute; border-radius: 50%; animation: 950ms ease-in-out both; }
+.aui-agent-router .art-floor__blob { left: -20%; right: -20%; bottom: 50%; height: 110%; transform-origin: 50% 0; background: radial-gradient(closest-side, var(--art-fc) 0%, color-mix(in srgb, var(--art-fc) 85%, transparent) 45%, transparent 100%); filter: blur(12px); opacity: 0.7; animation-name: art-rise-down; }
+.aui-agent-router .art-floor__light { left: 0; right: 0; bottom: 62%; height: 80%; transform-origin: 50% 0; background: radial-gradient(closest-side, var(--art-floor-light), transparent); filter: blur(10px); opacity: 0.2; animation-name: art-rise-down; }
+@keyframes art-rise-down { from { transform: none; } to { transform: translateY(30%) scale(1.08, 2); } }
+
+/* Detail panel */
+.aui-agent-router.art-pop { animation: art-pop 200ms var(--art-ease) both; }
+@keyframes art-pop { from { opacity: 0; transform: translateX(-4px) scale(0.98); } to { opacity: 1; transform: none; } }
+
+.aui-agent-router .art-focus:focus-visible { outline: 2px solid var(--art-focus); outline-offset: 2px; }
+.aui-agent-router .art-focus-in:focus-visible { outline: 2px solid var(--art-focus); outline-offset: -2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .aui-agent-router *, .aui-agent-router.art-pop { animation: none !important; transition: none !important; }
+  .aui-agent-router .art-shine { -webkit-text-fill-color: currentColor; background: none; }
+  .aui-agent-router .art-floor, .aui-agent-router .art-comet { display: none; }
+}

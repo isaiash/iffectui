@@ -1,0 +1,7 @@
+# Website fidelity and scope
+
+References: the rendered [home](https://www.affectui.com/), [library](https://www.affectui.com/components), and [Button detail](https://www.affectui.com/components/button) in Chromium. The local site uses the iffectUI brand, omits sponsor/testimonial/commercial/account/repository UI, and only includes entries actually present in this repository: 75 MIT items (128 installable variants) and 12 independently authored agent demos. The hosted service's larger catalogue is not mirrored. Item guide bodies are adapted from the Free entries in `skills/affectui/references/items/` at the same revision as [vendored MIT sources](../vendor/affectui/UPSTREAM.md) and retain [MIT attribution](../vendor/affectui/LICENSE).
+
+At a 1440×1000 viewport in Chromium, the library checks its reference sidebar/panel grid, the first tile's x/y (285/262), 230px art stage, and the light `#fcfcfc` and dark `#121213` panel colors. The local site uses Inter Variable and responds to viewport and system theme. The 87 item routes are checked for live rendering, covering light/Clean and dark/Classic, with smoke tests for active controls, source, public docs, search, and mobile navigation. That coverage does not compare every frame or every example to the hosted site.
+
+Remaining visual differences include the home hero art, preview datasets and secondary page content. The independent agent demos have their own fidelity limits under [parity evidence](parity.md). The implementation is not a confirmed pixel-for-pixel replica of the full website.

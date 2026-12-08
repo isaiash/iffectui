@@ -1,0 +1,13 @@
+{
+  "slug": "agent-activity-log",
+  "round": 2,
+  "verdict": "close",
+  "score": 96,
+  "date": "2026-12-07",
+  "notes": [
+    "Manual answer timing: in the original, after you click Approve or Not now, 'Deployed pricing-v2' shows up on the next tick of the demo's 1.5 s clock (measured 0.44 s after a click 0.4 s into the question and 0.89 s after a click 3.5 s in). Ours always waits a fixed ~1.49 s (demo.tsx DEPLOY_MS after answer()). The auto-answer path now matches: answer at question+6.0 s, Deployed +1.45 s, restart +4.5 s.",
+    "Chip <a> transition easing: ours is background-color 150ms cubic-bezier(0.4,0,0.2,1) (Tailwind default); the original is background-color 0.15s ease. You can't see this.",
+    "Answer buttons: ours runs transform and opacity at 120 ms each; the original uses transform 0.12s and opacity 0.15s. You can't see this.",
+    "The Slack and Notion chip icons are redrawn approximations (Slack: 4 rect + 4 path in a 24 viewBox, original is the 8-path official logo; Notion: 2 paths). At 13 px they now look the same as the original in both themes (zoomed check)."
+  ]
+}

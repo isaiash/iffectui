@@ -1,0 +1,103 @@
+.cl-flow { width: 100%; min-width: 0; color: var(--foreground); font-size: 13px; line-height: 1.45; }
+.cl-flow :is(h2,h3,p,ul,ol,dl,dd) { margin: 0; }
+.cl-flow :is(ul,ol) { padding: 0; list-style: none; }
+.cl-flow .cl-flow-panel { padding: 14px; gap: 12px; }
+.cl-flow-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.cl-flow-muted, .cl-flow-time, .cl-workbench small { color: var(--muted-foreground); font-size: 11px; }
+.cl-flow-time { font-variant-numeric: tabular-nums; }
+.cl-flow-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+.cl-flow > .cl-flow-actions { margin-top: 10px; }
+.cl-flow .cl-flow-inspector { display: grid; gap: 6px; padding: 12px; position: relative; min-width: 0; overflow-wrap: anywhere; background: var(--popover); }
+.cl-flow-inspector h3 { padding-right: 26px; }
+.cl-flow-inspector dl { display: grid; grid-template-columns: 1fr auto; gap: 3px 10px; }
+.cl-flow-inspector li { padding-block: 3px; }
+.cl-flow .cl-flow-close { position: absolute; top: 4px; right: 4px; }
+
+.cl-steering { max-width: 460px; }
+.cl-steering .cl-flow-head > div { margin-inline-end: auto; }
+.cl-steer-plan { display: grid; gap: 7px; }
+.cl-steer-plan li { position: relative; display: grid; grid-template-columns: 18px minmax(0,1fr) auto; align-items: center; column-gap: 8px; row-gap: 5px; min-height: 28px; }
+.cl-steer-plan li:not(:last-child)::before { content: ''; position: absolute; top: 21px; bottom: -12px; left: 9px; width: 1px; background: var(--border); }
+.cl-steer-dot { display: grid; place-items: center; align-self: start; margin-top: 5px; border-radius: 50%; width: 18px; height: 18px; background: var(--muted); color: var(--muted-foreground); z-index: 1; }
+.cl-steer-dot svg { width: 12px; height: 12px; }
+.cl-steer-plan [data-phase=done] .cl-steer-dot { color: var(--success); }
+.cl-steer-plan [data-phase=active] .cl-steer-dot { color: var(--signal); }
+.cl-steer-plan [data-phase=active] .cl-steer-label { font-weight: 650; }
+.cl-steer-plan [data-phase=pending] .cl-steer-label { color: var(--muted-foreground); }
+.cl-steer-queue { display: grid; gap: 6px; background: var(--muted); border-radius: 8px; padding: 8px; }
+.cl-steer-queue ul { display: grid; gap: 6px; }
+.cl-steer-note { position: relative; z-index: 2; grid-column: 2 / -1; display: flex; align-items: center; gap: 5px; min-width: 0; border: 1px solid var(--border); border-radius: 7px; background: var(--card); padding: 4px 6px; }
+.cl-steer-note > span:first-child { flex: 1; min-width: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.cl-steer-compose { position: relative; }
+.cl-steer-compose textarea { display: block; padding-inline-end: 40px; }
+.cl-steer-compose button { position: absolute; inset-inline-end: 5px; inset-block-end: 5px; }
+.cl-steer-hint { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; padding-top: 6px; }
+
+.cl-machine { max-width: 1000px; }
+.cl-machine-card .cl-flow-head { padding: 0 2px; }
+.cl-machine-count { margin-inline-start: auto; }
+.cl-machine-scroll { overflow: auto; max-width: 100%; border: 1px solid var(--border); border-radius: 8px; background: radial-gradient(circle, var(--border) 1px, transparent 1px) 0 0 / 16px 16px, var(--background); }
+.cl-machine-scroll:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.cl-machine-canvas { position: relative; width: 768px; height: 344px; margin-inline: auto; }
+.cl-machine-wires { width: 100%; height: 100%; }
+.cl-machine-wire { fill: none; stroke: var(--muted-foreground); stroke-width: 1; opacity: .72; }
+.cl-machine-wire[data-used=false] { stroke-dasharray: 4 4; opacity: .38; }
+.cl-machine-wires g[data-related=false] { opacity: .25; }
+.cl-machine-pulse, .cl-work-branches .cl-work-light { fill: none; stroke: var(--signal); stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 22 110; stroke-dashoffset: 26; animation: cl-flow-travel 560ms linear both; }
+.cl-flow .cl-machine-node { position: absolute; width: 144px; height: 56px; justify-content: flex-start; padding-inline: 9px; overflow: visible; background: var(--card); border: 1px solid var(--border); text-align: start; }
+.cl-machine-node [data-slot=button-content] { display: grid; gap: 3px; }
+.cl-machine-node small { color: var(--muted-foreground); font-size: 10px; }
+.cl-machine-node strong { font-size: 12px; }
+.cl-machine-node strong span { color: var(--signal); }
+.cl-flow .cl-machine-node[data-current=true] { border-color: var(--signal); box-shadow: 0 0 0 2px color-mix(in srgb, var(--signal) 25%, transparent); }
+.cl-flow .cl-machine-node[data-current=true][data-kind=waiting] { border-color: var(--warning); box-shadow: 0 0 0 2px color-mix(in srgb, var(--warning) 25%, transparent); }
+.cl-flow .cl-machine-edge { position: absolute; transform: translate(-50%, -50%); padding: 0 3px; height: 20px; font: 10px/1 monospace; background: var(--card); }
+
+.cl-workbench { max-width: 940px; container: cl-workbench / inline-size; }
+.cl-work-top { display: grid; grid-template-columns: minmax(0,1fr) 20px minmax(0,1.4fr) 20px minmax(0,1fr); align-items: stretch; }
+.cl-workbench .cl-flow-panel { min-width: 0; }
+.cl-work-title, .cl-work-agent-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+.cl-work-title { justify-content: flex-start; }
+.cl-work-title small, .cl-work-agent-head small, .cl-work-tool-head small { display: block; }
+.cl-work-agent-head { align-items: flex-start; }
+.cl-work-agent-head > [data-slot=badge] { margin-block-start: 4px; }
+.cl-flow .cl-work-agent-trigger, .cl-flow .cl-work-tool-trigger, .cl-flow .cl-work-file { min-width: 0; max-width: 100%; justify-content: flex-start; text-align: start; height: auto; white-space: normal; padding: 4px; }
+.cl-work-agent-trigger > [data-slot=button-content], .cl-work-file > [data-slot=button-content] { min-width: 0; }
+.cl-work-agent-trigger small, .cl-work-tool-head small { overflow-wrap: anywhere; }
+.cl-work-file { width: 100%; }
+.cl-work-file > [data-slot=button-content] { width: 100%; }
+.cl-work-file small { margin-inline-start: auto; white-space: nowrap; }
+.cl-work-file [data-slot=button-content] > span { overflow-wrap: anywhere; }
+.cl-work-file[data-reading=true], .cl-work-history li[data-current=true] { background: var(--muted); color: var(--signal); }
+.cl-work-history { display: grid; gap: 4px; }
+.cl-work-history li { display: flex; align-items: center; gap: 6px; border-radius: 5px; padding: 4px 6px; }
+.cl-work-history svg { width: 13px; height: 13px; }
+
+.cl-work-link { align-self: center; height: 1px; background: var(--border); }
+.cl-work-link[data-live=true] { background: linear-gradient(90deg,var(--border),var(--signal),var(--border)); }
+.cl-work-branches { display: block; width: 100%; height: 52px; }
+.cl-work-branches path { fill: none; stroke: var(--border); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.cl-work-branches .cl-work-light { animation: cl-flow-travel 1.3s linear infinite; }
+.cl-work-tools { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px; align-items: start; }
+.cl-workbench .cl-work-tool { padding: 5px; gap: 4px; }
+.cl-work-tool-trigger > [data-slot=button-content] { width: 100%; display: grid; grid-template-columns: minmax(0,1fr); gap: 6px; }
+.cl-work-tool-head, .cl-work-last { display: flex; align-items: flex-start; gap: 6px; }
+.cl-work-tool-head > span:first-of-type { flex: 1; min-width: 0; }
+.cl-work-tool-head strong, .cl-work-last > span { overflow-wrap: anywhere; }
+.cl-work-last { font-size: 11px; border-top: 1px dashed var(--border); padding-top: 5px; justify-content: space-between; }
+.cl-work-last small { white-space: nowrap; }
+.cl-work-inspector > :is(p,ul) { font-size: 12px; }
+
+.cl-flow-spin { animation: cl-flow-spin 1.4s linear infinite; }
+@keyframes cl-flow-spin { to { transform: rotate(360deg); } }
+@keyframes cl-flow-travel { from { stroke-dashoffset: 25; } to { stroke-dashoffset: -100; } }
+@container cl-workbench (max-width: 630px) {
+  .cl-work-top, .cl-work-tools { grid-template-columns: minmax(0,1fr); gap: 8px; }
+  .cl-work-link { width: 1px; height: 12px; justify-self: center; }
+  .cl-work-branches { display: none; }
+  .cl-work-tools { margin-top: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cl-flow-spin { animation: none; }
+  .cl-machine-pulse, .cl-work-branches .cl-work-light { display: none; }
+}

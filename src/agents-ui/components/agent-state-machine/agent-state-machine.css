@@ -1,0 +1,254 @@
+/* Agent State Machine – palette, edges, state cards, counts and their motion.
+   Every selector is scoped under .aui-agent-state-machine. */
+.aui-agent-state-machine {
+  --asm-title: rgb(0, 0, 0);
+  --asm-name: rgba(0, 0, 0, 0.88);
+  --asm-name-idle: rgba(0, 0, 0, 0.61);
+  --asm-sub: rgba(0, 0, 0, 0.61);
+  --asm-mute: rgba(0, 0, 0, 0.45);
+  --asm-count: rgba(0, 0, 0, 0.61);
+  --asm-count-idle: rgba(0, 0, 0, 0.27);
+  --asm-surface: rgb(255, 255, 255);
+  --asm-state: rgb(255, 255, 255);
+  --asm-state-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.06), 0 1px 1px -1px rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --asm-state-shadow-hover: 0 0 0 0.5px rgba(0, 0, 0, 0.1), 0 2px 6px -2px rgba(0, 0, 0, 0.12);
+  --asm-tile-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.08);
+  --asm-card-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.08), 0 12px 28px -10px rgba(0, 0, 0, 0.18), 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --asm-chip: rgba(0, 0, 0, 0.04);
+  --asm-sep: rgba(0, 0, 0, 0.08);
+  --asm-hover: rgba(0, 0, 0, 0.05);
+  --asm-edge: rgba(0, 0, 0, 0.3);
+  --asm-edge-idle: rgba(0, 0, 0, 0.16);
+  --asm-edge-hot: rgba(0, 0, 0, 0.5);
+  --asm-start: rgba(0, 0, 0, 0.5);
+  --asm-agent: rgba(0, 96, 226, 0.78);
+  --asm-agent-text: rgba(0, 109, 203, 0.95);
+  --asm-agent-soft: rgba(0, 96, 226, 0.08);
+  --asm-amber: rgb(178, 94, 0);
+  --asm-amber-soft: rgba(255, 156, 0, 0.16);
+  --asm-amber-ring: rgba(240, 160, 30, 0.6);
+  --asm-red: rgba(215, 36, 0, 0.855);
+  --asm-red-soft: rgba(245, 43, 0, 0.094);
+  --asm-red-ring: rgba(229, 72, 77, 0.55);
+  --asm-green: rgba(0, 125, 46, 0.88);
+  --asm-green-soft: rgba(0, 164, 51, 0.098);
+  --asm-green-ring: rgba(31, 168, 85, 0.45);
+  --asm-primary: rgb(0, 0, 0);
+  --asm-primary-ink: rgb(255, 255, 255);
+  --asm-focus: rgba(0, 96, 226, 0.7);
+  --asm-ease: cubic-bezier(0.32, 0.72, 0.24, 1);
+  color: var(--asm-name);
+  font-feature-settings: normal;
+}
+:where(.dark, [data-theme=dark]) .aui-agent-state-machine,
+.aui-agent-state-machine:where(.dark, [data-theme=dark]) {
+  --asm-title: rgb(255, 255, 255);
+  --asm-name: rgba(255, 255, 255, 0.9);
+  --asm-name-idle: rgba(255, 255, 255, 0.62);
+  --asm-sub: rgba(255, 255, 255, 0.62);
+  --asm-mute: rgba(255, 255, 255, 0.46);
+  --asm-count: rgba(255, 255, 255, 0.62);
+  --asm-count-idle: rgba(255, 255, 255, 0.28);
+  --asm-surface: rgb(28, 28, 30);
+  --asm-state: rgb(44, 44, 47);
+  --asm-state-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.08), 0 1px 2px 0 rgba(0, 0, 0, 0.4);
+  --asm-state-shadow-hover: 0 0 0 0.5px rgba(255, 255, 255, 0.16), 0 2px 6px -2px rgba(0, 0, 0, 0.6);
+  --asm-tile-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.14), 0 1px 2px 0 rgba(0, 0, 0, 0.4);
+  --asm-card-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.1), 0 12px 28px -10px rgba(0, 0, 0, 0.6);
+  --asm-chip: rgba(255, 255, 255, 0.07);
+  --asm-sep: rgba(255, 255, 255, 0.08);
+  --asm-hover: rgba(255, 255, 255, 0.07);
+  --asm-edge: rgba(255, 255, 255, 0.32);
+  --asm-edge-idle: rgba(255, 255, 255, 0.16);
+  --asm-edge-hot: rgba(255, 255, 255, 0.56);
+  --asm-start: rgba(255, 255, 255, 0.56);
+  --asm-agent: rgba(77, 141, 255, 0.85);
+  --asm-agent-text: rgb(127, 176, 255);
+  --asm-agent-soft: rgba(77, 141, 255, 0.14);
+  --asm-amber: rgb(255, 179, 92);
+  --asm-amber-soft: rgba(255, 170, 60, 0.16);
+  --asm-amber-ring: rgba(255, 190, 90, 0.6);
+  --asm-red: rgb(255, 128, 122);
+  --asm-red-soft: rgba(255, 90, 80, 0.16);
+  --asm-red-ring: rgba(255, 99, 105, 0.55);
+  --asm-green: rgb(92, 220, 140);
+  --asm-green-soft: rgba(61, 214, 140, 0.13);
+  --asm-green-ring: rgba(61, 214, 140, 0.45);
+  --asm-primary: rgb(255, 255, 255);
+  --asm-primary-ink: rgb(28, 28, 30);
+  --asm-focus: rgba(77, 141, 255, 0.8);
+}
+
+/* ---------- pixel mark ---------- */
+.aui-agent-state-machine .asm-mark i {
+  display: block;
+  border-radius: 0.75px;
+  background: var(--asm-agent);
+}
+.aui-agent-state-machine .asm-mark[data-live] i { animation: asm-pixel 1.2s ease-in-out infinite both; }
+@keyframes asm-pixel { 0%, 100% { opacity: 1; } 50% { opacity: 0.2; } }
+
+.aui-agent-state-machine .asm-pulse { animation: asm-pulse 1.6s ease-in-out infinite; }
+@keyframes asm-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+/* ---------- header badge ---------- */
+.aui-agent-state-machine .asm-badge { background: var(--asm-agent-soft); color: var(--asm-agent-text); }
+.aui-agent-state-machine .asm-badge[data-state=waiting] { background: var(--asm-amber-soft); color: var(--asm-amber); }
+.aui-agent-state-machine .asm-badge[data-state=error] { background: var(--asm-red-soft); color: var(--asm-red); }
+.aui-agent-state-machine .asm-badge[data-state=final] { background: var(--asm-green-soft); color: var(--asm-green); }
+
+/* ---------- tiles ---------- */
+.aui-agent-state-machine .asm-tile {
+  background: var(--asm-state);
+  box-shadow: var(--asm-tile-shadow);
+  color: var(--asm-title);
+}
+.aui-agent-state-machine .asm-tile svg { width: 11px; height: 11px; display: block; }
+.aui-agent-state-machine .asm-tiles .asm-tile + .asm-tile { margin-left: -5px; }
+.aui-agent-state-machine .asm-tiles .asm-tile:nth-child(2) { transform: translateY(-1px) rotate(4deg); }
+.aui-agent-state-machine .asm-tiles .asm-tile:nth-child(3) { transform: rotate(-3deg); }
+
+/* ---------- edges ---------- */
+.aui-agent-state-machine .asm-edge { color: var(--asm-edge-idle); transition: color 0.28s ease, opacity 0.28s ease; }
+.aui-agent-state-machine .asm-edge[data-taken] { color: var(--asm-edge); }
+.aui-agent-state-machine .asm-edge[data-hot] { color: var(--asm-edge-hot); }
+.aui-agent-state-machine .asm-edge[data-last] { color: color-mix(in srgb, var(--asm-agent) 70%, transparent); }
+.aui-agent-state-machine .asm-edge[data-dim] { opacity: 0.3; }
+.aui-agent-state-machine .asm-edge .asm-line { fill: none; stroke: currentColor; stroke-width: 1.5; }
+.aui-agent-state-machine .asm-edge .asm-head { fill: currentColor; stroke-width: 1.5; }
+.aui-agent-state-machine .asm-line { animation: asm-fade 0.2s ease backwards; }
+.aui-agent-state-machine .asm-head { animation: asm-fade 0.24s ease backwards; }
+@keyframes asm-fade { from { opacity: 0; } to { opacity: 1; } }
+.aui-agent-state-machine .asm-start { fill: var(--asm-start); }
+
+.aui-agent-state-machine .asm-dot {
+  fill: var(--asm-state);
+  stroke: var(--asm-edge-idle);
+  stroke-width: 1.5;
+  transition: stroke 0.28s ease, opacity 0.28s ease;
+}
+.aui-agent-state-machine .asm-dot[data-taken] { stroke: var(--asm-edge); }
+.aui-agent-state-machine .asm-dot[data-hot] { stroke: var(--asm-edge-hot); }
+.aui-agent-state-machine .asm-dot[data-last] { stroke: color-mix(in srgb, var(--asm-agent) 70%, transparent); }
+.aui-agent-state-machine .asm-dot[data-dim] { opacity: 0.3; }
+
+.aui-agent-state-machine .asm-light path {
+  fill: none;
+  stroke: var(--asm-agent);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-opacity: 0.24;
+  filter: drop-shadow(0 0 1.5px color-mix(in srgb, var(--asm-agent) 35%, transparent));
+}
+
+/* ---------- state cards ---------- */
+.aui-agent-state-machine .asm-state {
+  background-color: var(--asm-state);
+  box-shadow: var(--asm-state-shadow);
+  transition: box-shadow 0.2s ease, opacity 0.28s ease, background-color 0.3s ease;
+  animation: asm-in 0.36s var(--asm-ease) backwards;
+  outline: none;
+}
+@keyframes asm-in { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: none; } }
+.aui-agent-state-machine .asm-state:hover:not([data-now]) { box-shadow: var(--asm-state-shadow-hover); }
+.aui-agent-state-machine .asm-state:focus-visible,
+.aui-agent-state-machine .asm-count:focus-visible { outline: 2px solid var(--asm-focus); outline-offset: 2px; }
+.aui-agent-state-machine .asm-state[data-dim] { opacity: 0.45; }
+.aui-agent-state-machine .asm-state .asm-name { color: var(--asm-name-idle); }
+.aui-agent-state-machine .asm-state[data-seen] .asm-name { color: var(--asm-name); }
+.aui-agent-state-machine .asm-state[data-now] .asm-name { color: var(--asm-title); }
+.aui-agent-state-machine .asm-state .asm-meta { color: var(--asm-mute); }
+.aui-agent-state-machine .asm-glyph { color: var(--asm-sc); }
+
+.aui-agent-state-machine .asm-state[data-now][data-kind=normal] {
+  background-image:
+    radial-gradient(90% 130% at 0% 0%, color-mix(in srgb, var(--asm-agent) 16%, transparent), transparent 70%),
+    radial-gradient(70% 120% at 100% 100%, color-mix(in srgb, var(--asm-agent) 9%, transparent), transparent 70%);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--asm-agent) 55%, transparent), 0 4px 14px -4px color-mix(in srgb, var(--asm-agent) 40%, transparent);
+}
+.aui-agent-state-machine .asm-state[data-now][data-kind=normal]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 38%, color-mix(in srgb, var(--asm-agent) 9%, transparent) 50%, transparent 62%) 150% 0 / 250% 100% no-repeat;
+  animation: asm-sheen 1.8s ease-in-out infinite;
+}
+@keyframes asm-sheen { from { background-position-x: 150%; } to { background-position-x: -50%; } }
+.aui-agent-state-machine .asm-state[data-now][data-kind=normal] .asm-meta { color: var(--asm-agent-text); }
+
+.aui-agent-state-machine .asm-state[data-now][data-kind=waiting] {
+  background-image: linear-gradient(var(--asm-amber-soft), var(--asm-amber-soft));
+  box-shadow: 0 0 0 1px var(--asm-amber-ring), 0 0 0 0 transparent;
+  animation: asm-in 0.36s var(--asm-ease) backwards, asm-ask 2s ease-in-out infinite;
+}
+@keyframes asm-ask {
+  0%, 100% { box-shadow: 0 0 0 1px var(--asm-amber-ring), 0 0 0 0 transparent; }
+  50% { box-shadow: 0 0 0 1px var(--asm-amber-ring), 0 0 0 4px var(--asm-amber-soft); }
+}
+.aui-agent-state-machine .asm-state[data-now][data-kind=waiting] :is(.asm-meta, .asm-glyph) { color: var(--asm-amber); }
+.aui-agent-state-machine .asm-state[data-now][data-kind=error] {
+  background-image: linear-gradient(var(--asm-red-soft), var(--asm-red-soft));
+  box-shadow: 0 0 0 1px var(--asm-red-ring);
+}
+.aui-agent-state-machine .asm-state[data-now][data-kind=error] :is(.asm-meta, .asm-glyph) { color: var(--asm-red); }
+.aui-agent-state-machine .asm-state[data-now][data-kind=final] {
+  background-image: linear-gradient(var(--asm-green-soft), var(--asm-green-soft));
+  box-shadow: 0 0 0 1px var(--asm-green-ring);
+}
+.aui-agent-state-machine .asm-state[data-now][data-kind=final] :is(.asm-meta, .asm-glyph) { color: var(--asm-green); }
+
+/* ---------- counts ---------- */
+.aui-agent-state-machine .asm-count {
+  background: var(--asm-state);
+  box-shadow: var(--asm-state-shadow);
+  transform: translate(-50%, -50%);
+  transition: box-shadow 0.2s ease, opacity 0.28s ease, color 0.2s ease;
+  animation: asm-chip 0.3s var(--asm-ease) 0.7s backwards;
+  color: var(--asm-count-idle);
+  outline: none;
+}
+.aui-agent-state-machine .asm-count[data-taken] { color: var(--asm-count); }
+.aui-agent-state-machine .asm-count:hover { box-shadow: var(--asm-state-shadow-hover); }
+.aui-agent-state-machine .asm-count[data-dim] { opacity: 0.35; }
+@keyframes asm-chip { from { opacity: 0; transform: translate(-50%, -50%) scale(0.85); } to { opacity: 1; transform: translate(-50%, -50%); } }
+.aui-agent-state-machine .asm-count-n { animation: asm-tick 0.42s var(--asm-ease); }
+@keyframes asm-tick { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+
+/* ---------- card (popover) ---------- */
+.aui-agent-state-machine .asm-card {
+  background: var(--asm-surface);
+  box-shadow: var(--asm-card-shadow);
+  color: var(--asm-name);
+  animation: asm-pop 0.18s var(--asm-ease);
+}
+@keyframes asm-pop { from { opacity: 0; transform: translateY(-3px) scale(0.98); } to { opacity: 1; transform: none; } }
+.aui-agent-state-machine .asm-card[data-side=top] { animation-name: asm-pop-up; }
+@keyframes asm-pop-up { from { opacity: 0; transform: translateY(3px) scale(0.98); } to { opacity: 1; transform: none; } }
+.aui-agent-state-machine .asm-chip-tag { background: var(--asm-chip); color: var(--asm-sub); }
+.aui-agent-state-machine .asm-chip-tag[data-tone=waiting] { background: var(--asm-amber-soft); color: var(--asm-amber); }
+.aui-agent-state-machine .asm-chip-tag[data-tone=error] { background: var(--asm-red-soft); color: var(--asm-red); }
+.aui-agent-state-machine .asm-chip-tag[data-tone=final] { background: var(--asm-green-soft); color: var(--asm-green); }
+.aui-agent-state-machine .asm-chip-tag[data-tone=now] { background: var(--asm-agent-soft); color: var(--asm-agent-text); }
+.aui-agent-state-machine .asm-close { color: var(--asm-mute); transition: background-color 0.16s ease, color 0.16s ease; outline: none; }
+.aui-agent-state-machine .asm-close:hover { background: var(--asm-hover); color: var(--asm-sub); }
+.aui-agent-state-machine .asm-card :focus-visible { outline: 2px solid var(--asm-focus); outline-offset: 2px; }
+.aui-agent-state-machine .asm-sep { border-top: 0.5px solid var(--asm-sep); }
+.aui-agent-state-machine .asm-btn {
+  background: var(--asm-state);
+  color: var(--asm-title);
+  box-shadow: var(--asm-state-shadow);
+  transition: box-shadow 0.16s ease, opacity 0.16s ease;
+}
+.aui-agent-state-machine .asm-btn:hover { box-shadow: var(--asm-state-shadow-hover); }
+.aui-agent-state-machine .asm-btn[data-primary] { background: var(--asm-primary); color: var(--asm-primary-ink); box-shadow: none; }
+.aui-agent-state-machine .asm-btn[data-primary]:hover { opacity: 0.88; }
+
+@media (prefers-reduced-motion: reduce) {
+  .aui-agent-state-machine *, .aui-agent-state-machine *::before, .aui-agent-state-machine *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .aui-agent-state-machine .asm-light { display: none; }
+}

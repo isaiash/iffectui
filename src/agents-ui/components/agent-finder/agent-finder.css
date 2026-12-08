@@ -1,0 +1,146 @@
+/* Agent Finder – Finder-window palette, folder/document art, pixel twinkle and entry motion.
+   Everything is scoped under .aui-agent-finder (the menu, Quick Look and the Get Info sheet carry the class too). */
+.aui-agent-finder {
+  --afd-card: #ffffff;
+  --afd-ink: rgba(0, 0, 0, 0.85);
+  --afd-sub: rgba(0, 0, 0, 0.6);
+  --afd-mute: rgba(0, 0, 0, 0.42);
+  --afd-faint: rgba(0, 0, 0, 0.22);
+  --afd-line: rgba(0, 0, 0, 0.1);
+  --afd-line-2: rgba(0, 0, 0, 0.06);
+  --afd-fill: rgba(0, 0, 0, 0.05);
+  --afd-sel-art: rgba(0, 0, 0, 0.07);
+  --afd-sel: rgb(10, 100, 214);
+  --afd-odd: rgba(0, 0, 0, 0.027);
+  --afd-track: rgba(0, 0, 0, 0.1);
+  --afd-pre: rgba(0, 0, 0, 0.035);
+  --afd-scrim: rgba(0, 0, 0, 0.12);
+  --afd-focus: rgba(0, 96, 226, 0.7);
+  --afd-search-ring: rgba(0, 0, 0, 0.18);
+  --afd-blue: rgb(10, 132, 255);
+  --afd-orange: rgb(255, 159, 10);
+  --afd-red: rgb(255, 69, 58);
+  --afd-green: rgb(48, 209, 88);
+  --afd-fail: rgb(215, 36, 0);
+  --afd-folder-back: rgb(61, 155, 233);
+  --afd-folder-top: rgb(124, 203, 250);
+  --afd-folder-bottom: rgb(79, 178, 242);
+  --afd-folder-line: rgb(182, 227, 253);
+  --afd-stamp: rgb(47, 136, 210);
+  --afd-stamp-hi: rgba(255, 255, 255, 0.45);
+  --afd-window-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.06), 0 1px 1px -1px rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --afd-pop-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.1), 0 18px 40px -12px rgba(0, 0, 0, 0.28), 0 2px 6px 0 rgba(0, 0, 0, 0.06);
+  --afd-view-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.08), 0 1px 2px 0 rgba(0, 0, 0, 0.12);
+  --afd-ease: cubic-bezier(0.32, 0.72, 0.24, 1);
+  color: var(--afd-ink);
+}
+.dark .aui-agent-finder,
+[data-theme=dark] .aui-agent-finder,
+.aui-agent-finder:where(.dark, [data-theme=dark]) {
+  --afd-card: rgb(28, 28, 30);
+  --afd-ink: rgba(255, 255, 255, 0.88);
+  --afd-sub: rgba(255, 255, 255, 0.62);
+  --afd-mute: rgba(255, 255, 255, 0.42);
+  --afd-faint: rgba(255, 255, 255, 0.22);
+  --afd-line: rgba(255, 255, 255, 0.12);
+  --afd-line-2: rgba(255, 255, 255, 0.06);
+  --afd-fill: rgba(255, 255, 255, 0.07);
+  --afd-sel-art: rgba(255, 255, 255, 0.1);
+  --afd-sel: rgb(10, 95, 208);
+  --afd-odd: rgba(255, 255, 255, 0.035);
+  --afd-track: rgba(255, 255, 255, 0.14);
+  --afd-pre: rgba(255, 255, 255, 0.05);
+  --afd-scrim: rgba(0, 0, 0, 0.35);
+  --afd-focus: rgba(77, 150, 255, 0.85);
+  --afd-search-ring: rgba(255, 255, 255, 0.24);
+  --afd-fail: rgb(255, 123, 107);
+  --afd-folder-back: rgb(47, 143, 221);
+  --afd-folder-top: rgb(108, 193, 246);
+  --afd-folder-bottom: rgb(66, 166, 234);
+  --afd-folder-line: rgb(154, 214, 251);
+  --afd-stamp: rgb(36, 121, 192);
+  --afd-stamp-hi: rgba(255, 255, 255, 0.35);
+  --afd-window-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.08), 0 1px 2px 0 rgba(0, 0, 0, 0.4);
+  --afd-pop-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.12), 0 18px 40px -12px rgba(0, 0, 0, 0.7);
+}
+
+/* Focus rings only for the keyboard */
+.aui-agent-finder :focus-visible { outline: 2px solid var(--afd-focus); outline-offset: 2px; }
+.aui-agent-finder .afd-icon:focus-visible { outline: none; }
+.aui-agent-finder .afd-icon:focus-visible .afd-icon-art { outline: 2px solid var(--afd-focus); outline-offset: 0; }
+.aui-agent-finder .afd-row:focus-visible { outline-offset: -2px; }
+.aui-agent-finder .afd-search input:focus-visible { outline: none; }
+
+/* Folder change: the view fades in, icons pop one after another */
+.aui-agent-finder .afd-content { animation: afd-in 260ms var(--afd-ease); }
+.aui-agent-finder .afd-icon { animation: afd-pop 300ms var(--afd-ease) both; }
+.aui-agent-finder .afd-preview-art { animation: afd-pop 280ms var(--afd-ease); }
+@keyframes afd-in { from { opacity: 0; transform: scale(0.985); } to { opacity: 1; transform: none; } }
+@keyframes afd-pop { from { opacity: 0; scale: 0.92; } to { opacity: 1; scale: none; } }
+
+/* A running agent's pixel mark twinkles in a diagonal wave */
+.aui-agent-finder .afd-stamp > g { transition: opacity 0.24s ease; }
+.aui-agent-finder .afd-stamp[data-running] > g { animation: afd-pixel 1.2s ease-in-out infinite; }
+@keyframes afd-pixel { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+
+/* Progress: grows smoothly; without a value it shimmers */
+.aui-agent-finder .afd-progress [data-slot=progress-indicator] {
+  border-radius: 2px;
+  background: var(--afd-blue);
+  transition: transform 0.6s var(--afd-ease);
+}
+.aui-agent-finder .afd-progress[data-shimmer] [data-slot=progress-indicator] {
+  width: 36%;
+  transform: none !important;
+  animation: afd-shimmer 1.4s ease-in-out infinite;
+}
+@keyframes afd-shimmer { from { translate: -100% 0; } to { translate: 280% 0; } }
+.aui-agent-finder .afd-row[aria-selected=true] .afd-progress { background: rgba(255, 255, 255, 0.35); }
+.aui-agent-finder .afd-row[aria-selected=true] .afd-progress [data-slot=progress-indicator] { background: #fff; }
+
+/* Icons glide to new places; a dragged icon follows the pointer */
+.aui-agent-finder .afd-icon { transition: transform 0.3s var(--afd-ease); }
+.aui-agent-finder .afd-icon[data-dragging] { transition: none; z-index: 2; cursor: grabbing; }
+
+/* Disclosure triangle */
+.aui-agent-finder .afd-tri { transition: transform 0.16s var(--afd-ease); }
+.aui-agent-finder [aria-expanded=true] > .afd-cell-name .afd-tri { transform: rotate(90deg); }
+
+/* Menu and Quick Look scale in */
+.aui-agent-finder.afd-menu[data-state=open] { animation: afd-menu 180ms var(--afd-ease); }
+.aui-agent-finder.afd-menu[data-state=closed] { animation: none; }
+@keyframes afd-menu { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: none; } }
+.aui-agent-finder .afd-look-wrap[data-state=open] { animation: afd-fade 180ms ease; }
+.aui-agent-finder .afd-look[data-state=open] { animation: afd-look 260ms var(--afd-ease); }
+.aui-agent-finder .afd-look-wrap[data-state=closed], .aui-agent-finder .afd-look[data-state=closed] { animation: none; }
+@keyframes afd-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes afd-look { from { opacity: 0; transform: translate(-50%, -50%) scale(0.94); } to { opacity: 1; transform: translate(-50%, -50%); } }
+
+/* Two lines under an icon, then … */
+.aui-agent-finder .afd-name-text {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+.aui-agent-finder .afd-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aui-agent-finder .afd-content,
+  .aui-agent-finder .afd-icon,
+  .aui-agent-finder .afd-preview-art,
+  .aui-agent-finder .afd-stamp[data-running] > g,
+  .aui-agent-finder.afd-menu[data-state=open],
+  .aui-agent-finder .afd-look-wrap[data-state=open],
+  .aui-agent-finder .afd-look[data-state=open],
+  .aui-agent-finder .afd-progress[data-shimmer] [data-slot=progress-indicator] { animation: none; }
+  .aui-agent-finder .afd-icon,
+  .aui-agent-finder .afd-tri,
+  .aui-agent-finder .afd-progress [data-slot=progress-indicator] { transition: none; }
+}

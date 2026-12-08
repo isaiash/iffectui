@@ -1,0 +1,138 @@
+/* Agent Crew – tokens, keyframes, connector drawing, handoff lights and the Gradient Floor.
+   Every selector is scoped under .aui-agent-crew (the crew root and its floating panels). */
+.aui-agent-crew {
+  --acr-card: #ffffff;
+  --acr-ink: #000000;
+  --acr-ink-2: rgba(0, 0, 0, 0.88);
+  --acr-sub: rgba(0, 0, 0, 0.61);
+  --acr-mute: rgba(0, 0, 0, 0.45);
+  --acr-track: rgba(0, 0, 0, 0.06);
+  --acr-line: rgba(0, 0, 0, 0.08);
+  --acr-chip: rgba(0, 0, 0, 0.04);
+  --acr-hover: rgba(0, 0, 0, 0.05);
+  --acr-press: rgba(0, 0, 0, 0.07);
+  --acr-soft: rgba(0, 0, 0, 0.06);
+  --acr-soft-2: rgba(0, 0, 0, 0.09);
+  --acr-primary: rgba(0, 0, 0, 0.88);
+  --acr-primary-ink: rgb(252, 252, 252);
+  --acr-blue: rgba(0, 96, 226, 0.78);
+  --acr-purple: rgba(166, 81, 240, 0.85);
+  --acr-cyan: rgba(20, 179, 240, 0.85);
+  --acr-green: rgba(95, 200, 138, 0.9);
+  --acr-pink: rgba(229, 72, 142, 0.85);
+  --acr-amber: rgba(222, 160, 24, 0.9);
+  --acr-orange: rgb(242, 138, 46);
+  --acr-orange-ink: rgb(178, 94, 0);
+  --acr-orange-bg: rgba(255, 156, 0, 0.16);
+  --acr-red: rgb(229, 72, 77);
+  --acr-red-ink: rgb(196, 35, 42);
+  --acr-red-bg: rgba(229, 72, 77, 0.12);
+  --acr-run-ink: rgba(0, 109, 203, 0.95);
+  --acr-run-bg: rgba(0, 143, 245, 0.098);
+  --acr-done-ink: rgba(0, 125, 46, 0.88);
+  --acr-done-bg: rgba(0, 164, 51, 0.098);
+  --acr-rest-bg: rgba(0, 0, 0, 0.06);
+  --acr-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.06), 0 1px 1px -1px rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --acr-shadow-hover: 0 0 0 0.5px rgba(0, 0, 0, 0.1), 0 2px 6px -2px rgba(0, 0, 0, 0.12);
+  --acr-pop: 0 0 0 0.5px rgba(0, 0, 0, 0.08), 0 12px 28px -10px rgba(0, 0, 0, 0.18), 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --acr-focus: rgba(0, 109, 203, 0.55);
+  --acr-ease: cubic-bezier(0.32, 0.72, 0.24, 1);
+  --acr-floor-light: rgba(255, 255, 255, 0.9);
+}
+.dark .aui-agent-crew,
+.aui-agent-crew:where(.dark, [data-theme=dark]),
+[data-theme=dark] .aui-agent-crew {
+  --acr-card: #1c1c1e;
+  --acr-ink: #ffffff;
+  --acr-ink-2: rgba(255, 255, 255, 0.9);
+  --acr-sub: rgba(255, 255, 255, 0.62);
+  --acr-mute: rgba(255, 255, 255, 0.46);
+  --acr-track: rgba(255, 255, 255, 0.07);
+  --acr-line: rgba(255, 255, 255, 0.08);
+  --acr-chip: rgba(255, 255, 255, 0.05);
+  --acr-hover: rgba(255, 255, 255, 0.06);
+  --acr-press: rgba(255, 255, 255, 0.07);
+  --acr-soft: rgba(255, 255, 255, 0.07);
+  --acr-soft-2: rgba(255, 255, 255, 0.1);
+  --acr-blue: rgba(77, 141, 255, 0.85);
+  --acr-orange: #f2a15c;
+  --acr-orange-ink: #f2a15c;
+  --acr-orange-bg: rgba(242, 161, 92, 0.15);
+  --acr-red: #ff6b61;
+  --acr-red-ink: #ff8a80;
+  --acr-red-bg: rgba(255, 107, 97, 0.15);
+  --acr-run-ink: rgb(108, 188, 255);
+  --acr-run-bg: rgba(79, 176, 254, 0.14);
+  --acr-done-ink: rgb(111, 211, 152);
+  --acr-done-bg: rgba(70, 200, 120, 0.14);
+  --acr-rest-bg: rgba(255, 255, 255, 0.07);
+  --acr-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.08), 0 1px 2px 0 rgba(0, 0, 0, 0.4);
+  --acr-shadow-hover: 0 0 0 0.5px rgba(255, 255, 255, 0.14), 0 2px 6px -2px rgba(0, 0, 0, 0.55);
+  --acr-pop: 0 0 0 0.5px rgba(255, 255, 255, 0.1), 0 12px 28px -10px rgba(0, 0, 0, 0.6), 0 1px 2px 0 rgba(0, 0, 0, 0.3);
+  --acr-focus: rgba(108, 188, 255, 0.6);
+  --acr-floor-light: rgba(255, 255, 255, 0.75);
+}
+
+/* Cards rise in, connectors draw themselves */
+.aui-agent-crew .acr-in { animation: acr-in 380ms var(--acr-ease) both; }
+@keyframes acr-in { from { opacity: 0; transform: translateY(6px) scale(0.98); } to { opacity: 1; transform: none; } }
+
+.aui-agent-crew .acr-link {
+  fill: none;
+  stroke-width: 1.5px;
+  stroke-dasharray: 1 1;
+  stroke-linecap: round;
+  transition: opacity 0.5s ease;
+  animation: acr-draw 520ms var(--acr-ease) 120ms both;
+}
+@keyframes acr-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.aui-agent-crew .acr-dot { stroke-width: 1.5px; fill: var(--acr-card); }
+
+/* Handoff light: stacked dashes of shrinking length – bright core, fading ends */
+.aui-agent-crew .acr-comet path { fill: none; stroke-width: 1.5px; stroke-linecap: butt; }
+
+/* Working agents: pixel wave, spinner, shimmering activity */
+.aui-agent-crew .acr-px { transition: opacity 0.3s ease; }
+.aui-agent-crew .acr-px[data-off] { opacity: 0; }
+.aui-agent-crew .acr-mark[data-active] .acr-px { opacity: 1; animation: acr-pixel 1.2s ease-in-out infinite; }
+@keyframes acr-pixel { 0%, 100% { opacity: 1; } 50% { opacity: 0.2; } }
+.aui-agent-crew .acr-spin { animation: acr-spin 0.9s linear infinite; }
+@keyframes acr-spin { to { transform: rotate(360deg); } }
+.aui-agent-crew .acr-shine {
+  background-image: linear-gradient(90deg, var(--acr-sub) 0, var(--acr-sub) 35%, var(--acr-ink) 50%, var(--acr-sub) 65%, var(--acr-sub) 100%);
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: acr-shine 2s linear infinite;
+}
+@keyframes acr-shine { from { background-position: 100% 0; } to { background-position: 0 0; } }
+.aui-agent-crew .acr-meter-fill { transition: width 0.7s var(--acr-ease), background-color 0.4s ease; }
+
+/* Gradient Floor: the card a handoff reaches lights up from the edge the light came in by */
+.aui-agent-crew .acr-floor { position: absolute; inset: 0; border-radius: inherit; overflow: hidden; pointer-events: none; animation: acr-got 950ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes acr-got { 0%, 30% { opacity: 1; } 100% { opacity: 0; } }
+.aui-agent-crew .acr-floor__blob,
+.aui-agent-crew .acr-floor__light { position: absolute; border-radius: 50%; animation: 950ms ease-in-out both; }
+.aui-agent-crew .acr-floor__blob { background: radial-gradient(closest-side, var(--acr-fc) 0%, color-mix(in srgb, var(--acr-fc) 85%, transparent) 45%, transparent 100%); filter: blur(12px); }
+.aui-agent-crew .acr-floor__light { background: radial-gradient(closest-side, var(--acr-floor-light), transparent); filter: blur(10px); opacity: 0.3; }
+.aui-agent-crew .acr-floor[data-edge=bottom] .acr-floor__blob { left: -20%; right: -20%; top: 50%; height: 110%; transform-origin: 50% 100%; animation-name: acr-rise-up; }
+.aui-agent-crew .acr-floor[data-edge=bottom] .acr-floor__light { left: 0; right: 0; top: 62%; height: 80%; transform-origin: 50% 100%; animation-name: acr-rise-up; }
+.aui-agent-crew .acr-floor[data-edge=top] .acr-floor__blob { left: -20%; right: -20%; bottom: 50%; height: 110%; transform-origin: 50% 0; animation-name: acr-rise-down; }
+.aui-agent-crew .acr-floor[data-edge=top] .acr-floor__light { left: 0; right: 0; bottom: 62%; height: 80%; transform-origin: 50% 0; animation-name: acr-rise-down; }
+.aui-agent-crew .acr-floor[data-edge=left] .acr-floor__blob { top: -30%; bottom: -30%; right: 55%; width: 90%; transform-origin: 0 50%; animation-name: acr-rise-right; }
+.aui-agent-crew .acr-floor[data-edge=left] .acr-floor__light { top: -10%; bottom: -10%; right: 65%; width: 70%; transform-origin: 0 50%; animation-name: acr-rise-right; }
+@keyframes acr-rise-up { from { transform: none; } to { transform: translateY(-30%) scale(1.08, 2); } }
+@keyframes acr-rise-down { from { transform: none; } to { transform: translateY(30%) scale(1.08, 2); } }
+@keyframes acr-rise-right { from { transform: none; } to { transform: translateX(30%) scale(2, 1.08); } }
+
+/* Floating panels */
+.aui-agent-crew.acr-pop { animation: acr-pop 200ms var(--acr-ease) both; }
+@keyframes acr-pop { from { opacity: 0; transform: translateY(-4px) scale(0.98); } to { opacity: 1; transform: none; } }
+.aui-agent-crew .acr-chev { transition: transform 0.2s var(--acr-ease); }
+
+@media (prefers-reduced-motion: reduce) {
+  .aui-agent-crew *, .aui-agent-crew.acr-pop { animation: none !important; transition: none !important; }
+  .aui-agent-crew .acr-shine { -webkit-text-fill-color: currentColor; background: none; }
+  .aui-agent-crew .acr-floor, .aui-agent-crew .acr-comet { display: none; }
+}

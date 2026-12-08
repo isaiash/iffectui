@@ -1,0 +1,117 @@
+/* Agent Time Split – palette, tick strip, shimmer and focus/dim states.
+   Every selector is scoped under .aui-agent-time-split. */
+.aui-agent-time-split {
+  --ats-c0: #0190fe;
+  --ats-c1: #a651f0;
+  --ats-c2: #ee3e9e;
+  --ats-c3: #e8b000;
+  --ats-c4: rgba(0, 0, 0, 0.14);
+  --ats-title: rgb(0, 0, 0);
+  --ats-strong: rgba(0, 0, 0, 0.88);
+  --ats-mute: rgba(0, 0, 0, 0.45);
+  --ats-frame: rgba(0, 0, 0, 0.02);
+  --ats-frame-ring: inset 0 0 0 0.5px rgba(0, 0, 0, 0.06);
+  --ats-surface: rgb(255, 255, 255);
+  --ats-surface-hover: rgb(255, 255, 255);
+  --ats-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.06), 0 1px 1px -1px rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --ats-focus: rgba(0, 96, 226, 0.7);
+  --ats-ease: cubic-bezier(0.32, 0.72, 0.24, 1);
+  container-type: inline-size;
+  background: var(--ats-frame);
+  box-shadow: var(--ats-frame-ring);
+}
+:where(.dark, [data-theme=dark]) .aui-agent-time-split,
+.aui-agent-time-split:where(.dark, [data-theme=dark]) {
+  --ats-c0: #2f9bff;
+  --ats-c1: #b77cf5;
+  --ats-c2: #f45cae;
+  --ats-c3: #f0c23a;
+  --ats-c4: rgba(255, 255, 255, 0.18);
+  --ats-title: rgb(255, 255, 255);
+  --ats-strong: rgba(255, 255, 255, 0.9);
+  --ats-mute: rgba(255, 255, 255, 0.45);
+  --ats-frame: rgba(255, 255, 255, 0.024);
+  --ats-frame-ring: inset 0 0 0 0.5px rgba(255, 255, 255, 0.08);
+  --ats-surface: rgb(28, 28, 31);
+  --ats-surface-hover: rgb(37, 37, 40);
+  --ats-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.4);
+  --ats-focus: rgba(77, 141, 255, 0.8);
+}
+
+.aui-agent-time-split .ats-surface { background: var(--ats-surface); box-shadow: var(--ats-shadow); }
+.aui-agent-time-split .ats-btn { transition: background-color 0.16s ease; }
+.aui-agent-time-split .ats-btn:hover { background: var(--ats-surface-hover); }
+.aui-agent-time-split .ats-btn svg { transition: transform 0.2s var(--ats-ease); }
+.aui-agent-time-split .ats-btn:hover svg { transform: translateX(2px); }
+.aui-agent-time-split .ats-btn:focus-visible,
+.aui-agent-time-split .ats-part:focus-visible {
+  outline: 2px solid var(--ats-focus);
+  outline-offset: 2px;
+  box-shadow: var(--ats-shadow);
+}
+.aui-agent-time-split .ats-part:focus-visible { box-shadow: none; }
+
+/* ticks */
+.aui-agent-time-split .ats-tick {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.5px;
+  background: var(--c);
+  transform-origin: 50% 100%;
+  transition: opacity 0.2s ease;
+  animation: ats-grow 0.42s var(--ats-ease) var(--d, 0ms) backwards;
+}
+.aui-agent-time-split .ats-tick[data-live]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(to top, transparent, rgba(255, 255, 255, 0.85), transparent);
+  background-size: 100% 300%;
+  background-repeat: no-repeat;
+  animation: ats-shine 1.3s linear infinite;
+}
+@keyframes ats-grow {
+  from { transform: scaleY(0.2); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+@keyframes ats-shine {
+  from { background-position: 0 100%; }
+  to { background-position: 0 -100%; }
+}
+
+/* parts and legend */
+.aui-agent-time-split .ats-part::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 2px;
+  bottom: 2px;
+  width: 1.5px;
+  border-radius: 1px;
+  background: var(--c);
+}
+.aui-agent-time-split .ats-legend-item { transition: color 0.16s ease, opacity 0.2s ease; }
+.aui-agent-time-split .ats-part { transition: opacity 0.2s ease; }
+.aui-agent-time-split[data-focus] .ats-tick:not([data-on]) { opacity: 0.22; }
+.aui-agent-time-split[data-focus] .ats-legend-item:not([data-on]),
+.aui-agent-time-split[data-focus] .ats-part:not([data-on]) { opacity: 0.4; }
+.aui-agent-time-split .ats-legend-item[data-on] { color: var(--ats-strong); }
+
+/* narrow cards and long names: the legend steps aside and every part names itself */
+.aui-agent-time-split .ats-name { display: none; }
+.aui-agent-time-split[data-named] .ats-legend { display: none; }
+.aui-agent-time-split[data-named] .ats-name { display: block; }
+@container (max-width: 419.98px) {
+  .aui-agent-time-split .ats-legend { display: none; }
+  .aui-agent-time-split .ats-name { display: block; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aui-agent-time-split .ats-tick,
+  .aui-agent-time-split .ats-tick[data-live]::after { animation: none; }
+  .aui-agent-time-split .ats-tick,
+  .aui-agent-time-split .ats-part,
+  .aui-agent-time-split .ats-legend-item,
+  .aui-agent-time-split .ats-btn,
+  .aui-agent-time-split .ats-btn svg { transition: none; }
+}

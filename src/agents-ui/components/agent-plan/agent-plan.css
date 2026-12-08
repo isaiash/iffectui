@@ -1,0 +1,207 @@
+/* Agent Plan – palette, step states, progress rail, spinner, shimmer and FLIP-friendly transitions.
+   Every selector is scoped under .aui-agent-plan. */
+.aui-agent-plan {
+  --pl-title: rgb(0, 0, 0);
+  --pl-strong: rgba(0, 0, 0, 0.88);
+  --pl-sub: rgba(0, 0, 0, 0.61);
+  --pl-mute: rgba(0, 0, 0, 0.45);
+  --pl-faint: rgba(0, 0, 0, 0.27);
+  --pl-icon: rgba(0, 0, 0, 0.447);
+  --pl-line: rgba(0, 0, 0, 0.06);
+  --pl-rail: rgba(0, 0, 0, 0.08);
+  --pl-card: rgb(255, 255, 255);
+  --pl-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.06), 0 1px 1px -1px rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --pl-ring: inset 0 0 0 0.5px rgba(0, 0, 0, 0.1), 0 1px 1px -1px rgba(0, 0, 0, 0.1);
+  --pl-chip: rgba(0, 0, 0, 0.043);
+  --pl-hover: rgba(0, 0, 0, 0.03);
+  --pl-grip-hover: rgba(0, 0, 0, 0.06);
+  --pl-btn-hover: rgb(250, 250, 250);
+  --pl-primary: rgba(0, 0, 0, 0.88);
+  --pl-primary-hover: rgba(0, 0, 0, 0.78);
+  --pl-primary-ink: rgb(252, 252, 252);
+  --pl-edit-ring: 0 0 0 0.5px rgba(0, 0, 0, 0.27);
+  --pl-blue: rgba(0, 96, 226, 0.765);
+  --pl-red: rgb(240, 68, 56);
+  --pl-red-soft: rgba(240, 68, 56, 0.08);
+  --pl-shine: rgba(255, 255, 255, 0.82);
+  --pl-focus: rgba(0, 96, 226, 0.7);
+  --pl-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  color: var(--pl-strong);
+  container: plan / inline-size;
+  font-feature-settings: normal;
+}
+:where(.dark, [data-theme=dark]) .aui-agent-plan,
+.aui-agent-plan:where(.dark, [data-theme=dark]) {
+  --pl-title: rgb(255, 255, 255);
+  --pl-strong: rgba(255, 255, 255, 0.9);
+  --pl-sub: rgba(255, 255, 255, 0.62);
+  --pl-mute: rgba(255, 255, 255, 0.46);
+  --pl-faint: rgba(255, 255, 255, 0.3);
+  --pl-icon: rgba(255, 255, 255, 0.5);
+  --pl-line: rgba(255, 255, 255, 0.08);
+  --pl-rail: rgba(255, 255, 255, 0.1);
+  --pl-card: rgb(28, 28, 30);
+  --pl-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.4);
+  --pl-ring: inset 0 0 0 0.5px rgba(255, 255, 255, 0.14);
+  --pl-chip: rgba(255, 255, 255, 0.07);
+  --pl-hover: rgba(255, 255, 255, 0.04);
+  --pl-grip-hover: rgba(255, 255, 255, 0.08);
+  --pl-btn-hover: rgb(35, 35, 38);
+  --pl-primary: rgba(255, 255, 255, 0.9);
+  --pl-primary-hover: rgba(255, 255, 255, 0.8);
+  --pl-primary-ink: rgb(28, 28, 30);
+  --pl-edit-ring: 0 0 0 0.5px rgba(255, 255, 255, 0.3);
+  --pl-blue: rgb(79, 176, 254);
+  --pl-red: rgb(255, 107, 95);
+  --pl-red-soft: rgba(255, 107, 95, 0.14);
+  --pl-shine: rgb(255, 255, 255);
+  --pl-focus: rgba(77, 141, 255, 0.8);
+}
+
+.aui-agent-plan .aui-pl__card { background: var(--pl-card); box-shadow: var(--pl-shadow); }
+.aui-agent-plan .aui-pl__title { color: var(--pl-title); }
+.aui-agent-plan .aui-pl__mute { color: var(--pl-mute); }
+.aui-agent-plan .aui-pl__icon { color: var(--pl-icon); }
+.aui-agent-plan .aui-pl__sr {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden;
+  clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+
+/* ---------- steps ---------- */
+.aui-agent-plan .aui-pl__step {
+  padding: 8px 10px;
+  outline: none;
+  transition: padding 0.42s var(--pl-ease), height 0.26s var(--pl-ease), opacity 0.18s ease, background-color 0.14s ease, box-shadow 0.2s ease;
+}
+.aui-agent-plan[data-status=draft] .aui-pl__step { padding-left: 30px; }
+.aui-agent-plan[data-status=draft] .aui-pl__step:hover,
+.aui-agent-plan[data-status=draft] .aui-pl__step[data-editing] { background: var(--pl-hover); }
+.aui-agent-plan .aui-pl__step:focus-visible { outline: 2px solid var(--pl-focus); outline-offset: -2px; }
+.aui-agent-plan .aui-pl__step[data-dragging] { z-index: 2; background: var(--pl-card); box-shadow: var(--pl-shadow), 0 6px 16px -6px rgba(0, 0, 0, 0.25); outline: none; transition: padding 0.42s var(--pl-ease), background-color 0.14s ease; }
+.aui-agent-plan .aui-pl__step[data-leaving] { opacity: 0; padding-top: 0; padding-bottom: 0; pointer-events: none; overflow: hidden; }
+.aui-agent-plan .aui-pl__step[data-entering] { animation: aui-pl-fade 0.36s var(--pl-ease); }
+
+.aui-agent-plan .aui-pl__name { color: var(--pl-strong); transition: color 0.3s ease; cursor: default; }
+.aui-agent-plan[data-status=draft] .aui-pl__name { cursor: text; }
+.aui-agent-plan .aui-pl__step[data-state=pending] .aui-pl__name { color: var(--pl-sub); }
+.aui-agent-plan[data-status=draft] .aui-pl__step .aui-pl__name { color: var(--pl-strong); }
+.aui-agent-plan .aui-pl__tool { background: var(--pl-chip); color: var(--pl-sub); }
+.aui-agent-plan .aui-pl__edit {
+  background: var(--pl-card); color: var(--pl-strong); box-shadow: var(--pl-edit-ring);
+  border: 0; outline: none; caret-color: var(--pl-strong);
+}
+
+/* grip + remove: hidden until the row is pointed at or focused */
+.aui-agent-plan .aui-pl__grip {
+  color: var(--pl-faint); opacity: 0; cursor: grab; touch-action: none;
+  transition: opacity 0.14s ease, color 0.14s ease, background-color 0.14s ease;
+}
+.aui-agent-plan .aui-pl__grip:hover { color: var(--pl-icon); background: var(--pl-grip-hover); }
+.aui-agent-plan .aui-pl__step[data-dragging] .aui-pl__grip { cursor: grabbing; opacity: 1; }
+.aui-agent-plan .aui-pl__remove {
+  color: var(--pl-icon); opacity: 0;
+  transition: opacity 0.14s ease, color 0.14s ease, background-color 0.14s ease;
+}
+.aui-agent-plan .aui-pl__remove:hover { color: var(--pl-strong); background: var(--pl-hover); }
+.aui-agent-plan .aui-pl__remove:focus-visible { opacity: 1; outline: 2px solid var(--pl-focus); outline-offset: 2px; }
+.aui-agent-plan[data-status=draft] .aui-pl__step:hover .aui-pl__grip,
+.aui-agent-plan[data-status=draft] .aui-pl__step:focus-visible .aui-pl__grip,
+.aui-agent-plan[data-status=draft] .aui-pl__step:hover .aui-pl__remove,
+.aui-agent-plan[data-status=draft] .aui-pl__step:focus-within .aui-pl__remove,
+.aui-agent-plan[data-status=draft] .aui-pl__step[data-editing] .aui-pl__grip,
+.aui-agent-plan[data-status=draft] .aui-pl__step[data-editing] .aui-pl__remove { opacity: 1; }
+@media (hover: none) {
+  .aui-agent-plan[data-status=draft] .aui-pl__grip,
+  .aui-agent-plan[data-status=draft] .aui-pl__remove { opacity: 1; }
+}
+
+/* ---------- marker ---------- */
+.aui-agent-plan .aui-pl__marker {
+  background: var(--pl-card); color: var(--pl-mute); box-shadow: var(--pl-ring);
+  transition: background-color 0.32s ease, color 0.32s ease, box-shadow 0.32s ease;
+}
+.aui-agent-plan .aui-pl__marker[data-state=active] { box-shadow: none; color: var(--pl-blue); }
+.aui-agent-plan .aui-pl__marker[data-state=done] { box-shadow: none; background: var(--pl-blue); color: #fff; }
+.aui-agent-plan .aui-pl__marker[data-state=failed] { box-shadow: none; background: var(--pl-red-soft); color: var(--pl-red); }
+.aui-agent-plan .aui-pl__pop { animation: aui-pl-pop 0.36s var(--pl-ease); }
+.aui-agent-plan .aui-pl__draw { stroke-dasharray: 1; animation: aui-pl-draw 0.42s var(--pl-ease) 0.08s both; }
+
+.aui-agent-plan .aui-pl__spinner line { stroke: var(--pl-blue); stroke-width: 1.4; stroke-linecap: round; animation: aui-pl-ray 0.8s linear infinite; }
+
+/* progress rail between markers; the blue fill grows top-down as a step finishes */
+.aui-agent-plan .aui-pl__rail {
+  position: absolute; top: 31px; bottom: -5px; left: 19.5px; width: 1px; overflow: hidden;
+  background: var(--pl-rail); opacity: 1; transition: opacity 0.3s ease 0.24s, left 0.42s var(--pl-ease);
+}
+.aui-agent-plan[data-status=draft] .aui-pl__rail { opacity: 0; left: 39.5px; transition: opacity 0.3s ease, left 0.42s var(--pl-ease); }
+.aui-agent-plan .aui-pl__rail::after {
+  content: ""; position: absolute; inset: 0; background: var(--pl-blue);
+  transform: scaleY(0); transform-origin: top; transition: transform 0.56s var(--pl-ease);
+}
+.aui-agent-plan .aui-pl__rail[data-filled]::after { transform: scaleY(1); }
+
+.aui-agent-plan .aui-pl__time { color: var(--pl-strong); }
+.aui-agent-plan .aui-pl__time[data-done] { color: var(--pl-mute); }
+.aui-agent-plan .aui-pl__fade { animation: aui-pl-fade 0.3s var(--pl-ease); }
+.aui-agent-plan .aui-pl__error { color: var(--pl-red); }
+
+/* ---------- add step ---------- */
+.aui-agent-plan .aui-pl__tail {
+  display: grid; grid-template-rows: 1fr; opacity: 1;
+  transition: grid-template-rows 0.42s var(--pl-ease), opacity 0.26s ease;
+}
+.aui-agent-plan[data-status=running] .aui-pl__tail,
+.aui-agent-plan[data-status=done] .aui-pl__tail { grid-template-rows: 0fr; opacity: 0; }
+.aui-agent-plan .aui-pl__add { padding: 6px 10px; transition: background-color 0.14s ease, padding 0.42s var(--pl-ease); }
+.aui-agent-plan[data-status=draft] .aui-pl__add { padding-left: 30px; }
+.aui-agent-plan .aui-pl__add:hover,
+.aui-agent-plan .aui-pl__add:focus-within { background: var(--pl-hover); }
+.aui-agent-plan .aui-pl__add input { color: var(--pl-strong); caret-color: var(--pl-strong); }
+.aui-agent-plan .aui-pl__add input::placeholder { color: var(--pl-faint); }
+
+/* ---------- footer ---------- */
+.aui-agent-plan .aui-pl__foot { border-top: 0.5px solid var(--pl-line); }
+.aui-agent-plan .aui-pl__swap { animation: aui-pl-fade 0.32s var(--pl-ease); }
+.aui-agent-plan .aui-pl__btn {
+  transition: background-color 0.14s ease, opacity 0.14s ease, transform 0.16s var(--pl-ease);
+}
+.aui-agent-plan .aui-pl__btn:focus-visible { outline: 2px solid var(--pl-focus); outline-offset: 2px; box-shadow: var(--pl-shadow); }
+.aui-agent-plan .aui-pl__btn:active { transform: scale(0.97); }
+.aui-agent-plan .aui-pl__btn--secondary { background: var(--pl-card); color: var(--pl-title); box-shadow: var(--pl-shadow); }
+.aui-agent-plan .aui-pl__btn--secondary:hover { background: var(--pl-btn-hover); }
+.aui-agent-plan .aui-pl__btn--primary { background: var(--pl-primary); color: var(--pl-primary-ink); box-shadow: none; }
+.aui-agent-plan .aui-pl__btn--primary:hover { background: var(--pl-primary-hover); }
+.aui-agent-plan .aui-pl__status-label { color: var(--pl-mute); }
+.aui-agent-plan .aui-pl__status-label[data-tone=done] { color: var(--pl-strong); font-weight: 500; }
+.aui-agent-plan .aui-pl__status-label[data-tone=failed] { color: var(--pl-red); }
+.aui-agent-plan .aui-pl__elapsed { color: var(--pl-faint); }
+.aui-agent-plan .aui-pl__badge-done { fill: var(--pl-blue); }
+.aui-agent-plan .aui-pl__badge-failed { fill: var(--pl-red-soft); }
+
+/* shimmering "Running · 2 of 5" */
+.aui-agent-plan .aui-pl__shimmer { position: relative; overflow: hidden; }
+.aui-agent-plan .aui-pl__shimmer::after {
+  content: attr(data-text); position: absolute; inset: 0; white-space: nowrap;
+  color: transparent; -webkit-background-clip: text; background-clip: text;
+  background-image: linear-gradient(90deg, transparent 38%, var(--pl-shine) 50%, transparent 62%);
+  background-size: 300% 100%; background-repeat: no-repeat;
+  animation: aui-pl-sweep 1.6s linear infinite;
+}
+
+@keyframes aui-pl-pop { from { transform: scale(0.5); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes aui-pl-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes aui-pl-fade { from { transform: translateY(3px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes aui-pl-ray { from { opacity: 1; } to { opacity: 0.18; } }
+@keyframes aui-pl-sweep { from { background-position: 100% 0; } to { background-position: 0% 0; } }
+
+@container plan (max-width: 400px) {
+  .aui-agent-plan .aui-pl__hint { display: none; }
+}
+@container plan (max-width: 340px) {
+  .aui-agent-plan .aui-pl__head { padding-inline: 12px; }
+  .aui-agent-plan .aui-pl__foot { padding-left: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .aui-agent-plan *, .aui-agent-plan *::before, .aui-agent-plan *::after { transition: none !important; animation: none !important; }
+  .aui-agent-plan .aui-pl__draw { stroke-dashoffset: 0; }
+}

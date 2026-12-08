@@ -1,0 +1,11 @@
+/* Radix portals render outside the scoped preview reset. */
+@layer base {
+  :where(.cuelark-controls-portal, .cuelark-controls-portal *, .cuelark-controls-portal *::before, .cuelark-controls-portal *::after) { border: 0 solid currentColor; }
+  :where(.cuelark-controls-portal button) { background: transparent; }
+  :where(.cuelark-controls-portal p, .cuelark-controls-portal h2) { margin: 0; }
+}
+
+.cuelark-controls-dialog .sample-stack { display: grid; gap: 12px; }
+.cuelark-controls-dialog label { display: grid; gap: 4px; }
+.cuelark-controls-dialog .sample-input { box-sizing: border-box; width: 100%; padding: 6px 10px; border: 1px solid var(--input); border-radius: var(--radius); background: var(--background); color: inherit; font: inherit; }
+.cuelark-controls-dialog .sample-button { cursor: pointer; padding: 6px 10px; border: 1px solid var(--input); border-radius: var(--radius); background: var(--secondary); color: inherit; font: inherit; }

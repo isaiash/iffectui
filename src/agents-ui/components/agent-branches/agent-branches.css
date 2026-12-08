@@ -1,0 +1,141 @@
+/* Agent Branches – keyframes, SVG strokes and tone mixing that Tailwind utilities can't express.
+   Every rule is scoped under .aui-agent-branches; dark values apply under a .dark / [data-theme=dark] ancestor. */
+
+.aui-agent-branches {
+  --abr-block-mix: 11%;
+  --abr-label-mix: black;
+  --abr-label-amt: 70%;
+  --abr-join-mix: 12%;
+  --abr-join-amt: 80%;
+  --abr-divider: rgba(0, 0, 0, 0.08);
+  --abr-head-line: rgba(0, 0, 0, 0.08);
+  --abr-grid: rgba(0, 0, 0, 0.07);
+  --abr-tray: #f6f6f6;
+  --abr-tray-border: rgba(0, 0, 0, 0.08);
+  --abr-track: rgba(0, 0, 0, 0.06);
+  --abr-now: #0070d6;
+  --abr-focus: rgba(0, 96, 226, 0.7);
+  --abr-glint: rgba(255, 255, 255, 0.55);
+  --abr-now-bg: rgba(1, 144, 254, 0.1);
+  --abr-now-line: rgba(1, 144, 254, 0.45);
+  --abr-name: rgba(0, 0, 0, 0.88);
+  --abr-tick: rgba(0, 0, 0, 0.3);
+  --abr-sub: rgba(0, 0, 0, 0.61);
+  --abr-clock-bg: rgba(0, 0, 0, 0.04);
+}
+:where(.dark, [data-theme=dark]) .aui-agent-branches {
+  --abr-block-mix: 18%;
+  --abr-label-mix: white;
+  --abr-label-amt: 65%;
+  --abr-join-mix: 12%;
+  --abr-join-amt: 70%;
+  --abr-divider: rgba(255, 255, 255, 0.12);
+  --abr-head-line: rgba(255, 255, 255, 0.12);
+  --abr-grid: rgba(255, 255, 255, 0.08);
+  --abr-tray: #242426;
+  --abr-tray-border: rgba(255, 255, 255, 0.12);
+  --abr-track: rgba(255, 255, 255, 0.063);
+  --abr-now: #4fb0fe;
+  --abr-focus: rgba(77, 141, 255, 0.8);
+  --abr-glint: rgba(255, 255, 255, 0.12);
+  --abr-now-bg: rgba(79, 176, 254, 0.14);
+  --abr-now-line: rgba(79, 176, 254, 0.45);
+  --abr-name: rgba(255, 255, 255, 0.9);
+  --abr-tick: rgba(255, 255, 255, 0.3);
+  --abr-sub: rgba(255, 255, 255, 0.62);
+  --abr-clock-bg: rgba(255, 255, 255, 0.06);
+}
+
+/* Past fades out on the left edge of the lanes. */
+.aui-agent-branches .abr-viewport {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 60px);
+  mask-image: linear-gradient(90deg, transparent 0, #000 60px);
+}
+
+.aui-agent-branches .abr-head { border-bottom: 0.5px solid var(--abr-head-line); }
+.aui-agent-branches .abr-tray { border: 1px solid var(--abr-tray-border); }
+.aui-agent-branches .abr-now { border-left: 1px solid var(--abr-now-line); }
+.aui-agent-branches .abr-grid-line { border-left: 0.5px dashed var(--abr-grid); }
+.aui-agent-branches .abr-divider { border-top: 0.5px solid var(--abr-divider); }
+
+/* Strokes */
+.aui-agent-branches .abr-rail { stroke: color-mix(in srgb, var(--tone) 45%, transparent); stroke-width: 1.5; fill: none; transition: stroke 0.2s ease; }
+.aui-agent-branches .abr-rail--dash { stroke-dasharray: 2 4; }
+.aui-agent-branches .abr-curve { stroke: color-mix(in srgb, var(--tone) 55%, transparent); stroke-width: 1.5; fill: none; stroke-linecap: round; stroke-dasharray: 1; transition: stroke 0.2s ease; }
+.aui-agent-branches .abr-wait { stroke: color-mix(in srgb, var(--tone) 40%, transparent); stroke-width: 1.5; fill: none; stroke-dasharray: 2 4; }
+.aui-agent-branches .abr-spark { fill: var(--tone); filter: drop-shadow(0 0 3px var(--tone)); }
+.aui-agent-branches .abr-g { transition: opacity 0.2s ease; }
+
+/* Fork node and join badge */
+.aui-agent-branches .abr-node {
+  background: var(--card);
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--tone) 70%, transparent);
+  animation: abr-pop 0.26s cubic-bezier(0.32, 0.72, 0.24, 1) backwards;
+}
+.aui-agent-branches .abr-join {
+  background: color-mix(in srgb, var(--tone) var(--abr-join-mix), var(--card));
+  color: color-mix(in srgb, var(--tone) var(--abr-join-amt), var(--abr-label-mix));
+  transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+  animation: abr-join 0.6s ease-out both;
+}
+
+/* Task blocks */
+.aui-agent-branches .abr-block {
+  background: color-mix(in srgb, var(--tone) var(--abr-block-mix), var(--card));
+  box-shadow: inset 0 0 0 0.5px color-mix(in srgb, var(--tone) 30%, transparent);
+}
+.aui-agent-branches .abr-block--running {
+  box-shadow: inset 0 0 0 0.5px color-mix(in srgb, var(--tone) 45%, transparent), inset -2px 0 0 0 var(--tone);
+}
+.aui-agent-branches .abr-block--running::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 0%, var(--abr-glint) 50%, transparent 100%);
+  background-repeat: no-repeat;
+  background-size: 50% 100%;
+  animation: abr-shimmer 2s ease-in-out infinite;
+  pointer-events: none;
+}
+.aui-agent-branches .abr-block--failed { box-shadow: inset 0 0 0 0.5px var(--destructive); }
+.aui-agent-branches .abr-label { color: color-mix(in srgb, var(--tone) var(--abr-label-amt), var(--abr-label-mix)); }
+
+/* Agent mark: 3x3 pixels that twinkle while the agent works */
+.aui-agent-branches .abr-px { background: var(--tone); border-radius: 0.75px; }
+.aui-agent-branches .abr-px--off { opacity: 0; }
+.aui-agent-branches .abr-mark--on .abr-px { animation: abr-pixel 1.2s ease-in-out infinite; }
+
+/* Focus ring: 2px outline, 2px offset, themed blue (Play/Pause included). */
+.aui-agent-branches .abr-focus:focus-visible { outline: 2px solid var(--abr-focus); outline-offset: 2px; box-shadow: none; }
+
+.aui-agent-branches .abr-who { animation: abr-fade 0.3s ease backwards; }
+.aui-agent-branches .abr-spin { border: 1.5px solid var(--abr-track); border-top-color: var(--abr-now); animation: abr-spin 0.8s linear infinite; }
+.aui-agent-branches .abr-tray { animation: abr-tray 0.52s cubic-bezier(0.32, 0.72, 0.24, 1) 0.2s both; }
+
+/* Context bars (shadcn Progress) */
+.aui-agent-branches .abr-bar { background: var(--abr-track); }
+.aui-agent-branches .abr-bar [data-slot=progress-indicator] {
+  background: color-mix(in srgb, var(--tone) 70%, transparent);
+  border-radius: 3px;
+  transition: transform 0.24s linear;
+}
+.aui-agent-branches .abr-bar--over [data-slot=progress-indicator] { background: var(--destructive); }
+
+@keyframes abr-pop { from { opacity: 0; transform: translate(-50%, -50%) scale(0.3); } to { opacity: 1; transform: translate(-50%, -50%) scale(1); } }
+@keyframes abr-join { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--tone) 45%, transparent); } 100% { box-shadow: 0 0 0 6px transparent; } }
+@keyframes abr-shimmer { from { background-position-x: -100%; } to { background-position-x: 200%; } }
+@keyframes abr-pixel { 0%, 100% { opacity: 1; } 50% { opacity: 0.2; } }
+@keyframes abr-fade { from { opacity: 0; transform: translateX(-4px); } to { opacity: 1; transform: none; } }
+@keyframes abr-spin { to { transform: rotate(360deg); } }
+@keyframes abr-tray { from { clip-path: inset(0 -2px 100%); } to { clip-path: inset(0 -2px 0); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .aui-agent-branches .abr-block--running::after,
+  .aui-agent-branches .abr-spark { display: none; }
+  .aui-agent-branches .abr-mark--on .abr-px,
+  .aui-agent-branches .abr-spin,
+  .aui-agent-branches .abr-node,
+  .aui-agent-branches .abr-join,
+  .aui-agent-branches .abr-who,
+  .aui-agent-branches .abr-tray { animation: none; }
+}

@@ -1,0 +1,14 @@
+{
+  "slug": "agent-board",
+  "round": 2,
+  "verdict": "close",
+  "score": 90,
+  "date": "2026-12-07",
+  "notes": [
+    "Loop restart (every 18.7 s) differs: the original keeps all wires fully drawn, turns all four agent dots green at once ('working, 0 updates') and sends sparks down all four agent wires together. The first notes then land in batches (+0.64 s Claude+Keith, +0.84 s Keith, +0.97 s Claude/Kenny/Codex, outputs +1.92 s). Ours replays the wire draw-in animation, so at +150/+450 ms most wires are missing. Claude is idle for 200 ms and Kenny's dot blinks grey from +24 to +525 ms. Ours also shows intermediate notes the original never shows: 'Added retries to the webhook worker' (billing-api, +1.08 s), 'Triaged the sign-up bugs' (Onboarding, +1.55 s), PR #600 and Docs 'Button'.",
+    "Clicking Review does not advance the story. In the original, clicking Review starts the sign-off sequence at once: the note reverts, 'Merged #603 after your sign-off' follows about 1 s later, and the events queued while waiting are skipped, so that loop ends 5.1 s early (13.6 s instead of 18.7 s). Ours only clears the needs state locally. The rest of the timeline is unchanged: Merged still lands at the auto sign-off time (~14.2 s from load) and the loop length stays 18.7 s.",
+    "Dot pattern differs in the second and later loops: about 4.3 s into the loop the original sets Claude, Codex and Keith idle together, and Claude goes back to working 0.8 s later. Ours sets Codex idle at +4.4 s and Keith at +5.2 s, and Claude never goes idle.",
+    "Review button hover: the original drops to opacity 0.86 on hover (transition: opacity 0.14s). Ours keeps opacity 1 (transition 0.15s cubic-bezier(0.4,0,0.2,1)). Padding is 8px 10px in ours vs 0 10px in the original, with the same 61x24 box. Round 1 wrongly reported 'no hover change' for the original.",
+    "First-loop timeline is now within ~130 ms of the original (Kenny working 1705 vs 1708 ms, idle 6078 vs 5970; Claude idle 9392 vs 9371; needs 6197 vs 6173; auto sign-off 11764 vs 11874). Because of the 108 ms Kenny-idle offset, the 6 s settled frame shows Kenny still green in ours and grey in the original. This is a phase artefact, within tolerance."
+  ]
+}

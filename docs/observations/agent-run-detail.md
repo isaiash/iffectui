@@ -1,0 +1,7 @@
+# Agent / Run Detail
+
+Reference: [rendered public preview](https://www.affectui.com/screens/agent-run-detail) and its public API, keyboard and responsive notes. This is independently authored; no Pro install, source, or preview assets were used. Open `/agents/agent-run-detail` locally; `?theme=dark`, `?state=done`, `?state=empty`, and `?state=loading` select alternate views.
+
+The preview showed the Fieldwork workspace, migration title and four metrics, a shared trace axis, and a selected step with facts and copyable input/output. Stopping the public replay exposed the full trace and Rerun. After clicking Rerun, displayed elapsed time advanced from about 0 to 1.5 seconds over consecutive samples spaced roughly one wall-clock second apart in a background tab. Background throttling makes the sample unsuitable for an exact speed claim. The local fixture advances one trace second per wall-clock second and starts partway into the fixture to make the default step available immediately. Playwright asserts the schema row appears during replay and the staging failure is inspectable and copyable after Stop.
+
+This is a local fixture, not a backend or pixel-exact port. The local shell, icons, shortened payloads, and mobile details layout differ; the workspace navigation is callback-only. Responsive geometry, dark styling, and reduced motion are exercised locally, not matched against hosted screenshot baselines.

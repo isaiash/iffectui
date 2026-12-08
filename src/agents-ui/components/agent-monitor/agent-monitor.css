@@ -1,0 +1,175 @@
+/* Agent Monitor – palette, swaps, shimmer, strip and entrances. Every selector is scoped under .aui-agent-monitor. */
+.aui-agent-monitor {
+  --mon-card: rgb(255, 255, 255);
+  --mon-well: rgb(244, 244, 245);
+  --mon-title: rgb(0, 0, 0);
+  --mon-strong: rgba(0, 0, 0, 0.88);
+  --mon-sub: rgba(0, 0, 0, 0.61);
+  --mon-mute: rgba(0, 0, 0, 0.45);
+  --mon-faint: rgba(0, 0, 0, 0.27);
+  --mon-hover: rgba(0, 0, 0, 0.05);
+  --mon-press: rgba(0, 0, 0, 0.08);
+  --mon-line: rgba(0, 0, 0, 0.06);
+  --mon-card-shadow: rgb(239, 238, 238) 0 0 0 1px, rgba(0, 0, 0, 0.02) 0 10px 6px 0, rgba(0, 0, 0, 0.03) 0 5px 5px 0, rgba(0, 0, 0, 0.04) 0 1px 2px 0;
+  --mon-pop-shadow: rgb(239, 238, 238) 0 0 0 1px, rgba(0, 0, 0, 0.08) 0 12px 24px -8px, rgba(0, 0, 0, 0.05) 0 4px 8px -4px;
+  --mon-tile-shadow: rgba(0, 0, 0, 0.06) 0 0 0 0.5px, rgba(0, 0, 0, 0.1) 0 1px 1px -1px, rgba(0, 0, 0, 0.05) 0 1px 2px 0;
+  --mon-tool-shadow: rgba(0, 0, 0, 0.08) 0 0 0 1px inset, var(--mon-card) 0 0 0 2px, rgba(0, 0, 0, 0.06) 0 1px 3px 1px;
+  --mon-seg: rgba(0, 0, 0, 0.08);
+  --mon-seg-lit: rgba(0, 0, 0, 0.3);
+  --mon-neutral-bg: rgba(0, 0, 0, 0.04);
+  --mon-blue: rgb(0, 112, 214);
+  --mon-blue-bg: rgba(0, 96, 226, 0.08);
+  --mon-blue-seg: rgba(0, 96, 226, 0.28);
+  --mon-amber: rgb(178, 94, 0);
+  --mon-amber-bg: rgba(232, 176, 0, 0.13);
+  --mon-green: rgb(30, 138, 79);
+  --mon-green-bg: rgba(95, 200, 138, 0.09);
+  --mon-red: rgb(196, 50, 10);
+  --mon-red-bg: rgba(240, 68, 56, 0.07);
+  --mon-go: rgb(0, 0, 0);
+  --mon-go-ink: rgb(255, 255, 255);
+  --mon-go-kbd: rgba(255, 255, 255, 0.18);
+  --mon-go-kbd-ink: rgba(255, 255, 255, 0.8);
+  --mon-kbd: rgba(0, 0, 0, 0.05);
+  --mon-shine-base: rgba(0, 0, 0, 0.88);
+  --mon-shine-glow: rgba(0, 0, 0, 0.22);
+  --mon-sheen: rgba(255, 255, 255, 0.75);
+  --mon-ease: cubic-bezier(0.32, 0.72, 0.24, 1);
+  font-feature-settings: normal;
+}
+:where(.dark, [data-theme=dark]) .aui-agent-monitor,
+.aui-agent-monitor:where(.dark, [data-theme=dark]) {
+  --mon-card: rgb(28, 28, 31);
+  --mon-well: rgb(22, 22, 24);
+  --mon-title: rgb(255, 255, 255);
+  --mon-strong: rgba(255, 255, 255, 0.9);
+  --mon-sub: rgba(255, 255, 255, 0.62);
+  --mon-mute: rgba(255, 255, 255, 0.45);
+  --mon-faint: rgba(255, 255, 255, 0.28);
+  --mon-hover: rgba(255, 255, 255, 0.07);
+  --mon-press: rgba(255, 255, 255, 0.09);
+  --mon-line: rgba(255, 255, 255, 0.08);
+  --mon-card-shadow: rgba(255, 255, 255, 0.08) 0 0 0 1px, rgba(0, 0, 0, 0.5) 0 10px 16px -6px;
+  --mon-pop-shadow: rgba(255, 255, 255, 0.08) 0 0 0 1px, rgba(0, 0, 0, 0.14) 0 12px 24px -8px, rgba(0, 0, 0, 0.06) 0 4px 8px -4px;
+  --mon-tile-shadow: rgba(255, 255, 255, 0.1) 0 0 0 0.5px, rgba(0, 0, 0, 0.4) 0 1px 2px 0;
+  --mon-tool-shadow: rgba(255, 255, 255, 0.08) 0 0 0 1px inset, var(--mon-card) 0 0 0 2px, rgba(0, 0, 0, 0.06) 0 1px 3px 1px;
+  --mon-seg: rgba(255, 255, 255, 0.09);
+  --mon-seg-lit: rgba(255, 255, 255, 0.4);
+  --mon-neutral-bg: rgba(255, 255, 255, 0.04);
+  --mon-blue: rgb(79, 176, 254);
+  --mon-blue-bg: rgba(79, 176, 254, 0.16);
+  --mon-blue-seg: rgba(91, 154, 255, 0.28);
+  --mon-amber: rgb(230, 194, 77);
+  --mon-amber-bg: rgba(230, 194, 77, 0.14);
+  --mon-green: rgb(95, 200, 138);
+  --mon-green-bg: rgba(125, 207, 159, 0.14);
+  --mon-red: rgb(255, 107, 95);
+  --mon-red-bg: rgba(255, 107, 95, 0.12);
+  --mon-go: rgb(255, 255, 255);
+  --mon-go-ink: rgb(17, 17, 19);
+  --mon-go-kbd: rgba(0, 0, 0, 0.1);
+  --mon-go-kbd-ink: rgba(0, 0, 0, 0.6);
+  --mon-kbd: rgba(255, 255, 255, 0.07);
+  --mon-shine-base: rgba(255, 255, 255, 0.9);
+  --mon-shine-glow: rgba(255, 255, 255, 0.95);
+  --mon-sheen: rgba(255, 255, 255, 0.28);
+}
+
+.aui-agent-monitor .aui-mon__card { background: var(--mon-card); box-shadow: var(--mon-card-shadow); transition: box-shadow 0.3s ease; }
+.aui-agent-monitor .aui-mon__tile { background: var(--mon-card); box-shadow: var(--mon-tile-shadow); }
+.aui-agent-monitor .aui-mon__pop { background: var(--mon-card); box-shadow: var(--mon-pop-shadow); }
+.aui-agent-monitor .aui-mon__open { animation: aui-mon-open 0.34s var(--mon-ease); }
+@keyframes aui-mon-open { from { opacity: 0; transform: translateY(6px) scale(0.98); } }
+
+/* the preview stage fades its content in on (re)start */
+.aui-agent-monitor.aui-mon__look-in { animation: aui-mon-look-in 0.32s ease; }
+@keyframes aui-mon-look-in { from { opacity: 0; } }
+
+/* soft swaps: roll (new from below, old up and out) and morph (fade + shrink) */
+.aui-agent-monitor .aui-mon__swap { display: grid; overflow: hidden; }
+.aui-agent-monitor .aui-mon__swap > * { grid-area: 1 / 1; min-width: 0; }
+.aui-agent-monitor .aui-mon__swap--morph { overflow: visible; }
+.aui-agent-monitor .aui-mon__roll-in { animation: aui-mon-roll-in 0.4s var(--mon-ease); }
+.aui-agent-monitor .aui-mon__roll-out { animation: aui-mon-roll-out 0.4s var(--mon-ease) forwards; pointer-events: none; }
+.aui-agent-monitor .aui-mon__morph-in { animation: aui-mon-morph-in 0.38s var(--mon-ease); }
+.aui-agent-monitor .aui-mon__morph-out { animation: aui-mon-morph-out 0.3s var(--mon-ease) forwards; pointer-events: none; }
+@keyframes aui-mon-roll-in { from { transform: translateY(100%); opacity: 0; } }
+@keyframes aui-mon-roll-out { to { transform: translateY(-100%); opacity: 0; } }
+@keyframes aui-mon-morph-in { from { opacity: 0; transform: scale(0.92); filter: blur(3px); } }
+@keyframes aui-mon-morph-out { to { opacity: 0; transform: scale(0.92); filter: blur(3px); } }
+
+/* shimmering text (cost, running step, folded clock) */
+.aui-agent-monitor .aui-mon__shine {
+  color: transparent;
+  background-image: linear-gradient(90deg, var(--mon-shine-base) 0%, var(--mon-shine-base) 38%, var(--mon-shine-glow) 50%, var(--mon-shine-base) 62%, var(--mon-shine-base) 100%);
+  background-size: 250% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  animation: aui-mon-shine 1.5s linear infinite;
+}
+@keyframes aui-mon-shine { from { background-position: 100% 0; } to { background-position: 0% 0; } }
+
+.aui-agent-monitor .aui-mon__breathe { animation: aui-mon-breathe 1.4s ease-in-out infinite; }
+@keyframes aui-mon-breathe { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+/* time strip */
+.aui-agent-monitor .aui-mon__seg {
+  background-color: var(--mon-seg);
+  transition: flex-grow 0.3s linear, background-color 0.4s ease, opacity 0.2s ease;
+  animation: aui-mon-grow 0.42s var(--mon-ease);
+  transform-origin: left center;
+}
+@keyframes aui-mon-grow { from { transform: scaleX(0); opacity: 0; } }
+.aui-agent-monitor .aui-mon__seg[data-state=running] { background-color: var(--mon-blue-seg); overflow: hidden; }
+.aui-agent-monitor .aui-mon__seg[data-state=running]::after {
+  content: ""; position: absolute; inset: 0; width: 45%;
+  background: linear-gradient(90deg, transparent, var(--mon-sheen), transparent);
+  animation: aui-mon-sheen 1.6s linear infinite;
+}
+.aui-agent-monitor .aui-mon__seg[data-paused]::after { animation-play-state: paused; }
+.aui-agent-monitor .aui-mon__seg[data-paused] { opacity: 0.45; }
+@keyframes aui-mon-sheen { from { transform: translateX(-100%); } to { transform: translateX(240%); } }
+.aui-agent-monitor .aui-mon__seg[data-state=failed] {
+  background-image: repeating-linear-gradient(-45deg, var(--mon-red-bg) 0 2px, transparent 2px 4px);
+}
+.aui-agent-monitor .aui-mon__seg[data-state=ask] { background-color: var(--mon-amber); animation: aui-mon-grow 0.42s var(--mon-ease), aui-mon-breathe 1.6s ease-in-out infinite; }
+.aui-agent-monitor .aui-mon__strip[data-done] .aui-mon__seg:not([data-state=failed]) { background-color: var(--mon-green-bg); }
+.aui-agent-monitor .aui-mon__strip[data-done] .aui-mon__seg[data-state=failed] { background-color: var(--mon-seg); }
+.aui-agent-monitor .aui-mon__strip[data-focus] .aui-mon__seg { opacity: 0.35; }
+.aui-agent-monitor .aui-mon__strip[data-focus] .aui-mon__seg[data-lit] { opacity: 1; background-color: var(--mon-seg-lit); }
+
+/* step list */
+.aui-agent-monitor .aui-mon__steps { transition: height 0.42s var(--mon-ease); scrollbar-width: none; }
+.aui-agent-monitor .aui-mon__steps::-webkit-scrollbar { display: none; }
+.aui-agent-monitor .aui-mon__steps[data-more=bottom] { mask-image: linear-gradient(to bottom, #000 70%, transparent); }
+.aui-agent-monitor .aui-mon__steps[data-more=top] { mask-image: linear-gradient(to top, #000 70%, transparent); }
+.aui-agent-monitor .aui-mon__steps[data-more=both] { mask-image: linear-gradient(to bottom, transparent, #000 30%, #000 70%, transparent); }
+.aui-agent-monitor .aui-mon__step { transition: opacity 0.2s ease, background-color 0.2s ease; }
+.aui-agent-monitor .aui-mon__step[data-new] { animation: aui-mon-drop 0.46s var(--mon-ease); }
+@keyframes aui-mon-drop { from { opacity: 0; transform: translateY(-10px); } }
+.aui-agent-monitor .aui-mon__steps[data-focus] .aui-mon__step { opacity: 0.35; }
+.aui-agent-monitor .aui-mon__steps[data-focus] .aui-mon__step[data-lit] { opacity: 1; background-color: var(--mon-well); }
+
+/* info card */
+.aui-agent-monitor .aui-mon__info { animation: aui-mon-pop 0.26s var(--mon-ease); }
+@keyframes aui-mon-pop { from { opacity: 0; transform: translateY(-4px) scale(0.98); } }
+
+/* folded tool stack */
+.aui-agent-monitor .aui-mon__tool { box-shadow: var(--mon-tool-shadow); background: var(--mon-card); transition: transform 0.22s var(--mon-ease); animation: aui-mon-join 0.48s var(--mon-ease); }
+.aui-agent-monitor .aui-mon__tool + .aui-mon__tool { margin-left: -6px; }
+.aui-agent-monitor .aui-mon__tool > svg { transition: opacity 0.3s ease, filter 0.3s ease; }
+.aui-agent-monitor .aui-mon__tool[data-back] > svg { opacity: 0.45; filter: grayscale(1); }
+.aui-agent-monitor .aui-mon__tool:hover { transform: translateY(-3px); z-index: 2; }
+.aui-agent-monitor .aui-mon__tip {
+  position: absolute; bottom: calc(100% + 6px); left: 50%; translate: -50% 0; white-space: nowrap;
+  opacity: 0; transform: translateY(4px) scale(0.97); pointer-events: none;
+  transition: opacity 0.16s ease, transform 0.22s var(--mon-ease);
+}
+.aui-agent-monitor .aui-mon__tool:hover .aui-mon__tip { opacity: 1; transform: none; }
+@keyframes aui-mon-join { from { opacity: 0; transform: translateX(-8px) scale(0.8); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .aui-agent-monitor *, .aui-agent-monitor *::before, .aui-agent-monitor *::after {
+    animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important;
+  }
+}

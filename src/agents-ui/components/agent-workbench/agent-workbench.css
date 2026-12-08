@@ -1,0 +1,138 @@
+/* Agent Workbench – palette, connectors, light trail, steps and info-card motion.
+   Every selector is scoped under .aui-agent-workbench. */
+.aui-agent-workbench {
+  --awb-title: rgb(0, 0, 0);
+  --awb-strong: rgba(0, 0, 0, 0.88);
+  --awb-sub: rgba(0, 0, 0, 0.61);
+  --awb-mute: rgba(0, 0, 0, 0.45);
+  --awb-hi: rgb(0, 0, 0);
+  --awb-card: rgb(255, 255, 255);
+  --awb-soft: rgba(0, 0, 0, 0.03);
+  --awb-inset: inset 0 0 0 0.5px rgba(0, 0, 0, 0.08);
+  --awb-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.06), 0 1px 1px -1px rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --awb-shadow-hover: 0 0 0 0.5px rgba(0, 0, 0, 0.1), 0 2px 10px 0 rgba(0, 0, 0, 0.08);
+  --awb-pop: rgb(255, 255, 255);
+  --awb-pop-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.08), 0 2px 6px -1px rgba(0, 0, 0, 0.06), 0 14px 32px -8px rgba(0, 0, 0, 0.18);
+  --awb-blue: rgba(0, 96, 226, 0.78);
+  --awb-blue-ink: rgb(0, 96, 226);
+  --awb-blue-bg: rgba(0, 96, 226, 0.06);
+  --awb-spin-track: rgba(0, 96, 226, 0.195);
+  --awb-wire: rgba(0, 96, 226, 0.22);
+  --awb-wire-on: rgba(0, 96, 226, 0.43);
+  --awb-port: rgba(0, 96, 226, 0.31);
+  --awb-glow: rgba(0, 96, 226, 0.45);
+  --awb-tag: rgba(0, 0, 0, 0.05);
+  --awb-green-ink: rgb(52, 110, 76);
+  --awb-green-bg: rgba(95, 200, 138, 0.14);
+  --awb-focus: rgba(0, 96, 226, 0.8);
+  --awb-ease: cubic-bezier(0.32, 0.72, 0.24, 1);
+  color: var(--awb-sub);
+  font-size: 13px;
+  line-height: 20px;
+}
+:where(.dark, [data-theme=dark]) .aui-agent-workbench,
+.aui-agent-workbench:where(.dark, [data-theme=dark]) {
+  --awb-title: rgb(255, 255, 255);
+  --awb-strong: rgba(255, 255, 255, 0.9);
+  --awb-sub: rgba(255, 255, 255, 0.62);
+  --awb-mute: rgba(255, 255, 255, 0.46);
+  --awb-hi: rgb(255, 255, 255);
+  --awb-card: rgb(28, 28, 30);
+  --awb-soft: rgba(255, 255, 255, 0.04);
+  --awb-inset: inset 0 0 0 0.5px rgba(255, 255, 255, 0.08);
+  --awb-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.08), 0 1px 2px 0 rgba(0, 0, 0, 0.4);
+  --awb-shadow-hover: 0 0 0 0.5px rgba(255, 255, 255, 0.14), 0 2px 10px 0 rgba(0, 0, 0, 0.5);
+  --awb-pop: rgb(35, 35, 38);
+  --awb-pop-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.1), 0 16px 40px -8px rgba(0, 0, 0, 0.7);
+  --awb-blue: rgba(77, 141, 255, 0.85);
+  --awb-blue-ink: rgb(138, 180, 255);
+  --awb-blue-bg: rgba(77, 141, 255, 0.12);
+  --awb-spin-track: rgba(77, 141, 255, 0.21);
+  --awb-wire: rgba(77, 141, 255, 0.28);
+  --awb-wire-on: rgba(77, 141, 255, 0.47);
+  --awb-port: rgba(77, 141, 255, 0.34);
+  --awb-glow: rgba(77, 141, 255, 0.51);
+  --awb-tag: rgba(255, 255, 255, 0.07);
+  --awb-green-ink: rgb(119, 208, 156);
+  --awb-green-bg: rgba(95, 200, 138, 0.18);
+  --awb-focus: rgba(77, 141, 255, 0.8);
+}
+
+/* cards */
+.aui-agent-workbench .awb-card {
+  position: relative;
+  border-radius: 12px;
+  background: var(--awb-card);
+  box-shadow: var(--awb-shadow);
+  transition: box-shadow 0.3s ease, background-color 0.3s ease;
+}
+.aui-agent-workbench .awb-card[data-open],
+.aui-agent-workbench .awb-card:has(> .awb-hit:hover),
+.aui-agent-workbench .awb-card:has(> .awb-hit:focus-visible) { box-shadow: var(--awb-shadow-hover); }
+.aui-agent-workbench .awb-tile { background: var(--awb-card); box-shadow: var(--awb-shadow); }
+.aui-agent-workbench .awb-well { background: var(--awb-soft); box-shadow: var(--awb-inset); }
+.aui-agent-workbench .awb-hit { position: absolute; inset: 0; border-radius: 12px; cursor: pointer; background: none; border: 0; padding: 0; outline: none; }
+.aui-agent-workbench .awb-hit:focus-visible,
+.aui-agent-workbench .awb-file:focus-visible { outline: 2px solid var(--awb-focus); outline-offset: 2px; }
+.aui-agent-workbench .awb-file { transition: background-color 0.24s ease; cursor: pointer; outline: none; }
+.aui-agent-workbench .awb-file[data-on],
+.aui-agent-workbench .awb-file[aria-expanded=true] { background: var(--awb-blue-bg); }
+
+/* status pill and tags */
+.aui-agent-workbench .awb-state { background: var(--awb-blue-bg); color: var(--awb-blue-ink); }
+.aui-agent-workbench .awb-state[data-done] { background: var(--awb-green-bg); color: var(--awb-green-ink); }
+.aui-agent-workbench .awb-tag { background: var(--awb-tag); color: var(--awb-sub); transition: background-color 0.24s ease, color 0.24s ease; }
+.aui-agent-workbench .awb-tag[data-state=calling] { background: var(--awb-blue-bg); color: var(--awb-blue-ink); }
+.aui-agent-workbench .awb-tag[data-state=used] { background: var(--awb-green-bg); color: var(--awb-green-ink); }
+.aui-agent-workbench .awb-spinner { animation: awb-spin 0.9s linear infinite; }
+.aui-agent-workbench .awb-check { color: var(--awb-green-ink); }
+
+/* pixel mark */
+.aui-agent-workbench .awb-mark i { display: block; width: 3px; height: 3px; border-radius: 0.75px; background: var(--awb-blue); opacity: 0; transition: opacity 0.3s ease; }
+.aui-agent-workbench .awb-mark i[data-on] { opacity: 1; }
+.aui-agent-workbench .awb-mark[data-ink] i { background: var(--awb-strong); }
+.aui-agent-workbench .awb-mark[data-live] i { animation: awb-pixel 1.2s ease-in-out infinite; }
+
+/* work area */
+.aui-agent-workbench .awb-step[data-new] { animation: awb-in 0.32s var(--awb-ease) both; }
+.aui-agent-workbench .awb-ring {
+  display: block; width: 16px; height: 16px; border-radius: 50%;
+  border: 1.5px solid var(--awb-spin-track); border-top-color: var(--awb-blue);
+  animation: awb-spin 0.8s linear infinite;
+}
+.aui-agent-workbench .awb-shine {
+  background-image: linear-gradient(90deg, var(--awb-sub) 0, var(--awb-sub) 35%, var(--awb-hi) 50%, var(--awb-sub) 65%, var(--awb-sub) 100%);
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: awb-shine 2s linear infinite;
+}
+
+/* connectors */
+.aui-agent-workbench .awb-wire { fill: none; stroke: var(--awb-wire); stroke-width: 1.25px; transition: stroke 0.3s ease; }
+.aui-agent-workbench .awb-wire[data-on] { stroke: var(--awb-wire-on); }
+.aui-agent-workbench .awb-port { fill: var(--awb-card); stroke: var(--awb-port); stroke-width: 1.5px; transition: stroke 0.3s ease; }
+.aui-agent-workbench .awb-port[data-on] { stroke: var(--awb-blue); }
+.aui-agent-workbench .awb-light { filter: drop-shadow(0 0 3px var(--awb-glow)); }
+.aui-agent-workbench .awb-light path { fill: none; stroke: var(--awb-blue); stroke-width: 2px; }
+
+/* info card */
+.aui-agent-workbench .awb-pop { background: var(--awb-pop); box-shadow: var(--awb-pop-shadow); transform-origin: top center; }
+.aui-agent-workbench .awb-pop[data-state=open] { animation: awb-pop 0.18s var(--awb-ease); }
+.aui-agent-workbench .awb-pop[data-state=closed] { animation: awb-pop-out 0.12s ease-in forwards; }
+
+@keyframes awb-spin { to { transform: rotate(360deg); } }
+@keyframes awb-pixel { 0%, 100% { opacity: 0.2; } 50% { opacity: 1; } }
+@keyframes awb-in { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+@keyframes awb-shine { from { background-position: 100% 0; } to { background-position: 0 0; } }
+@keyframes awb-pop { from { opacity: 0; transform: translateY(-4px) scale(0.97); } to { opacity: 1; transform: none; } }
+@keyframes awb-pop-out { to { opacity: 0; transform: translateY(-2px) scale(0.98); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .aui-agent-workbench .awb-step[data-new],
+  .aui-agent-workbench .awb-pop[data-state] { animation: none; }
+  .aui-agent-workbench .awb-shine { animation: none; -webkit-text-fill-color: currentColor; background: none; }
+  .aui-agent-workbench .awb-mark[data-live] i { animation: none; }
+  .aui-agent-workbench .awb-light { display: none; }
+}

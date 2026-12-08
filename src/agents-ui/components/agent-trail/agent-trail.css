@@ -1,0 +1,185 @@
+/* Agent Trail – palette, marks, connectors, the sub-step branch and its running light.
+   Every selector is scoped under .aui-agent-trail. Numbers measured on the public demo. */
+.aui-agent-trail {
+  --at-accent: rgb(1, 144, 254);
+  --at-wash: color-mix(in srgb, var(--at-accent) 12%, transparent);
+  --at-card: rgb(255, 255, 255);
+  --at-shine: color-mix(in srgb, var(--at-accent) 35%, var(--at-card));
+  --at-title: rgb(0, 0, 0);
+  --at-strong: rgba(0, 0, 0, 0.88);
+  --at-sub: rgba(0, 0, 0, 0.61);
+  --at-mute: rgba(0, 0, 0, 0.45);
+  --at-faint: rgba(0, 0, 0, 0.27);
+  --at-line: rgba(0, 0, 0, 0.1);
+  --at-chip: rgba(0, 0, 0, 0.035);
+  --at-hover: rgba(0, 0, 0, 0.04);
+  --at-gate: rgb(242, 138, 46);
+  --at-gate-bg: rgba(242, 138, 46, 0.12);
+  --at-gate-ink: rgb(178, 94, 0);
+  --at-red: rgb(229, 72, 77);
+  --at-red-bg: rgba(229, 72, 77, 0.12);
+  --at-gray-bg: rgba(0, 0, 0, 0.05);
+  --at-focus: rgba(0, 96, 226, 0.8);
+  --at-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.06), 0 1px 1px -1px rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --at-logo-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.08), 0 1px 2px 0 rgba(0, 0, 0, 0.08);
+  --at-btn-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+  --at-btn-shadow-hover: 0 0 0 0.5px rgba(0, 0, 0, 0.16), 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+  --at-loop: 2.4s;
+  --at-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  color: var(--at-strong);
+}
+:where(.dark, [data-theme=dark]) .aui-agent-trail,
+.aui-agent-trail:where(.dark, [data-theme=dark]) {
+  --at-accent: rgb(79, 176, 254);
+  --at-wash: color-mix(in srgb, var(--at-accent) 18%, transparent);
+  --at-card: rgb(28, 28, 30);
+  --at-title: rgb(255, 255, 255);
+  --at-strong: rgba(255, 255, 255, 0.9);
+  --at-sub: rgba(255, 255, 255, 0.62);
+  --at-mute: rgba(255, 255, 255, 0.46);
+  --at-faint: rgba(255, 255, 255, 0.3);
+  --at-line: rgba(255, 255, 255, 0.12);
+  --at-chip: rgba(255, 255, 255, 0.05);
+  --at-hover: rgba(255, 255, 255, 0.05);
+  --at-gate: rgb(242, 161, 92);
+  --at-gate-bg: rgba(242, 161, 92, 0.14);
+  --at-gate-ink: rgb(255, 179, 92);
+  --at-red: rgb(255, 99, 105);
+  --at-red-bg: rgba(255, 99, 105, 0.14);
+  --at-gray-bg: rgba(255, 255, 255, 0.07);
+  --at-focus: rgba(77, 141, 255, 0.8);
+  --at-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.4);
+  --at-logo-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.12), 0 1px 2px 0 rgba(0, 0, 0, 0.4);
+  --at-btn-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.08), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+  --at-btn-shadow-hover: 0 0 0 0.5px rgba(255, 255, 255, 0.12), 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+}
+
+.aui-agent-trail :focus-visible { outline: 2px solid var(--at-focus); outline-offset: 2px; }
+.aui-agent-trail .at-row:focus-visible { outline-offset: -2px; }
+
+/* ---------- step connectors: 8px above and below each 16px mark ---------- */
+.aui-agent-trail .at-row::before,
+.aui-agent-trail .at-row::after {
+  content: "";
+  position: absolute;
+  left: 16.25px;
+  width: 1.5px;
+  height: 8px;
+  background: var(--at-line);
+  transition: background-color 0.4s, opacity 0.42s var(--at-ease);
+  pointer-events: none;
+}
+.aui-agent-trail .at-row::before { top: 0; }
+.aui-agent-trail .at-row::after { top: 24px; }
+.aui-agent-trail .at-row[data-in=done]::before,
+.aui-agent-trail .at-row[data-out=done]::after { background: var(--at-accent); }
+.aui-agent-trail .at-row[data-first]::before,
+.aui-agent-trail .at-row[data-last]::after { display: none; }
+.aui-agent-trail .at-row[data-in=wire]::before,
+.aui-agent-trail .at-row[data-out=wire]::after { opacity: 0; }
+
+/* ---------- marks ---------- */
+.aui-agent-trail .at-mark { position: relative; display: grid; place-items: center; width: 18px; height: 16px; flex: none; }
+.aui-agent-trail .at-mark::before {
+  content: "";
+  position: absolute;
+  inset: 0 1px;
+  border-radius: 50%;
+  background: var(--at-card);
+  transition: background-color 0.3s, box-shadow 0.3s;
+}
+.aui-agent-trail .at-mark > svg { position: relative; width: 16px; height: 16px; fill: none; stroke-width: 1.5px; }
+.aui-agent-trail .at-mark[data-state=done]::before { background: var(--at-wash); animation: at-pop 0.38s var(--at-ease) both; }
+.aui-agent-trail .at-mark[data-state=done] path {
+  stroke: var(--at-accent); stroke-width: 1.7px; stroke-linecap: round; stroke-linejoin: round;
+  stroke-dasharray: 1; animation: at-draw 0.36s var(--at-ease) 0.12s both;
+}
+.aui-agent-trail .at-mark[data-state=pending]::before { box-shadow: inset 0 0 0 1.5px var(--at-line); }
+.aui-agent-trail .at-mark[data-state=gate] circle { stroke: var(--at-gate); stroke-dasharray: 2.4 2.5; }
+.aui-agent-trail .at-track { stroke: var(--at-wash); }
+.aui-agent-trail .at-arc {
+  stroke: var(--at-accent); stroke-dasharray: 12 28; stroke-linecap: round;
+  transform-box: fill-box; transform-origin: center; animation: at-spin 0.9s linear infinite;
+}
+.aui-agent-trail .at-mark[data-state=waiting]::before { background: var(--at-gate-bg); }
+.aui-agent-trail .at-mark[data-state=waiting] path { stroke: var(--at-gate-ink); stroke-width: 1.7px; stroke-linecap: round; }
+.aui-agent-trail .at-mark[data-state=failed]::before { background: var(--at-red-bg); }
+.aui-agent-trail .at-mark[data-state=failed] path { stroke: var(--at-red); stroke-width: 1.7px; stroke-linecap: round; }
+.aui-agent-trail .at-mark[data-state=declined]::before { background: var(--at-gray-bg); }
+.aui-agent-trail .at-mark[data-state=declined] path { stroke: var(--at-mute); stroke-width: 1.7px; stroke-linecap: round; }
+
+/* ---------- running status shimmer ---------- */
+.aui-agent-trail .at-status {
+  color: transparent;
+  background-image: linear-gradient(90deg, var(--at-accent) 0, var(--at-accent) 40%, var(--at-shine) 50%, var(--at-accent) 60%, var(--at-accent) 100%);
+  background-size: 250% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  animation: at-shine 1.3s linear infinite;
+}
+.aui-agent-trail .at-meta { animation: at-in 0.26s var(--at-ease); }
+
+/* ---------- branch to the sub-steps ---------- */
+.aui-agent-trail .at-wire { position: absolute; left: 8px; top: 24px; width: 28px; pointer-events: none; transition: opacity 0.42s var(--at-ease); }
+.aui-agent-trail .at-wire[data-hidden] { opacity: 0; }
+.aui-agent-trail .at-wire svg { position: absolute; left: 0; width: 28px; height: 14px; overflow: visible; }
+.aui-agent-trail .at-wire path { fill: none; stroke: var(--at-line); stroke-width: 1.5px; }
+.aui-agent-trail .at-spine { position: absolute; left: 20.25px; top: 14px; width: 1.5px; background: var(--at-line); }
+.aui-agent-trail .at-spark { position: absolute; left: 8px; top: 24px; width: 28px; overflow: visible; pointer-events: none; }
+.aui-agent-trail .at-slice {
+  fill: none; stroke: var(--at-accent); stroke-width: 1.5px; stroke-dasharray: 2 9999;
+  stroke-dashoffset: calc(var(--k) * 1px);
+  animation: at-run var(--at-loop) linear infinite;
+}
+
+.aui-agent-trail .at-subs { display: grid; grid-template-rows: 1fr; transition: grid-template-rows 0.42s var(--at-ease); }
+.aui-agent-trail .at-subs[data-state=closed] { grid-template-rows: 0fr; }
+.aui-agent-trail .at-sublist { min-height: 0; overflow: hidden; }
+.aui-agent-trail .at-sublist::before,
+.aui-agent-trail .at-sublist::after { content: ""; display: block; height: 2px; }
+.aui-agent-trail .at-sub { transition: opacity 0.26s ease, translate 0.36s var(--at-ease); }
+@starting-style { .aui-agent-trail .at-sub { opacity: 0; translate: 0 -4px; } }
+.aui-agent-trail .at-subs[data-state=closed] .at-sub { opacity: 0; translate: 0 -4px; }
+.aui-agent-trail .at-dot { position: relative; width: 5px; height: 5px; flex: none; border-radius: 50%; transition: background-color 0.3s ease; }
+.aui-agent-trail .at-dot[data-state=done] { background: linear-gradient(var(--at-faint), var(--at-faint)), var(--at-card); }
+.aui-agent-trail .at-dot[data-state=pending] { background: var(--at-card); box-shadow: inset 0 0 0 1px var(--at-faint); }
+.aui-agent-trail .at-dot[data-state=running] { background: var(--at-accent); }
+.aui-agent-trail .at-dot[data-state=running][data-ring]::after {
+  content: ""; position: absolute; inset: -3px; border-radius: 50%;
+  box-shadow: 0 0 0 1.5px var(--at-accent); opacity: 0; transform: scale(0.5);
+  animation: at-ring var(--at-loop) ease-out infinite;
+}
+
+/* ---------- approval panel ---------- */
+.aui-agent-trail .at-ask { display: grid; grid-template-rows: 1fr; transition: grid-template-rows 0.36s var(--at-ease); }
+.aui-agent-trail .at-ask[data-state=closed] { grid-template-rows: 0fr; }
+.aui-agent-trail .at-ask-in { min-height: 0; overflow: hidden; transition: opacity 0.22s ease, translate 0.32s var(--at-ease); }
+.aui-agent-trail .at-ask[data-state=closed] .at-ask-in { opacity: 0; translate: 0 -4px; }
+.aui-agent-trail .at-needs { transition: background-color 0.14s ease, box-shadow 0.14s ease; }
+.aui-agent-trail .at-needs:hover,
+.aui-agent-trail .at-needs[aria-expanded=true] { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--at-gate-ink) 30%, transparent); }
+.aui-agent-trail .at-needs svg { transition: rotate 0.2s var(--at-ease); }
+.aui-agent-trail .at-needs[aria-expanded=true] svg { rotate: 180deg; }
+.aui-agent-trail .at-chev { transition: rotate 0.2s var(--at-ease), opacity 0.14s ease; }
+.aui-agent-trail .at-row[aria-expanded=false] .at-chev { rotate: -90deg; }
+
+@keyframes at-pop { from { transform: scale(0.5); } to { transform: none; } }
+@keyframes at-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes at-in { from { transform: translateY(3px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes at-spin { to { transform: rotate(360deg); } }
+@keyframes at-shine { from { background-position: 100% 0; } to { background-position: 0 0; } }
+@keyframes at-run {
+  0% { stroke-dashoffset: calc(var(--k) * 1px); animation-timing-function: cubic-bezier(0.45, 0, 0.3, 1); }
+  62%, 100% { stroke-dashoffset: calc((var(--k) - var(--len) - var(--tail)) * 1px); }
+}
+@keyframes at-ring {
+  0%, 50% { transform: scale(0.5); opacity: 0; }
+  56% { opacity: 0.6; }
+  85%, 100% { transform: scale(1.4); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aui-agent-trail .at-spark,
+  .aui-agent-trail .at-dot::after { display: none; }
+  .aui-agent-trail .at-status { animation: none; color: var(--at-accent); background: none; }
+}

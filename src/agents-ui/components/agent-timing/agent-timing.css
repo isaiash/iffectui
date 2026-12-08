@@ -1,0 +1,151 @@
+/* Agent Timing – palette, signal lines, hand-offs, now line and their motion.
+   Every selector is scoped under .aui-agent-timing. */
+.aui-agent-timing {
+  --atg-card: #ffffff;
+  --atg-strong: #000000;
+  --atg-ink: rgba(0, 0, 0, 0.88);
+  --atg-text: rgba(0, 0, 0, 0.61);
+  --atg-muted: rgba(0, 0, 0, 0.45);
+  --atg-faint: rgba(0, 0, 0, 0.3);
+  --atg-base: rgba(0, 0, 0, 0.1);
+  --atg-grid: rgba(0, 0, 0, 0.035);
+  --atg-person: rgba(0, 0, 0, 0.88);
+  --atg-blue: rgba(0, 96, 226, 0.78);
+  --atg-purple: rgba(166, 81, 240, 0.85);
+  --atg-cyan: rgba(20, 179, 240, 0.85);
+  --atg-green: rgba(95, 200, 138, 0.9);
+  --atg-pink: rgba(238, 62, 158, 0.8);
+  --atg-orange: rgba(234, 120, 20, 0.85);
+  --atg-amber: #e08a00;
+  --atg-brand: rgba(0, 109, 203, 0.95);
+  --atg-focus: rgba(0, 96, 226, 0.7);
+  --atg-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.06), 0 1px 1px -1px rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --atg-pop: 0 0 0 0.5px rgba(0, 0, 0, 0.08), 0 8px 20px -8px rgba(0, 0, 0, 0.12), 0 2px 6px -2px rgba(0, 0, 0, 0.05);
+  --atg-gutter: 120px;
+  --atg-ease: cubic-bezier(0.32, 0.72, 0.24, 1);
+  background: var(--atg-card);
+  box-shadow: var(--atg-shadow);
+  color: var(--atg-text);
+}
+:where(.dark, [data-theme=dark]) .aui-agent-timing,
+.aui-agent-timing:where(.dark, [data-theme=dark]) {
+  --atg-card: #1c1c1e;
+  --atg-strong: #ffffff;
+  --atg-ink: rgba(255, 255, 255, 0.9);
+  --atg-text: rgba(255, 255, 255, 0.62);
+  --atg-muted: rgba(255, 255, 255, 0.46);
+  --atg-faint: rgba(255, 255, 255, 0.32);
+  --atg-base: rgba(255, 255, 255, 0.12);
+  --atg-grid: rgba(255, 255, 255, 0.05);
+  --atg-person: rgba(255, 255, 255, 0.9);
+  --atg-blue: rgba(77, 141, 255, 0.85);
+  --atg-amber: #ffb35c;
+  --atg-brand: #6cbcff;
+  --atg-focus: rgba(77, 141, 255, 0.8);
+  --atg-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.08), 0 1px 2px rgba(0, 0, 0, 0.4);
+  --atg-pop: 0 0 0 0.5px rgba(255, 255, 255, 0.1), 0 8px 20px -8px rgba(0, 0, 0, 0.5), 0 2px 6px -2px rgba(0, 0, 0, 0.3);
+}
+
+.aui-agent-timing .atg-title { color: var(--atg-strong); }
+.aui-agent-timing .atg-ink { color: var(--atg-ink); }
+.aui-agent-timing .atg-text { color: var(--atg-text); }
+.aui-agent-timing .atg-muted { color: var(--atg-muted); }
+.aui-agent-timing .atg-wait-pill {
+  color: var(--atg-amber);
+  background: color-mix(in srgb, var(--atg-amber) 14%, transparent);
+  animation: atg-fade 0.2s ease both;
+}
+
+/* names column */
+.aui-agent-timing .atg-status--idle { color: var(--atg-faint); }
+.aui-agent-timing .atg-status--text { color: var(--atg-text); }
+.aui-agent-timing .atg-status--tool { color: color-mix(in srgb, var(--atg-c) 72%, var(--atg-strong)); }
+.aui-agent-timing .atg-status--wait { color: var(--atg-amber); }
+.aui-agent-timing .atg-mark i:not([data-on]) { opacity: 0; }
+.aui-agent-timing .atg-mark[data-working] i[data-on] { animation: atg-pixel 1.2s ease-in-out infinite; }
+
+/* plot */
+.aui-agent-timing .atg-gridline { background: var(--atg-grid); }
+.aui-agent-timing .atg-base { background: var(--atg-base); }
+.aui-agent-timing .atg-seg { transition: opacity 0.2s ease; }
+.aui-agent-timing .atg-line {
+  fill: none;
+  stroke: var(--atg-c);
+  stroke-width: 1.5px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.aui-agent-timing .atg-seg[data-state=waiting] .atg-line { stroke-dasharray: 3px 3px; stroke-linecap: butt; }
+.aui-agent-timing .atg-dot { fill: var(--atg-c); stroke: var(--atg-card); stroke-width: 1.5px; }
+.aui-agent-timing .atg-pulse {
+  fill: var(--atg-c);
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: atg-pulse 1.8s var(--atg-ease) infinite;
+}
+.aui-agent-timing .atg-step { cursor: default; }
+.aui-agent-timing .atg-step:focus-visible,
+.aui-agent-timing .atg-hand:focus-visible { outline: 2px solid var(--atg-focus); outline-offset: 2px; }
+.aui-agent-timing .atg-step-label {
+  color: var(--atg-text);
+  transition: opacity 0.2s ease;
+  animation: atg-fade 0.2s ease both;
+}
+.aui-agent-timing .atg-step[data-state=tool] .atg-step-label {
+  color: color-mix(in srgb, var(--atg-c) 68%, var(--atg-strong));
+  font-weight: 500;
+}
+.aui-agent-timing .atg-step[data-state=waiting] .atg-step-label { color: var(--atg-amber); }
+.aui-agent-timing .atg-hand { transition: opacity 0.2s ease; }
+.aui-agent-timing .atg-wire {
+  fill: none;
+  stroke: color-mix(in srgb, var(--atg-c) 70%, transparent);
+  stroke-width: 1px;
+  stroke-dasharray: 3px 3px;
+}
+.aui-agent-timing .atg-hand-dot {
+  fill: var(--atg-card);
+  stroke: var(--atg-c);
+  stroke-width: 1.25px;
+  animation: atg-fade 0.2s ease both;
+}
+/* a card is open: everything else steps back */
+.aui-agent-timing .atg-plot[data-active] .atg-seg:not([data-on]),
+.aui-agent-timing .atg-plot[data-active] .atg-hand:not([data-on]),
+.aui-agent-timing .atg-plot[data-active] .atg-step:not([data-on]) .atg-step-label { opacity: 0.3; }
+
+.aui-agent-timing .atg-now {
+  background: linear-gradient(transparent, color-mix(in srgb, var(--atg-blue) 60%, transparent) 24px);
+}
+.aui-agent-timing .atg-tick { color: var(--atg-faint); transition: opacity 0.15s ease; }
+.aui-agent-timing .atg-now-pill {
+  color: var(--atg-brand);
+  background: color-mix(in srgb, var(--atg-blue) 11%, var(--atg-card));
+}
+
+/* card */
+.aui-agent-timing .atg-tip {
+  background: var(--atg-card);
+  box-shadow: var(--atg-pop);
+  color: var(--atg-text);
+  animation: atg-tip 0.16s var(--atg-ease) both;
+}
+.aui-agent-timing .atg-tip-state {
+  color: color-mix(in srgb, var(--atg-c) 68%, var(--atg-strong));
+  background: color-mix(in srgb, var(--atg-c) 12%, var(--atg-card));
+}
+
+@keyframes atg-pixel { 0%, 100% { opacity: 1; } 50% { opacity: 0.2; } }
+@keyframes atg-pulse { from { transform: scale(1); opacity: 0.45; } to { transform: scale(3.2); opacity: 0; } }
+@keyframes atg-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes atg-tip { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .aui-agent-timing .atg-pulse,
+  .aui-agent-timing .atg-mark[data-working] i[data-on] { animation: none; }
+  .aui-agent-timing .atg-pulse { opacity: 0; }
+  .aui-agent-timing .atg-tip,
+  .aui-agent-timing .atg-hand-dot,
+  .aui-agent-timing .atg-step-label,
+  .aui-agent-timing .atg-wait-pill { animation: none; }
+}

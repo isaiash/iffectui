@@ -1,0 +1,19 @@
+{
+  "slug": "agent-cursors",
+  "round": 1,
+  "verdict": "close",
+  "score": 87,
+  "date": "2026-12-08",
+  "notes": [
+    "Face hover tooltip text is invisible: light theme #000 on rgb(20,20,22), dark theme #fff on rgb(244,244,245); the original uses rgb(252,252,252) / rgb(20,20,22). The original's tip is also a narrow 30px box under the face; ours is a 127px Radix tooltip",
+    "Accept all turns on about 500ms late: the original enables it within about 50ms of the first suggestion (about 2.55s into the cycle), ours at about 3.05s. Disabled opacity is 0.25, the original's is 0.2",
+    "The image resize handles and the '612 × 176' label appear as soon as 'Resizing the hero' starts (+2.4s); in the original they appear about 550ms later (+3.15s), once the pointer is on the corner",
+    "Suggestion window notes differ. Writer: ours 'Plan says what it is', original 'It's a plan with dates now, not a brief'. Researcher: ours 'The Q3 survey says 38%', original 'Q3 survey of 1,240 teams'",
+    "Table tab: a newly added row's status pill appears all at once; the original types 'To do' letter by letter. The table run's tail is about 1.5s shorter (last 'Done' at about 9.6s, original about 11.35s)",
+    "At about 7s the Researcher's flag ('$0.23 Adding the source') sticks out past the right edge of its open comment window; in the original the window covers it completely",
+    "A11y: the original makes <del> and <ins> each focusable ('X suggests removing/adding: …'); ours makes one span[role=button] ('X suggests a rewrite: a → b') the focus target",
+    "A11y: a pressed face should be relabelled 'Stop following X – …', but ours stays 'Follow X'. The suggestion dialog should be labelled 'Suggestion from X'. The Radix TabsContent adds an extra Tab stop over the whole document that the original lacks",
+    "Costs run about 10% fast (cycle ends at $1.14, original $1.02); cosmetic only",
+    "compare.mjs gives 66/65, which understates the match. All 21 mismatches in each theme are hidden or time-dependent nodes (the original's opacity-0 face tips, moving flags, typed comment progress, running costs). All 32 static text anchors match"
+  ]
+}

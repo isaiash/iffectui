@@ -1,0 +1,222 @@
+/* Agent Sequence – palette, lifelines, bars, message lines and their motion.
+   Every selector is scoped under .aui-agent-sequence. */
+.aui-agent-sequence {
+  --sq-title: rgb(0, 0, 0);
+  --sq-strong: rgba(0, 0, 0, 0.88);
+  --sq-sub: rgba(0, 0, 0, 0.61);
+  --sq-mute: rgba(0, 0, 0, 0.45);
+  --sq-time: rgba(0, 0, 0, 0.3);
+  --sq-surface: rgb(255, 255, 255);
+  --sq-mix: rgb(0, 0, 0);
+  --sq-life: rgba(0, 0, 0, 0.14);
+  --sq-soft: rgba(0, 0, 0, 0.035);
+  --sq-line: rgba(0, 0, 0, 0.06);
+  --sq-hover: rgba(0, 0, 0, 0.05);
+  --sq-chip-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.06), 0 1px 1px -1px rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --sq-chip-shadow-hover: 0 0 0 0.5px rgba(0, 0, 0, 0.1), 0 2px 6px -2px rgba(0, 0, 0, 0.12);
+  --sq-frame-ring: inset 0 0 0 0.5px rgba(0, 0, 0, 0.12);
+  --sq-tag-ring: 0 0 0 0.5px rgba(0, 0, 0, 0.12);
+  --sq-card-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.08), 0 12px 28px -10px rgba(0, 0, 0, 0.18), 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --sq-run: rgba(0, 109, 203, 0.95);
+  --sq-red-text: rgb(240, 68, 56);
+  --sq-fail-ink: rgb(173, 49, 40);
+  --sq-fail-bg: rgb(253, 234, 233);
+  --sq-focus: rgba(0, 96, 226, 0.8);
+  /* participants */
+  --sq-ink: rgba(0, 0, 0, 0.88);
+  --sq-tool: rgba(0, 0, 0, 0.45);
+  --sq-blue: rgba(0, 96, 226, 0.78);
+  --sq-purple: rgba(166, 81, 240, 0.85);
+  --sq-cyan: rgba(20, 179, 240, 0.85);
+  --sq-green: rgba(22, 163, 74, 0.85);
+  --sq-orange: rgba(234, 120, 20, 0.85);
+  --sq-pink: rgba(226, 64, 140, 0.85);
+  --sq-red: rgb(240, 68, 56);
+  --sq-amber: rgb(214, 140, 0);
+  --sq-ease: cubic-bezier(0.32, 0.72, 0.24, 1);
+  color: var(--sq-strong);
+  font-feature-settings: normal;
+}
+:where(.dark, [data-theme=dark]) .aui-agent-sequence,
+.aui-agent-sequence:where(.dark, [data-theme=dark]) {
+  --sq-title: rgb(255, 255, 255);
+  --sq-strong: rgba(255, 255, 255, 0.9);
+  --sq-sub: rgba(255, 255, 255, 0.62);
+  --sq-mute: rgba(255, 255, 255, 0.46);
+  --sq-time: rgba(255, 255, 255, 0.32);
+  --sq-surface: rgb(28, 28, 30);
+  --sq-mix: rgb(255, 255, 255);
+  --sq-life: rgba(255, 255, 255, 0.16);
+  --sq-soft: rgba(255, 255, 255, 0.05);
+  --sq-line: rgba(255, 255, 255, 0.08);
+  --sq-hover: rgba(255, 255, 255, 0.07);
+  --sq-chip-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.08), 0 1px 2px 0 rgba(0, 0, 0, 0.4);
+  --sq-chip-shadow-hover: 0 0 0 0.5px rgba(255, 255, 255, 0.16), 0 2px 6px -2px rgba(0, 0, 0, 0.6);
+  --sq-frame-ring: inset 0 0 0 0.5px rgba(255, 255, 255, 0.14);
+  --sq-tag-ring: 0 0 0 0.5px rgba(255, 255, 255, 0.14);
+  --sq-card-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.1), 0 12px 28px -10px rgba(0, 0, 0, 0.6);
+  --sq-run: rgb(108, 188, 255);
+  --sq-red-text: rgb(255, 107, 97);
+  --sq-fail-ink: rgb(255, 148, 141);
+  --sq-fail-bg: rgb(53, 37, 37);
+  --sq-focus: rgba(77, 141, 255, 0.8);
+  --sq-ink: rgba(255, 255, 255, 0.9);
+  --sq-tool: rgba(255, 255, 255, 0.5);
+  --sq-blue: rgba(77, 141, 255, 0.85);
+  --sq-green: rgba(52, 199, 110, 0.85);
+  --sq-orange: rgba(255, 149, 56, 0.85);
+  --sq-pink: rgba(255, 92, 170, 0.85);
+  --sq-red: rgb(255, 107, 97);
+  --sq-amber: rgb(255, 184, 64);
+}
+
+.aui-agent-sequence .aui-sq__title { color: var(--sq-title); }
+.aui-agent-sequence .aui-sq__strong { color: var(--sq-strong); }
+.aui-agent-sequence .aui-sq__sub { color: var(--sq-sub); }
+.aui-agent-sequence .aui-sq__mute { color: var(--sq-mute); }
+.aui-agent-sequence .aui-sq__run { color: var(--sq-run); }
+.aui-agent-sequence .aui-sq__fail { color: var(--sq-red-text); }
+.aui-agent-sequence .aui-sq__sr {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.aui-agent-sequence .aui-sq__scroll { scrollbar-width: thin; }
+
+/* ---------- participant chips ---------- */
+.aui-agent-sequence .aui-sq__chip {
+  background: var(--sq-surface);
+  box-shadow: var(--sq-chip-shadow);
+  transition: box-shadow 0.16s ease;
+  cursor: pointer;
+  border: 0;
+  font: inherit;
+}
+.aui-agent-sequence .aui-sq__chip:hover,
+.aui-agent-sequence .aui-sq__chip[aria-expanded=true] { box-shadow: var(--sq-chip-shadow-hover); }
+.aui-agent-sequence .aui-sq__chip:focus-visible { outline: 2px solid var(--sq-focus); outline-offset: 2px; }
+.aui-agent-sequence .aui-sq__name { color: var(--sq-strong); }
+.aui-agent-sequence .aui-sq__logo { color: var(--sq-title); }
+.aui-agent-sequence .aui-sq__logo svg { width: 14px; height: 14px; fill: currentColor; }
+
+/* pixel marks: idle pattern, every pixel twinkling while the agent works */
+.aui-agent-sequence .aui-sq__mark i { display: block; width: 3px; height: 3px; border-radius: 0.75px; background: var(--c); }
+.aui-agent-sequence .aui-sq__mark i[data-off] { opacity: 0; }
+.aui-agent-sequence .aui-sq__mark[data-working] i { opacity: 1; animation: aui-sq-pixel 1.2s ease-in-out infinite; }
+@keyframes aui-sq-pixel { 0%, 100% { opacity: 1; } 50% { opacity: 0.2; } }
+
+/* ---------- frames, lifelines, bars ---------- */
+.aui-agent-sequence .aui-sq__frame { background: var(--sq-surface); box-shadow: var(--sq-frame-ring); }
+.aui-agent-sequence .aui-sq__frame-tag { background: var(--sq-surface); box-shadow: var(--sq-tag-ring); color: var(--sq-mute); overflow: hidden; }
+.aui-agent-sequence .aui-sq__life {
+  background-image: repeating-linear-gradient(180deg, var(--sq-life) 0 3px, transparent 3px 7px);
+}
+.aui-agent-sequence .aui-sq__busy {
+  background-color: color-mix(in srgb, var(--c) 14%, transparent);
+  box-shadow: inset 0 0 0 0.5px color-mix(in srgb, var(--c) 55%, transparent);
+  overflow: hidden;
+  transform-origin: top;
+  transition: height 0.36s var(--sq-ease);
+  animation: aui-sq-grow 0.42s var(--sq-ease) 0.38s backwards;
+}
+.aui-agent-sequence .aui-sq__busy[data-open] {
+  background-image: linear-gradient(180deg, transparent, color-mix(in srgb, var(--c) 45%, transparent), transparent);
+  background-size: 100% 48px;
+  background-repeat: no-repeat;
+  animation: aui-sq-grow 0.42s var(--sq-ease) 0.38s backwards, aui-sq-sweep 1.4s linear infinite;
+}
+@keyframes aui-sq-grow { from { transform: scaleY(0); } to { transform: none; } }
+@keyframes aui-sq-sweep { from { background-position: 0 -48px; } to { background-position: 0 calc(100% + 48px); } }
+
+/* ---------- messages ---------- */
+.aui-agent-sequence .aui-sq__msg { cursor: pointer; transition: opacity 0.2s ease; outline: none; }
+.aui-agent-sequence .aui-sq__msg[data-dim] { opacity: 0.28; }
+.aui-agent-sequence .aui-sq__msg:focus-visible { outline: 2px solid var(--sq-focus); outline-offset: -2px; }
+.aui-agent-sequence .aui-sq__time { color: var(--sq-time); }
+.aui-agent-sequence .aui-sq__tag {
+  background-color: color-mix(in srgb, var(--c) 11%, var(--sq-surface));
+  color: color-mix(in srgb, var(--c) 72%, var(--sq-mix));
+  transition: box-shadow 0.16s ease, background-color 0.16s ease;
+}
+.aui-agent-sequence .aui-sq__msg:hover .aui-sq__tag,
+.aui-agent-sequence .aui-sq__msg[aria-expanded=true] .aui-sq__tag { background-color: color-mix(in srgb, var(--c) 17%, var(--sq-surface)); }
+.aui-agent-sequence .aui-sq__msg[data-state=failed] .aui-sq__tag { background-color: var(--sq-fail-bg); color: var(--sq-fail-ink); }
+.aui-agent-sequence .aui-sq__msg[data-state=failed]:hover .aui-sq__tag,
+.aui-agent-sequence .aui-sq__msg[data-state=failed][aria-expanded=true] .aui-sq__tag { background-color: color-mix(in srgb, var(--c) 17%, var(--sq-surface)); }
+
+.aui-agent-sequence .aui-sq__line {
+  background: color-mix(in srgb, var(--c) 85%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.12), #000);
+  mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.12), #000);
+}
+.aui-agent-sequence .aui-sq__arrow[data-dir=l] .aui-sq__line {
+  -webkit-mask-image: linear-gradient(270deg, rgba(0, 0, 0, 0.12), #000);
+  mask-image: linear-gradient(270deg, rgba(0, 0, 0, 0.12), #000);
+}
+.aui-agent-sequence .aui-sq__msg[data-reply] .aui-sq__line {
+  background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--c) 85%, transparent) 0 3px, transparent 3px 6px);
+}
+.aui-agent-sequence .aui-sq__msg[data-reply] .aui-sq__arrow[data-dir=l] .aui-sq__line {
+  background: repeating-linear-gradient(270deg, color-mix(in srgb, var(--c) 85%, transparent) 0 3px, transparent 3px 6px);
+}
+.aui-agent-sequence .aui-sq__x path { stroke: color-mix(in srgb, var(--c) 85%, transparent); }
+.aui-agent-sequence .aui-sq__tip {
+  left: 100%;
+  margin-left: -30px;
+  filter: blur(1.5px);
+  background-image: linear-gradient(90deg, transparent, color-mix(in srgb, var(--c) 85%, transparent));
+  pointer-events: none;
+}
+.aui-agent-sequence .aui-sq__arrow[data-dir=l] .aui-sq__tip {
+  left: 0%;
+  margin-left: 0;
+  background-image: linear-gradient(270deg, transparent, color-mix(in srgb, var(--c) 85%, transparent));
+}
+.aui-agent-sequence .aui-sq__ripple {
+  background: color-mix(in srgb, var(--c) 45%, transparent);
+  transform: translate(-50%, -50%) scale(2.6);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ---------- cards ---------- */
+.aui-agent-sequence .aui-sq__card {
+  background: var(--sq-surface);
+  box-shadow: var(--sq-card-shadow);
+  color: var(--sq-strong);
+  transform-origin: var(--radix-popover-content-transform-origin);
+  animation: aui-sq-pop 0.18s var(--sq-ease);
+}
+@keyframes aui-sq-pop { from { opacity: 0; transform: scale(0.96); } }
+.aui-agent-sequence .aui-sq__card-label { color: color-mix(in srgb, var(--c) 72%, var(--sq-mix)); }
+.aui-agent-sequence [data-state=failed] .aui-sq__card-label { color: var(--sq-fail-ink); }
+.aui-agent-sequence .aui-sq__pill { background: var(--sq-soft); color: var(--sq-sub); }
+.aui-agent-sequence .aui-sq__pill--kind {
+  background-color: color-mix(in srgb, var(--c) 11%, var(--sq-surface));
+  color: color-mix(in srgb, var(--c) 72%, var(--sq-mix));
+}
+.aui-agent-sequence [data-state=failed] .aui-sq__pill--kind { background-color: var(--sq-fail-bg); color: var(--sq-fail-ink); }
+.aui-agent-sequence .aui-sq__pill--failed { background-color: color-mix(in srgb, var(--sq-red) 12%, var(--sq-surface)); color: var(--sq-red-text); }
+.aui-agent-sequence .aui-sq__pill--waiting { background-color: color-mix(in srgb, var(--sq-amber) 14%, var(--sq-surface)); color: var(--sq-amber); }
+.aui-agent-sequence .aui-sq__detail { background: var(--sq-soft); color: var(--sq-strong); }
+.aui-agent-sequence .aui-sq__stats { border-top: 1px solid var(--sq-line); }
+.aui-agent-sequence .aui-sq__close {
+  color: var(--sq-mute);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+.aui-agent-sequence .aui-sq__close:hover { background: var(--sq-hover); color: var(--sq-strong); }
+.aui-agent-sequence .aui-sq__close:focus-visible { outline: 2px solid var(--sq-focus); outline-offset: 0; }
+
+@media (pointer: coarse) {
+  .aui-agent-sequence .aui-sq__chip::after { content: ''; position: absolute; inset: -8px; }
+  .aui-agent-sequence .aui-sq__close { width: 32px; height: 32px; margin: -6px -6px -6px auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .aui-agent-sequence .aui-sq__busy,
+  .aui-agent-sequence .aui-sq__busy[data-open],
+  .aui-agent-sequence .aui-sq__mark[data-working] i,
+  .aui-agent-sequence .aui-sq__card { animation: none; }
+  .aui-agent-sequence .aui-sq__busy { transition: none; }
+}

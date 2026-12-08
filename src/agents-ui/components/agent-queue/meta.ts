@@ -1,0 +1,66 @@
+import type { AgentMeta } from '../../types';
+
+export const meta: AgentMeta = {
+  slug: 'agent-queue',
+  title: 'Agent Queue',
+  description: 'A live picture of the work waiting for your agents and how fast it drains – jobs line up, slide into worker slots as bars that fill with progress, and land in Done or Failed while a depth chart tracks the backlog.',
+  whenToUse: [
+    'An agent product with a job queue: how much is waiting, which worker runs what, and how quickly the backlog moves',
+    'Watching backpressure as it happens – a provider rate-limits, workers stall, the line grows and then empties again',
+    'An operations view beside your agents where people pause the queue, change the number of workers or push a job to the front',
+  ],
+  whenNotToUse: [
+    'Comparing several agents side by side over time – Agent Lanes fits that',
+    'Assigning a piece of work to a particular agent by hand – use a Delegate Board',
+    'A list of finished background tasks and their results – an Agent Inbox is clearer',
+    'Breaking down where the time and cost of one run went – use a Trace Waterfall',
+  ],
+  api: [
+    {
+      name: 'AgentQueue',
+      props: [
+        { prop: 'jobs', type: 'QueueJob[]', description: '{ id, name, kind, status, enqueuedAt, priority?, startedAt?, endedAt?, worker?, progress?, estimate?, attempt?, maxAttempts?, detail?, icon?, error? } – waiting, running and recently finished jobs. The array order is the line.' },
+        { prop: 'kind', type: '"llm" | "tool" | "agent" | "human"', description: 'Per job – sets its tint: LLM violet, tool teal, sub-agent slate, human review blue.' },
+        { prop: 'status', type: '"queued" | "running" | "done" | "failed"', description: 'Per job – going from running back to queued with a higher attempt is shown as a retry.' },
+        { prop: 'priority', type: '"high" | "normal" | "low"', default: '"normal"', description: 'Per job – a high job overtakes the rest of the line.' },
+        { prop: 'progress / estimate', type: 'number', description: 'Per job – 0–1 while it runs, or an expected run time in ms to estimate the bar from.' },
+        { prop: 'workers', type: 'QueueWorker[]', description: '{ id, name, detail?, icon? } – the slots; how many there are is the concurrency.' },
+        { prop: 'now', type: 'number', description: 'The clock, on the scale of the job times. Leave it out and the component ticks Date.now itself.' },
+        { prop: 'rateLimits', type: '{ from, until, label? }[]', description: 'Stretches where the provider throttles: running bars stop with a countdown in the header and the chart shades them.' },
+        { prop: 'paused / onPausedChange', type: 'boolean / (paused) => void', description: 'Queue paused; passing the handler adds a Pause/Resume toggle.' },
+        { prop: 'onConcurrencyChange', type: '(workers: number) => void', description: 'Adds a – N + stepper for the worker count.' },
+        { prop: 'minConcurrency / maxConcurrency', type: 'number', default: '1 / 8', description: 'Range of the stepper.' },
+        { prop: 'backpressure', type: 'number', description: 'Depth that signals trouble: a dashed line on the chart, and Waiting turns amber above it.' },
+        { prop: 'window', type: 'number', default: '120000', description: 'How far back the depth chart reaches, in ms.' },
+        { prop: 'totals', type: '{ done?, failed? }', description: 'Running counts since the start, for when jobs only holds the recent ones.' },
+        { prop: 'openId / defaultOpenId', type: 'string | null', default: 'null', description: 'The job whose card is pinned – controlled or uncontrolled.' },
+        { prop: 'onOpenChange', type: '(id, job?) => void', description: 'A card was pinned or closed.' },
+        { prop: 'onPromote / onCancel', type: '(job) => void', description: 'Show "Move to front" and "Cancel" in a pinned card.' },
+        { prop: 'title / name', type: 'string', default: '"Queue"', description: 'Heading, plus the queue name in muted text beside it.' },
+        { prop: 'className', type: 'string', description: 'Extra class on the root element.' },
+      ],
+    },
+  ],
+  accessibility: [
+    'Each job is a button whose label gives its name, kind, how long it has waited or run, its place in line, priority and attempt',
+    'Roving focus: one job sits in the tab order; arrow keys walk the running jobs slot by slot and then the line from the front, Home and End jump to the ends',
+    'Enter or Space pins the job card, which is a dialog with a close button; Esc closes it and puts focus back on the job',
+    'Rate limits starting and ending, failures, retries and crossing the backpressure line are read out in a polite live region',
+    'The chart is an image with a text summary – current depth, peak, average and the throttled stretches',
+    'Pause is a toggle with aria-pressed; the stepper buttons are labelled and the worker count is announced',
+  ],
+  motion: [
+    'New jobs drop in at the back of the line; a high-priority one overtakes the others',
+    'The front job glides into a free worker and turns into a bar that fills with progress, with a moving sheen and a glowing leading edge',
+    'Finished jobs flash green and fly into Done; failures shake red and go to Failed, or flash and slip back into the line with a retry badge',
+    'During a rate limit the bars freeze and dim while a countdown runs; the depth line climbs and then falls as the backlog drains',
+    'Numbers ease to their new values and the chart scale glides when it changes',
+    'prefers-reduced-motion puts everything in place without animation',
+  ],
+  responsive: [
+    'Measures its own width: wide, the flow runs left to right – line, workers, then Done and Failed',
+    'Under 600px it stacks: line on top, workers below showing only their marks, Done and Failed side by side',
+    'Light and dark follow a .dark or [data-theme=dark] ancestor',
+  ],
+  primitives: ['Button', 'Badge'],
+};

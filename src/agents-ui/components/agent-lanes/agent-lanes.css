@@ -1,0 +1,173 @@
+/* Agent Lanes – palette, keyframes, shimmer, curves and the narrow layout. Every selector is scoped under .aui-agent-lanes. */
+.aui-agent-lanes {
+  --alc-card: rgb(255, 255, 255);
+  --alc-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.06), 0 1px 1px -1px rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --alc-fg: rgb(0, 0, 0);
+  --alc-name: rgba(0, 0, 0, 0.88);
+  --alc-sub: rgba(0, 0, 0, 0.61);
+  --alc-mute: rgba(0, 0, 0, 0.45);
+  --alc-faint: rgba(0, 0, 0, 0.27);
+  --alc-line: rgba(0, 0, 0, 0.06);
+  --alc-chip: rgba(0, 0, 0, 0.06);
+  --alc-spark: rgba(0, 96, 226, 0.765);
+  --alc-run: rgba(0, 109, 203, 0.95);
+  --alc-run-bg: rgba(0, 143, 245, 0.098);
+  --alc-run-edge: rgba(0, 96, 226, 0.5);
+  --alc-shine: rgba(255, 255, 255, 0.55);
+  --alc-done-bg: rgba(0, 0, 0, 0.05);
+  --alc-fail: rgba(215, 36, 0, 0.855);
+  --alc-fail-bg: rgba(245, 43, 0, 0.094);
+  --alc-wait: rgb(178, 94, 0);
+  --alc-wait-bg: rgba(255, 156, 0, 0.16);
+  --alc-curve: rgba(0, 0, 0, 0.15);
+  --alc-tip-bg: rgba(24, 24, 27, 0.92);
+  --alc-tip-fg: rgba(255, 255, 255, 0.86);
+  --alc-tip-head: rgba(255, 255, 255, 0.55);
+  --alc-tip-dot: rgba(255, 255, 255, 0.5);
+  --alc-tip-shadow: 0 8px 24px -8px rgba(0, 0, 0, 0.35);
+  --alc-pop-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.08), 0 12px 28px -10px rgba(0, 0, 0, 0.18), 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --alc-primary: rgba(0, 0, 0, 0.88);
+  --alc-primary-ink: rgb(252, 252, 252);
+  --alc-focus: rgba(0, 96, 226, 0.7);
+  /* the component is drawn 5% larger than its CSS sizes, like the preview */
+  zoom: 1.05;
+  width: calc(100% / 1.05);
+  max-width: calc(760px / 1.05);
+  container-type: inline-size;
+}
+:where(.dark, [data-theme=dark]) .aui-agent-lanes,
+.aui-agent-lanes:where(.dark, [data-theme=dark]) {
+  --alc-card: rgb(28, 28, 31);
+  --alc-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.4);
+  --alc-fg: rgb(255, 255, 255);
+  --alc-name: rgba(255, 255, 255, 0.9);
+  --alc-sub: rgba(255, 255, 255, 0.62);
+  --alc-mute: rgba(255, 255, 255, 0.45);
+  --alc-faint: rgba(255, 255, 255, 0.28);
+  --alc-line: rgba(255, 255, 255, 0.08);
+  --alc-chip: rgba(255, 255, 255, 0.08);
+  --alc-run: rgb(79, 176, 254);
+  --alc-run-bg: rgba(0, 119, 255, 0.227);
+  --alc-run-edge: rgba(79, 176, 254, 0.6);
+  --alc-shine: rgba(255, 255, 255, 0.12);
+  --alc-done-bg: rgba(255, 255, 255, 0.06);
+  --alc-fail: rgb(255, 138, 122);
+  --alc-fail-bg: rgba(255, 53, 35, 0.17);
+  --alc-wait: rgb(255, 179, 92);
+  --alc-wait-bg: rgba(251, 106, 0, 0.145);
+  --alc-curve: rgba(255, 255, 255, 0.2);
+  --alc-tip-bg: rgba(250, 250, 250, 0.94);
+  --alc-tip-fg: rgba(0, 0, 0, 0.82);
+  --alc-tip-head: rgba(0, 0, 0, 0.5);
+  --alc-tip-dot: rgba(0, 0, 0, 0.4);
+  --alc-tip-shadow: 0 8px 24px -8px rgba(0, 0, 0, 0.6);
+  --alc-pop-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.12), 0 12px 28px -10px rgba(0, 0, 0, 0.6);
+  --alc-primary: rgba(255, 255, 255, 0.92);
+  --alc-primary-ink: rgb(20, 20, 22);
+  --alc-focus: rgba(77, 141, 255, 0.8);
+}
+
+/* summary dots */
+.aui-agent-lanes .alc-dot::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.aui-agent-lanes .alc-dot[data-tone=run]::before { background: var(--alc-run); }
+.aui-agent-lanes .alc-dot[data-tone=wait]::before { animation: alc-pulse 1.6s ease-in-out infinite; }
+
+/* Idle / Needs you tag folds open by animating its column */
+.aui-agent-lanes .alc-state {
+  display: grid;
+  grid-template-columns: 0fr;
+  margin-left: 0;
+  opacity: 0;
+  transition: grid-template-columns 0.32s ease, margin-left 0.32s ease, opacity 0.22s ease;
+}
+.aui-agent-lanes .alc-state[data-on] {
+  grid-template-columns: 1fr;
+  margin-left: 6px;
+  opacity: 1;
+  transition: grid-template-columns 0.32s ease, margin-left 0.32s ease, opacity 0.26s ease 0.08s;
+}
+
+/* row lines across the track */
+.aui-agent-lanes .alc-track::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(transparent 0, transparent 47.5px, var(--alc-line) 47.5px, var(--alc-line) 48px);
+}
+.aui-agent-lanes .alc-clip {
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 40px);
+  mask-image: linear-gradient(to right, transparent 0, #000 40px);
+}
+
+/* blocks */
+.aui-agent-lanes .alc-block { transition: background-color 0.3s ease, color 0.3s ease; }
+.aui-agent-lanes .alc-block:focus-visible { outline: 2px solid var(--alc-focus); outline-offset: 2px; }
+.aui-agent-lanes .alc-block[data-status=running] { box-shadow: inset -2px 0 0 0 var(--alc-run-edge); }
+.aui-agent-lanes .alc-block[data-status=running]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent 0%, var(--alc-shine) 50%, transparent 100%) no-repeat;
+  background-size: 50% 100%;
+  animation: alc-shimmer 2.2s ease-in-out infinite;
+}
+.aui-agent-lanes .alc-flag { animation: alc-pulse 1.6s ease-in-out infinite; }
+
+/* hand-off curves */
+.aui-agent-lanes .alc-curves path {
+  fill: none;
+  stroke: var(--alc-curve);
+  stroke-width: 1px;
+  stroke-dasharray: 3px 3px;
+}
+.aui-agent-lanes .alc-curves path[data-live] {
+  stroke: var(--alc-run-edge);
+  animation: alc-flow 0.9s linear infinite;
+}
+
+.aui-agent-lanes .alc-btn-plain { box-shadow: var(--alc-shadow); }
+
+/* tooltip list bullets */
+.aui-agent-lanes .alc-tip li { position: relative; padding-left: 10px; }
+.aui-agent-lanes .alc-tip li::before {
+  content: "";
+  position: absolute;
+  left: 1px;
+  top: 7px;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--alc-tip-dot);
+}
+.aui-agent-lanes .alc-pop { animation: alc-in 0.18s ease both; }
+.aui-agent-lanes .alc-pop[data-up] { transform: translateY(-100%); animation-name: alc-in-up; }
+.aui-agent-lanes .alc-btn:focus-visible { outline: 2px solid var(--alc-focus); outline-offset: 2px; box-shadow: none; }
+
+/* below 520px the names column shrinks to the avatars */
+@container (max-width: 520px) {
+  .aui-agent-lanes .alc-body { grid-template-columns: 52px minmax(0, 1fr); }
+  .aui-agent-lanes .alc-who { display: none; }
+}
+
+@keyframes alc-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
+@keyframes alc-flow { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -6px; } }
+@keyframes alc-shimmer { from { background-position-x: -100%; } to { background-position-x: 200%; } }
+@keyframes alc-in { from { opacity: 0; translate: 0 -3px; } to { opacity: 1; translate: 0 0; } }
+@keyframes alc-in-up { from { opacity: 0; translate: 0 3px; } to { opacity: 1; translate: 0 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .aui-agent-lanes .alc-block[data-status=running]::after,
+  .aui-agent-lanes .alc-flag,
+  .aui-agent-lanes .alc-dot::before,
+  .aui-agent-lanes .alc-curves path,
+  .aui-agent-lanes .alc-pop { animation: none !important; }
+  .aui-agent-lanes .alc-state, .aui-agent-lanes .alc-block { transition: none !important; }
+}

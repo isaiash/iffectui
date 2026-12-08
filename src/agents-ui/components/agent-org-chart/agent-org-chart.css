@@ -1,0 +1,244 @@
+/* Agent Org Chart – palette, lines, escalation light, pixel marks and card states.
+   Every selector is scoped under .aui-agent-org-chart. */
+.aui-agent-org-chart {
+  --oc-title: rgb(0, 0, 0);
+  --oc-strong: rgba(0, 0, 0, 0.88);
+  --oc-sub: rgba(0, 0, 0, 0.61);
+  --oc-mute: rgba(0, 0, 0, 0.45);
+  --oc-faint: rgba(0, 0, 0, 0.27);
+  --oc-card: rgb(244, 244, 245);
+  --oc-top: rgb(255, 255, 255);
+  --oc-card-sh: 0 0 0 0.5px rgba(0, 0, 0, 0.08), 0 1px 1px -1px rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --oc-top-sh: 0 0 0 0.5px rgba(0, 0, 0, 0.06), 0 1px 2px 0 rgba(0, 0, 0, 0.04);
+  --oc-lift-sh: 0 0 0 0.5px rgba(0, 0, 0, 0.1), 0 6px 16px -6px rgba(0, 0, 0, 0.16), 0 2px 4px -1px rgba(0, 0, 0, 0.05);
+  --oc-line: rgb(199, 199, 199);
+  --oc-line-on: rgb(115, 115, 115);
+  --oc-line-dim: rgb(230, 230, 230);
+  --oc-amber: rgb(224, 138, 0);
+  --oc-amber-ink: rgb(178, 94, 0);
+  --oc-trail: rgb(236, 185, 102);
+  --oc-tile-ring: rgba(0, 0, 0, 0.1);
+  --oc-pop: rgb(255, 255, 255);
+  --oc-pop-sh: 0 0 0 0.5px rgba(0, 0, 0, 0.08), 0 16px 36px -12px rgba(0, 0, 0, 0.22), 0 4px 10px -4px rgba(0, 0, 0, 0.08);
+  --oc-pop-line: rgba(0, 0, 0, 0.06);
+  --oc-ask: rgb(252, 246, 235);
+  --oc-btn: rgb(255, 255, 255);
+  --oc-btn-ink: rgb(0, 0, 0);
+  --oc-btn-sh: 0 0 0 0.5px rgba(0, 0, 0, 0.06), 0 1px 1px -1px rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --oc-primary: rgb(0, 0, 0);
+  --oc-primary-ink: rgb(255, 255, 255);
+  --oc-sheen-a: rgba(0, 0, 0, 0.61);
+  --oc-sheen-b: rgba(0, 0, 0, 0.9);
+  --oc-person: rgba(127, 127, 127, 0.1);
+  --oc-person-mark: rgba(0, 0, 0, 0.38);
+  --oc-focus: rgba(77, 141, 255, 0.8);
+  --oc-mix: 11%;
+  --oc-ease: cubic-bezier(0.32, 0.72, 0.24, 1);
+  --ui-aocc-p1: rgb(1, 144, 254);
+  --ui-aocc-p2: rgb(166, 81, 240);
+  --ui-aocc-p3: rgb(19, 179, 160);
+  --ui-aocc-p4: rgb(238, 62, 158);
+  --ui-aocc-p5: rgb(95, 200, 138);
+  color: var(--oc-sub);
+  font-feature-settings: normal;
+}
+:where(.dark, [data-theme=dark]) .aui-agent-org-chart,
+.aui-agent-org-chart:where(.dark, [data-theme=dark]) {
+  --oc-title: rgb(255, 255, 255);
+  --oc-strong: rgba(255, 255, 255, 0.9);
+  --oc-sub: rgba(255, 255, 255, 0.62);
+  --oc-mute: rgba(255, 255, 255, 0.46);
+  --oc-faint: rgba(255, 255, 255, 0.3);
+  --oc-card: rgb(35, 35, 38);
+  --oc-top: rgb(44, 44, 48);
+  --oc-card-sh: 0 0 0 0.5px rgba(255, 255, 255, 0.09), 0 1px 2px 0 rgba(0, 0, 0, 0.4);
+  --oc-top-sh: 0 0 0 0.5px rgba(255, 255, 255, 0.08), 0 1px 2px 0 rgba(0, 0, 0, 0.04);
+  --oc-lift-sh: 0 0 0 0.5px rgba(255, 255, 255, 0.16), 0 8px 18px -6px rgba(0, 0, 0, 0.6);
+  --oc-line: rgb(78, 78, 79);
+  --oc-line-on: rgb(164, 164, 165);
+  --oc-line-dim: rgb(51, 51, 52);
+  --oc-amber: rgb(255, 179, 92);
+  --oc-amber-ink: rgb(255, 179, 92);
+  --oc-trail: rgb(164, 119, 67);
+  --oc-tile-ring: rgba(0, 0, 0, 0.2);
+  --oc-pop: rgb(44, 44, 48);
+  --oc-pop-sh: 0 0 0 0.5px rgba(255, 255, 255, 0.12), 0 16px 36px -12px rgba(0, 0, 0, 0.7), 0 4px 10px -4px rgba(0, 0, 0, 0.4);
+  --oc-pop-line: rgba(255, 255, 255, 0.08);
+  --oc-ask: rgb(61, 55, 52);
+  --oc-btn: rgb(44, 44, 48);
+  --oc-btn-ink: rgb(255, 255, 255);
+  --oc-btn-sh: 0 0 0 0.5px rgba(255, 255, 255, 0.08), 0 1px 2px 0 rgba(0, 0, 0, 0.4);
+  --oc-primary: rgb(255, 255, 255);
+  --oc-primary-ink: rgb(44, 44, 48);
+  --oc-sheen-a: rgba(255, 255, 255, 0.62);
+  --oc-sheen-b: rgba(255, 255, 255, 0.95);
+  --oc-person-mark: rgba(255, 255, 255, 0.4);
+  --oc-mix: 16%;
+  --ui-aocc-p1: rgb(79, 176, 254);
+  --ui-aocc-p2: rgb(185, 138, 240);
+  --ui-aocc-p3: rgb(79, 195, 180);
+  --ui-aocc-p4: rgb(240, 109, 181);
+  --ui-aocc-p5: rgb(125, 207, 159);
+}
+
+/* ---------------------------------------------------------------- cards */
+.aui-agent-org-chart .aocc-card {
+  box-shadow: var(--oc-card-sh);
+  transition: opacity 0.24s ease, box-shadow 0.24s ease, transform 0.24s var(--oc-ease);
+  animation: aocc-in 0.42s var(--oc-ease) calc(var(--i, 0) * 50ms) backwards;
+}
+.aui-agent-org-chart .aocc-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.aui-agent-org-chart .aocc-card[data-on] { transform: translateY(-1px); box-shadow: var(--oc-lift-sh); z-index: 3; }
+.aui-agent-org-chart .aocc-card[data-dim] { opacity: 0.45; }
+.aui-agent-org-chart .aocc-card:focus-visible { outline: 2px solid var(--oc-focus); outline-offset: 2px; }
+.aui-agent-org-chart .aocc-card[data-ring]::after { animation: aocc-ring 1.4s ease-out; }
+.aui-agent-org-chart .aocc-top {
+  background-color: var(--oc-top);
+  box-shadow: var(--oc-top-sh);
+}
+.aui-agent-org-chart .aocc-card[data-kind=agent] .aocc-top {
+  background-image:
+    radial-gradient(90% 130% at 0% 0%, color-mix(in srgb, var(--c) 10%, transparent), transparent 70%),
+    radial-gradient(70% 120% at 100% 100%, color-mix(in srgb, var(--c) 6%, transparent), transparent 70%);
+  box-shadow: 0 0 0 0.5px color-mix(in srgb, var(--c) 26%, transparent), 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+}
+.aui-agent-org-chart .aocc-card[data-ask] .aocc-top {
+  background-image: radial-gradient(90% 130% at 0% 0%, color-mix(in srgb, var(--oc-amber) 12%, transparent), transparent 70%);
+  box-shadow: 0 0 0 0.5px color-mix(in srgb, var(--oc-amber) 35%, transparent), 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  transition: box-shadow 0.3s ease;
+}
+.aui-agent-org-chart .aocc-foot[data-sweep] {
+  background-image: linear-gradient(100deg, transparent 30%, color-mix(in srgb, var(--oc-amber) 20%, transparent) 50%, transparent 70%);
+  background-size: 60% 100%;
+  background-repeat: no-repeat;
+  background-position: 250% 0;
+  animation: aocc-sweep 1.6s ease-out;
+}
+.aui-agent-org-chart .aocc-asking { animation: aocc-fade 0.36s ease; }
+.aui-agent-org-chart .aocc-badge { animation: aocc-fade 0.24s ease; }
+
+/* leads, marks, tiles */
+.aui-agent-org-chart .aocc-lead[data-kind=agent] {
+  background-color: color-mix(in srgb, var(--c) var(--oc-mix), var(--oc-lead-base, var(--oc-top)));
+  box-shadow: inset 0 0 0 0.5px color-mix(in srgb, var(--c) 32%, transparent);
+}
+.aui-agent-org-chart .aocc-pop .aocc-lead[data-kind=agent] { --oc-lead-base: var(--oc-pop); }
+.aui-agent-org-chart .aocc-lead[data-kind=person] { background-color: var(--oc-person); }
+.aui-agent-org-chart .aocc-lead img,
+.aui-agent-org-chart .aocc-lead .aocc-face { box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.08); }
+.aui-agent-org-chart .aocc-mark i { background: var(--c, var(--oc-person-mark)); border-radius: 0.75px; }
+.aui-agent-org-chart .aocc-mark i[data-off] { opacity: 0; }
+.aui-agent-org-chart .aocc-mark[data-busy] i:not([data-off]) { animation: aocc-pixel 1.2s ease-in-out var(--d) infinite; }
+.aui-agent-org-chart .aocc-mark[data-idle] { opacity: 0.4; }
+.aui-agent-org-chart .aocc-dot {
+  background: var(--oc-amber);
+  box-shadow: 0 0 0 var(--ring, 1.5px) var(--oc-top);
+  animation: aocc-pop 0.32s var(--oc-ease);
+}
+.aui-agent-org-chart .aocc-tile { box-shadow: 0 0 0 1.5px var(--oc-tile-bg, var(--oc-card)), inset 0 0 0 0.5px var(--oc-tile-ring); }
+.aui-agent-org-chart .aocc-pop .aocc-tile { --oc-tile-bg: var(--oc-pop); }
+
+/* status */
+.aui-agent-org-chart .aocc-status[data-status=working] {
+  color: transparent;
+  background-image: linear-gradient(100deg, var(--oc-sheen-a) 40%, var(--oc-sheen-b) 50%, var(--oc-sheen-a) 60%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: aocc-sheen 2.4s linear infinite;
+}
+.aui-agent-org-chart .aocc-status[data-status=waiting] { color: var(--oc-amber-ink); background-color: color-mix(in srgb, var(--oc-amber) 14%, transparent); }
+.aui-agent-org-chart .aocc-status[data-status=idle] { color: var(--oc-faint); }
+.aui-agent-org-chart .aocc-status[data-badge] { color: var(--oc-sub); background-color: var(--oc-person); background-image: none; animation: none; -webkit-background-clip: border-box; background-clip: border-box; }
+.aui-agent-org-chart .aocc-status[data-badge][data-status=waiting] { color: var(--oc-amber-ink); background-color: color-mix(in srgb, var(--oc-amber) 14%, transparent); }
+.aui-agent-org-chart .aocc-amber-pill { color: var(--oc-amber-ink); background-color: color-mix(in srgb, var(--oc-amber) 14%, transparent); }
+
+/* rolling counts */
+.aui-agent-org-chart .aocc-roll > span { animation: aocc-roll 0.36s var(--oc-ease); }
+
+/* ---------------------------------------------------------------- lines */
+.aui-agent-org-chart .aocc-edge { color: var(--oc-line); transition: color 0.24s ease, opacity 0.24s ease; }
+.aui-agent-org-chart .aocc-edge path { fill: none; stroke: currentColor; stroke-width: 1.5px; }
+.aui-agent-org-chart .aocc-edge .aocc-draw { stroke-dasharray: 1; animation: aocc-draw 0.62s var(--oc-ease) var(--d) backwards; }
+.aui-agent-org-chart .aocc-edge .aocc-head { fill: currentColor; stroke: none; animation: aocc-fade 0.2s ease var(--d) backwards; }
+.aui-agent-org-chart[data-active] .aocc-edge { color: var(--oc-line-dim); }
+.aui-agent-org-chart[data-active] .aocc-edge[data-on] { color: var(--oc-line-on); }
+.aui-agent-org-chart .aocc-edge[data-esc] { color: var(--oc-trail) !important; }
+.aui-agent-org-chart .aocc-port {
+  fill: var(--oc-top);
+  stroke: var(--oc-line);
+  stroke-width: 1.5px;
+  transition: stroke 0.24s ease, opacity 0.24s ease;
+  animation: aocc-fade 0.24s ease 0.2s backwards;
+}
+.aui-agent-org-chart[data-active] .aocc-port { opacity: 0.5; }
+.aui-agent-org-chart[data-active] .aocc-port[data-on] { opacity: 1; stroke: var(--oc-line-on); }
+.aui-agent-org-chart .aocc-port[data-esc] { stroke: var(--oc-trail) !important; opacity: 1 !important; }
+.aui-agent-org-chart .aocc-trail {
+  fill: none;
+  stroke: var(--oc-trail);
+  stroke-width: 1.5px;
+  stroke-dasharray: calc(var(--len) * 1px + 96px) calc(var(--len) * 1px + 400px);
+  stroke-dashoffset: 0;
+  animation: aocc-trail 1.4s cubic-bezier(0.65, 0, 0.35, 1) backwards;
+}
+.aui-agent-org-chart .aocc-trail[data-still] { animation: none; }
+.aui-agent-org-chart .aocc-light path {
+  fill: none;
+  stroke: var(--oc-amber);
+  stroke-width: 1.5px;
+  stroke-linecap: butt;
+  opacity: 0.24;
+  stroke-dasharray: calc(var(--k) * 12px) calc(var(--len) * 1px + 192px);
+  stroke-dashoffset: calc(var(--k) * 12px);
+  animation: aocc-comet 2.3s linear infinite;
+}
+
+/* ---------------------------------------------------------------- details */
+.aui-agent-org-chart .aocc-pop {
+  background: var(--oc-pop);
+  box-shadow: var(--oc-pop-sh);
+  animation: aocc-card 0.18s var(--oc-ease);
+}
+.aui-agent-org-chart .aocc-pop .aocc-sep { border-top: 0.5px solid var(--oc-pop-line); }
+.aui-agent-org-chart .aocc-ask { background: var(--oc-ask); box-shadow: inset 0 0 0 0.5px color-mix(in srgb, var(--oc-amber) 35%, transparent); }
+.aui-agent-org-chart .aocc-btn {
+  background: var(--oc-btn);
+  color: var(--oc-btn-ink);
+  box-shadow: var(--oc-btn-sh);
+  transition: box-shadow 0.16s, opacity 0.16s;
+}
+.aui-agent-org-chart .aocc-btn:hover { opacity: 0.86; }
+.aui-agent-org-chart .aocc-btn[data-primary] { background: var(--oc-primary); color: var(--oc-primary-ink); box-shadow: none; }
+.aui-agent-org-chart .aocc-btn:focus-visible { outline: 2px solid var(--oc-focus); outline-offset: 2px; box-shadow: var(--oc-btn-sh); }
+
+/* ---------------------------------------------------------------- keyframes */
+@keyframes aocc-in { from { opacity: 0; transform: translateY(6px) scale(0.96); } to { opacity: 1; transform: none; } }
+@keyframes aocc-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes aocc-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes aocc-pop { from { transform: scale(0.4); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes aocc-ring {
+  from { box-shadow: 0 0 0 0 color-mix(in srgb, var(--oc-amber) 28%, transparent); }
+  to { box-shadow: 0 0 0 5px transparent; }
+}
+@keyframes aocc-sweep { from { background-position: -150% 0; } to { background-position: 250% 0; } }
+@keyframes aocc-pixel { 0%, 100% { opacity: 1; } 50% { opacity: 0.2; } }
+@keyframes aocc-sheen { from { background-position: 130% 0; } to { background-position: -30% 0; } }
+@keyframes aocc-roll { from { transform: translateY(70%); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes aocc-card { from { opacity: 0; transform: translateY(var(--pop-dy, -4px)) scale(0.98); } to { opacity: 1; transform: none; } }
+@keyframes aocc-trail { from { stroke-dashoffset: calc(var(--len) * 1px + 96px); } }
+@keyframes aocc-comet {
+  0% { stroke-dashoffset: calc(var(--k) * 12px); animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+  60.87%, 100% { stroke-dashoffset: calc(var(--k) * 12px - var(--len) * 1px - 96px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aui-agent-org-chart *, .aui-agent-org-chart *::after { animation: none !important; transition: none !important; }
+  .aui-agent-org-chart .aocc-light { display: none; }
+}

@@ -1,0 +1,203 @@
+/* Agent Loop – palette, card states, arcs, sparks and motion. Every selector is scoped under .aui-agent-loop
+   (the loop root and its floating cards). */
+.aui-agent-loop {
+  --alp-panel: rgb(255, 255, 255);
+  --alp-card: rgb(255, 255, 255);
+  --alp-card-q: rgb(248, 248, 248);
+  --alp-ink: rgb(0, 0, 0);
+  --alp-strong: rgba(0, 0, 0, 0.88);
+  --alp-sub: rgba(0, 0, 0, 0.6);
+  --alp-mute: rgba(0, 0, 0, 0.45);
+  --alp-faint: rgba(0, 0, 0, 0.27);
+  --alp-line: rgba(0, 0, 0, 0.06);
+  --alp-chip: rgba(0, 0, 0, 0.05);
+  --alp-hover: rgba(0, 0, 0, 0.04);
+  --alp-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.06), 0 1px 1px -1px rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --alp-shadow-q: 0 0 0 0.5px rgba(0, 0, 0, 0.06);
+  --alp-shadow-hi: 0 0 0 0.5px rgba(0, 0, 0, 0.14), 0 1px 1px -1px rgba(0, 0, 0, 0.12), 0 2px 4px 0 rgba(0, 0, 0, 0.06);
+  --alp-shadow-run: var(--alp-shadow-hi), 0 4px 10px -4px rgba(0, 0, 0, 0.1);
+  --alp-tile-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.08);
+  --alp-win-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.06), 0 1px 2px 0 rgba(0, 0, 0, 0.04);
+  --alp-pop: rgb(255, 255, 255);
+  --alp-pop-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.08), 0 12px 28px -10px rgba(0, 0, 0, 0.18), 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --alp-blue-rgb: 0, 96, 226;
+  --alp-blue-ink: rgba(0, 109, 203, 0.95);
+  --alp-blue-bg: rgba(0, 96, 226, 0.08);
+  --alp-run-a: 0.109;
+  --alp-run-b: 0.062;
+  --alp-bar-track: 0.078;
+  --alp-bar-from: 0.234;
+  --alp-bar-to: 0.585;
+  --alp-bar-ring: 0.468;
+  --alp-green-bg: rgba(0, 164, 51, 0.098);
+  --alp-green-ink: rgba(0, 125, 46, 0.88);
+  --alp-red-bg: rgba(245, 43, 0, 0.094);
+  --alp-red-ink: rgba(215, 36, 0, 0.855);
+  --alp-red-edge: rgba(215, 36, 0, 0.5);
+  --alp-link: rgb(179, 179, 179);
+  --alp-link-off: rgb(214, 214, 214);
+  --alp-spark: #0090fe;
+  --alp-sheen: rgba(0, 0, 0, 0.05);
+  --alp-run-sheen: rgba(255, 255, 255, 0.5);
+  --alp-focus: rgba(0, 96, 226, 0.7);
+  --alp-ease: cubic-bezier(0.32, 0.72, 0.24, 1);
+  letter-spacing: -0.15px;
+  font-feature-settings: normal;
+}
+:where(.dark, [data-theme=dark]) .aui-agent-loop,
+.aui-agent-loop:where(.dark, [data-theme=dark]) {
+  --alp-panel: rgb(28, 28, 30);
+  --alp-card: rgb(44, 44, 47);
+  --alp-card-q: rgb(36, 36, 39);
+  --alp-ink: rgb(255, 255, 255);
+  --alp-strong: rgba(255, 255, 255, 0.9);
+  --alp-sub: rgba(255, 255, 255, 0.62);
+  --alp-mute: rgba(255, 255, 255, 0.46);
+  --alp-faint: rgba(255, 255, 255, 0.28);
+  --alp-line: rgba(255, 255, 255, 0.08);
+  --alp-chip: rgba(255, 255, 255, 0.07);
+  --alp-hover: rgba(255, 255, 255, 0.05);
+  --alp-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.08), 0 1px 2px 0 rgba(0, 0, 0, 0.4);
+  --alp-shadow-q: 0 0 0 0.5px rgba(255, 255, 255, 0.08);
+  --alp-shadow-hi: 0 0 0 0.5px rgba(255, 255, 255, 0.2), 0 1px 3px 0 rgba(0, 0, 0, 0.5);
+  --alp-shadow-run: var(--alp-shadow-hi), 0 4px 10px -4px rgba(0, 0, 0, 0.1);
+  --alp-tile-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.14), 0 1px 2px 0 rgba(0, 0, 0, 0.4);
+  --alp-win-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.08), 0 1px 2px 0 rgba(0, 0, 0, 0.04);
+  --alp-pop: rgb(28, 28, 30);
+  --alp-pop-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.1), 0 12px 28px -10px rgba(0, 0, 0, 0.6);
+  --alp-blue-rgb: 77, 141, 255;
+  --alp-blue-ink: rgb(127, 176, 255);
+  --alp-blue-bg: rgba(77, 141, 255, 0.14);
+  --alp-run-a: 0.119;
+  --alp-run-b: 0.068;
+  --alp-bar-track: 0.085;
+  --alp-bar-from: 0.255;
+  --alp-bar-to: 0.638;
+  --alp-bar-ring: 0.51;
+  --alp-green-bg: rgba(70, 200, 120, 0.14);
+  --alp-green-ink: rgb(111, 211, 152);
+  --alp-red-bg: rgba(255, 90, 80, 0.16);
+  --alp-red-ink: rgb(255, 143, 138);
+  --alp-red-edge: rgba(255, 110, 100, 0.55);
+  --alp-link: rgb(101, 101, 102);
+  --alp-link-off: rgb(69, 69, 70);
+  --alp-sheen: rgba(255, 255, 255, 0.05);
+  --alp-run-sheen: rgba(255, 255, 255, 0.05);
+  --alp-focus: rgba(77, 141, 255, 0.8);
+}
+
+/* Step cards */
+.aui-agent-loop .alp-step {
+  background-color: var(--alp-card);
+  box-shadow: var(--alp-shadow);
+  transition: box-shadow 0.2s ease, opacity 0.28s ease, background-color 0.3s ease;
+  animation: alp-in 0.36s var(--alp-ease) both;
+}
+.aui-agent-loop .alp-step[data-status=queued] { background-color: var(--alp-card-q); box-shadow: var(--alp-shadow-q); }
+.aui-agent-loop .alp-step:hover { box-shadow: var(--alp-shadow-hi); }
+.aui-agent-loop .alp-step[data-status=running] {
+  background-image:
+    linear-gradient(100deg, transparent 30%, var(--alp-run-sheen) 50%, transparent 70%),
+    radial-gradient(90% 130% at 0% 0%, rgba(var(--alp-blue-rgb), var(--alp-run-a)), transparent 70%),
+    radial-gradient(70% 120% at 100% 100%, rgba(var(--alp-blue-rgb), var(--alp-run-b)), transparent 70%);
+  background-size: 250% 100%, 100% 100%, 100% 100%;
+  background-repeat: no-repeat;
+  box-shadow: var(--alp-shadow-run);
+  animation: alp-in 0.36s var(--alp-ease) both, alp-sheen 1.8s linear infinite;
+}
+.aui-agent-loop .alp-step[data-status=failed] { box-shadow: 0 0 0 1px var(--alp-red-edge), var(--alp-shadow); }
+.aui-agent-loop .alp-step[data-status=queued] .alp-dim { opacity: 0.45; }
+.aui-agent-loop :is(.alp-step, .alp-count, .alp-art):focus-visible { outline: 2px solid var(--alp-focus); outline-offset: 2px; }
+.aui-agent-loop :is(.alp-step, .alp-count, .alp-art):focus:not(:focus-visible) { outline: none; }
+
+/* Pixel mark */
+.aui-agent-loop .alp-mark i { border-radius: 0.75px; }
+.aui-agent-loop .alp-mark[data-live] i { opacity: 1 !important; animation: alp-pixel 1.2s ease-in-out infinite; }
+
+/* Progress bar on the running step */
+.aui-agent-loop .alp-bar { background: rgba(var(--alp-blue-rgb), var(--alp-bar-track)); }
+.aui-agent-loop .alp-bar > i {
+  background-image:
+    linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.35) 50%, transparent 100%),
+    linear-gradient(90deg, rgba(var(--alp-blue-rgb), var(--alp-bar-from)), rgba(var(--alp-blue-rgb), var(--alp-bar-to)));
+  background-size: 50% 100%, 100% 100%;
+  background-repeat: no-repeat;
+  box-shadow: inset 0 0 0 0.5px rgba(var(--alp-blue-rgb), var(--alp-bar-ring));
+  transition: width 0.6s var(--alp-ease);
+  animation: alp-shine 1.6s ease-in-out infinite;
+}
+.aui-agent-loop .alp-bar > i::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  border-radius: 2px;
+  background: rgba(var(--alp-blue-rgb), 0.9);
+  box-shadow: 0 0 6px 1px rgba(var(--alp-blue-rgb), 0.6);
+}
+.aui-agent-loop .alp-bar[data-sweep] > i { width: 40% !important; animation: alp-sweep 1.4s ease-in-out infinite; transition: none; }
+
+/* Lines and arcs */
+.aui-agent-loop .alp-link, .aui-agent-loop .alp-arc { transition: color 0.28s ease, opacity 0.28s ease; }
+.aui-agent-loop .alp-link { color: var(--alp-link-off); }
+.aui-agent-loop .alp-link[data-on] { color: var(--alp-link); }
+.aui-agent-loop .alp-arc { color: var(--alp-link-off); }
+.aui-agent-loop .alp-arc[data-on] { color: var(--alp-link); }
+.aui-agent-loop .alp-arc path:not(.alp-head) { fill: none; stroke: currentColor; stroke-width: 1.5px; }
+.aui-agent-loop .alp-arc:not([data-on]) path:not(.alp-head) { stroke-dasharray: 3px 4px; }
+.aui-agent-loop .alp-arc[data-on] path.alp-draw { stroke-dasharray: 1; animation: alp-draw 0.56s var(--alp-ease) 0.36s both; }
+.aui-agent-loop .alp-head { fill: currentColor; animation: alp-fade 0.24s ease both; }
+.aui-agent-loop .alp-spark { fill: none; stroke-width: 2px; stroke-linecap: round; }
+
+/* Loop counts */
+.aui-agent-loop .alp-count {
+  background-color: var(--alp-card);
+  box-shadow: var(--alp-shadow);
+  color: var(--alp-faint);
+  transition: box-shadow 0.2s ease, opacity 0.28s ease, color 0.2s ease;
+  animation: alp-chip 0.3s var(--alp-ease) 0.76s both;
+}
+.aui-agent-loop .alp-count:hover { box-shadow: var(--alp-shadow-hi); color: var(--alp-strong); }
+.aui-agent-loop .alp-count:hover .alp-count-label { color: var(--alp-sub); }
+.aui-agent-loop .alp-count[data-on] .alp-count-label { color: var(--alp-sub); }
+.aui-agent-loop .alp-count[data-on] .alp-count-n { color: var(--alp-strong); }
+.aui-agent-loop .alp-count-n { animation: alp-tick 0.42s var(--alp-ease) both; }
+
+/* Artifacts */
+.aui-agent-loop .alp-art-li { animation: alp-in 0.36s var(--alp-ease) both; }
+.aui-agent-loop .alp-art { transition: background-color 0.16s ease, opacity 0.28s ease; }
+.aui-agent-loop .alp-art:hover, .aui-agent-loop .alp-art[aria-expanded=true] { background-color: var(--alp-hover); }
+.aui-agent-loop .alp-thumb { background-color: var(--alp-card-q); box-shadow: var(--alp-shadow-q); }
+.aui-agent-loop .alp-thumb[data-pending] {
+  background-image: linear-gradient(100deg, transparent 30%, var(--alp-sheen) 50%, transparent 70%);
+  background-size: 200% 100%;
+  animation: alp-sheen 1.6s ease-in-out infinite;
+}
+.aui-agent-loop .alp-win { background-color: var(--alp-card); box-shadow: var(--alp-win-shadow); }
+.aui-agent-loop .alp-badge { background-color: var(--alp-card); box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.08); }
+
+/* Floating cards */
+.aui-agent-loop.alp-card { background-color: var(--alp-pop); box-shadow: var(--alp-pop-shadow); color: var(--alp-ink); }
+.aui-agent-loop.alp-card[data-side=bottom] { animation: alp-pop 0.18s var(--alp-ease) both; }
+.aui-agent-loop.alp-card[data-side=top] { animation: alp-pop-up 0.18s var(--alp-ease) both; }
+
+@keyframes alp-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes alp-chip { from { opacity: 0; transform: translate(-50%, -50%) scale(0.9); } to { opacity: 1; transform: translate(-50%, -50%); } }
+@keyframes alp-tick { from { transform: translateY(5px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes alp-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes alp-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes alp-sheen { from { background-position: 150% 0, 0 0, 0 0; } to { background-position: -50% 0, 0 0, 0 0; } }
+@keyframes alp-pixel { 0%, 100% { opacity: 1; } 50% { opacity: 0.2; } }
+@keyframes alp-shine { from { background-position: -100% 0, 0 0; } to { background-position: 200% 0, 0 0; } }
+@keyframes alp-sweep { from { left: -40%; } to { left: 100%; } }
+@keyframes alp-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+@keyframes alp-pop { from { opacity: 0; transform: translateY(-4px) scale(0.98); } to { opacity: 1; transform: none; } }
+@keyframes alp-pop-up { from { opacity: 0; transform: translateY(4px) scale(0.98); } to { opacity: 1; transform: none; } }
+.aui-agent-loop .alp-pulse { animation: alp-pulse 1.6s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .aui-agent-loop *, .aui-agent-loop.alp-card { animation: none !important; transition: none !important; }
+  .aui-agent-loop .alp-spark { display: none; }
+}

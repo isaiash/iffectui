@@ -1,0 +1,58 @@
+.ifw-demo-stage { display: grid; justify-items: center; gap: 16px; padding: clamp(8px,4vw,42px); margin: 16px auto; border-radius: 18px; background: light-dark(#f4f5f6,#202022); }
+.ifw-demo-actions { display: flex; gap: 8px; }
+.ifw-workbench { --ifw-surface: light-dark(#fff,#1c1c1e); --ifw-inset: light-dark(#f6f7f9,#252527); --ifw-line: light-dark(#e4e5e9,#303035); --ifw-muted: light-dark(#5d626b,#ababaf); --ifw-accent: light-dark(#2462b1,#84b7ff); --ifw-wire: light-dark(#91acd0,#385681); --ifw-blue: light-dark(#e9f2ff,#232e41); width: min(100%, 830px); min-width: 0; font: 14px/1.4 system-ui,sans-serif; container-type: inline-size; color: light-dark(#26282e,#f0f0f2); }
+.ifw-workbench *, .ifw-workbench *::before, .ifw-workbench *::after { box-sizing: border-box; }
+.ifw-top { display: grid; grid-template-columns: minmax(0,1fr) clamp(16px,4vw,35px) minmax(0,1.44fr) clamp(16px,4vw,35px) minmax(0,1.1fr); align-items: center; }
+.ifw-top:not(:has(.ifw-files)) { grid-template-columns: minmax(0,1fr) 34px minmax(0,1.4fr) minmax(0,1fr); }
+.ifw-surface { border: 1px solid var(--ifw-line); background: var(--ifw-surface); border-radius: 13px; padding: 13px; min-width: 0; }
+.ifw-titleline, .ifw-agent-head, .ifw-last { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.ifw-text { flex: 1; min-width: 0; }
+.ifw-workbench strong { font-weight: 550; }
+.ifw-workbench small { display: block; color: var(--ifw-muted); font-size: 12px; }
+.ifw-clip { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ifw-mark { background: var(--ifw-inset); border: 1px solid var(--ifw-line); width: 29px; height: 29px; display: grid; place-content: center; flex: none; border-radius: 8px; }
+.ifw-user .ifw-mark { border-radius: 50%; overflow: hidden; color: var(--ifw-accent); }
+.ifw-mark img { width: 28px; height: 28px; object-fit: cover; }
+.ifw-user p, .ifw-steps { margin: 10px 0 0; padding: 8px; border: 1px solid var(--ifw-line); border-radius: 8px; background: var(--ifw-inset); }
+.ifw-user p { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
+.ifw-pixels { grid-template-columns: repeat(3,3px); gap: 1px; }
+.ifw-pixels i { width: 3px; height: 3px; background: var(--ifw-wire); opacity: .5; }
+.ifw-pixels i[data-lit="true"] { opacity: 1; background: var(--ifw-accent); }
+.ifw-pixels[data-working="true"] i[data-lit="true"] { animation: ifw-twinkle 1.4s ease-in-out infinite alternate; }
+.ifw-pixels i:nth-child(3n) { animation-delay: .4s !important; }
+@keyframes ifw-twinkle { to { opacity: .4; } }
+.ifw-workbench button { color: inherit; font: inherit; cursor: pointer; text-align: start; }
+.ifw-workbench :focus-visible { outline: 2px solid var(--ifw-accent); outline-offset: 2px; }
+.ifw-workbench button[aria-expanded="true"] { box-shadow: inset 0 0 0 1px var(--ifw-wire); }
+.ifw-agent-btn, .ifw-file-btn { background: transparent; border: 0; border-radius: 5px; padding: 0; }
+.ifw-agent-btn { flex: 1; }
+.ifw-badge { display: inline-block; color: var(--ifw-muted); background: var(--ifw-inset); border-radius: 4px; padding: 1px 5px; font-size: 11px; flex: none; }
+.ifw-badge[data-state="live"], .ifw-file-btn[data-reading="true"] { color: var(--ifw-accent); background: var(--ifw-blue); }
+.ifw-badge[data-state="done"] { color: light-dark(#217a53,#8bd7ae); background: light-dark(#e4f7eb,#253831); }
+.ifw-steps { list-style: none; min-height: 82px; display: grid; align-content: start; gap: 3px; }
+.ifw-steps li { display: flex; min-width: 0; gap: 6px; color: var(--ifw-muted); }
+.ifw-steps li > span:first-child { color: light-dark(#217a53,#8bd7ae); }
+.ifw-steps [data-live="true"] > span:first-child { color: var(--ifw-accent); animation: ifw-twinkle 1s infinite alternate; }
+.ifw-files ul, .ifw-info-list { list-style: none; margin: 8px 0 0; padding: 0; }
+.ifw-file-btn { width: 100%; display: grid; grid-template-columns: 16px minmax(0,1fr) auto; align-items: center; gap: 5px; padding: 4px 5px; }
+.ifw-horizontal { position: relative; height: 1px; color: var(--ifw-wire); background: currentColor; }
+.ifw-horizontal::before, .ifw-horizontal::after { content: ''; width: 6px; height: 6px; border: 1px solid currentColor; border-radius: 50%; position: absolute; top: -2.5px; background: var(--ifw-surface); }
+.ifw-horizontal::before { left: -3px; } .ifw-horizontal::after { right: -3px; }
+.ifw-horizontal[data-live="true"] { color: var(--ifw-accent); box-shadow: 0 0 7px currentColor; animation: ifw-twinkle .8s infinite alternate; }
+.ifw-tools { position: relative; display: grid; gap: 12px; margin-top: 64px; }
+.ifw-branch { position: absolute; top: -64px; left: 0; width: 100%; height: 64px; color: var(--ifw-wire); fill: none; stroke: currentColor; pointer-events: none; }
+.ifw-branch * { vector-effect: non-scaling-stroke; }
+.ifw-branch circle { fill: var(--ifw-surface); }
+.ifw-light { stroke: var(--ifw-accent); stroke-width: 2.5; stroke-dasharray: 20 100; animation: ifw-light 1.5s linear infinite; }
+@keyframes ifw-light { from { stroke-dashoffset: 20; } to { stroke-dashoffset: -100; } }
+.ifw-tool-btn { width: 100%; display: grid; gap: 9px; }
+.ifw-last { justify-content: space-between; color: var(--ifw-muted); font-size: 12px; }
+.ifw-last small { flex: none; }
+.ifw-details { border: 1px solid var(--ifw-line); background: var(--ifw-inset); margin-top: 6px; border-radius: 10px; padding: 10px; box-shadow: 0 8px 24px #0002; overflow-wrap: anywhere; animation: ifw-in .18s ease-out both; }
+@keyframes ifw-in { from { opacity: 0; transform: translateY(4px); } }
+.ifw-details p, .ifw-details dl { margin: 6px 0; }
+.ifw-details dl { padding: 6px; border-radius: 5px; background: var(--ifw-surface); }
+.ifw-details dl div { display: flex; gap: 7px; justify-content: space-between; }
+.ifw-details dt { color: var(--ifw-muted); } .ifw-details dd { text-align: end; margin: 0; }
+@container (width < 720px) { .ifw-top,.ifw-top:not(:has(.ifw-files)),.ifw-tools { grid-template-columns: 1fr !important; gap: 8px; } .ifw-tools { margin-top: 8px; } .ifw-horizontal,.ifw-branch { display: none; } }
+@media (prefers-reduced-motion: reduce) { .ifw-workbench * { animation: none !important; } .ifw-light { display: none; } }

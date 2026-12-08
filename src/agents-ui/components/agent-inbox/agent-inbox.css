@@ -1,0 +1,93 @@
+/* Agent Inbox – palette, keyframes, step timeline and fold. Every selector is scoped under .aui-agent-inbox. */
+.aui-agent-inbox {
+  --aib-fg: rgb(28, 28, 31);
+  --aib-sub: rgb(85, 85, 92);
+  --aib-mute: rgb(142, 142, 150);
+  --aib-faint: rgb(180, 180, 187);
+  --aib-well: rgb(244, 244, 245);
+  --aib-card: rgb(255, 255, 255);
+  --aib-line: rgb(233, 233, 236);
+  --aib-line-strong: rgb(220, 220, 225);
+  --aib-count: rgba(166, 81, 240, 0.06);
+  --aib-primary: rgb(28, 28, 31);
+  --aib-primary-ink: rgb(255, 255, 255);
+  --aib-primary-hover: rgb(51, 51, 58);
+  --aib-focus: rgba(0, 96, 226, 0.7);
+  --aib-run: rgb(79, 176, 254);
+  --aib-wait: rgb(232, 176, 0);
+  --aib-fail: rgb(240, 68, 56);
+  --aib-done: rgb(30, 138, 79);
+  --aib-shadow: 0 0 0 1px var(--aib-line), 0 1px 2px 0 rgba(166, 81, 240, 0.04);
+  --aib-shadow-lift: 0 0 0 1px var(--aib-line-strong), 0 4px 14px -6px rgba(166, 81, 240, 0.12);
+  --aib-view-shadow: 0 1px 2px 0 rgba(166, 81, 240, 0.08), 0 0 0 1px rgba(166, 81, 240, 0.04);
+  --aib-ease: cubic-bezier(0.32, 0.72, 0.24, 1);
+}
+:where(.dark, [data-theme=dark]) .aui-agent-inbox,
+.aui-agent-inbox:where(.dark, [data-theme=dark]) {
+  --aib-fg: rgb(237, 237, 237);
+  --aib-sub: rgb(182, 182, 189);
+  --aib-mute: rgb(133, 133, 141);
+  --aib-faint: rgb(92, 92, 99);
+  --aib-well: rgb(22, 22, 24);
+  --aib-card: rgb(30, 30, 33);
+  --aib-line: rgb(44, 44, 49);
+  --aib-line-strong: rgb(58, 58, 64);
+  --aib-count: rgba(255, 255, 255, 0.07);
+  --aib-primary: rgb(237, 237, 237);
+  --aib-primary-ink: rgb(30, 30, 33);
+  --aib-primary-hover: rgb(214, 214, 218);
+  --aib-focus: rgba(77, 141, 255, 0.8);
+  --aib-wait: rgb(230, 194, 77);
+  --aib-fail: rgb(255, 107, 95);
+  --aib-done: rgb(95, 200, 138);
+  --aib-shadow-lift: 0 0 0 1px var(--aib-line-strong), 0 6px 18px -8px rgba(0, 0, 0, 0.6);
+}
+
+/* lanes fade up when the board mounts or switches layout */
+.aui-agent-inbox .aib-lanes { animation: aib-in 320ms ease; }
+@keyframes aib-in { from { opacity: 0.4; } to { opacity: 1; } }
+
+/* status glyph pops in whenever the status changes (the element is re-keyed) */
+.aui-agent-inbox .aib-pop { animation: aib-pop 360ms var(--aib-ease); }
+@keyframes aib-pop { from { transform: scale(0.6); opacity: 0; } to { transform: none; opacity: 1; } }
+.aui-agent-inbox .aib-spin { animation: aib-spin 900ms linear infinite; }
+@keyframes aib-spin { to { transform: rotate(360deg); } }
+
+/* fold: grid rows 0fr -> 1fr so the card opens to its natural height */
+.aui-agent-inbox .aib-fold {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 460ms var(--aib-ease), opacity 240ms ease;
+}
+.aui-agent-inbox .aib-fold[data-open] { grid-template-rows: 1fr; opacity: 1; }
+
+/* step timeline: a dot per step, a hairline down to the next one, the newest dot lit */
+.aui-agent-inbox .aib-steps > li { position: relative; }
+.aui-agent-inbox .aib-steps > li::before {
+  content: "";
+  position: absolute;
+  top: 7px;
+  left: -12px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--aib-faint);
+}
+.aui-agent-inbox .aib-steps > li:last-child::before { background: var(--aib-fg); }
+.aui-agent-inbox .aib-steps > li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 15px;
+  bottom: -8px;
+  left: -10.5px;
+  width: 1px;
+  background: var(--aib-line);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aui-agent-inbox .aib-lanes,
+  .aui-agent-inbox .aib-pop { animation: none; }
+  .aui-agent-inbox .aib-spin { animation-duration: 2.4s; }
+  .aui-agent-inbox .aib-fold { transition: none; }
+}

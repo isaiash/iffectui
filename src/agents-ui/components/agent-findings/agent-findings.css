@@ -1,0 +1,139 @@
+/* Agent Findings – tokens, progress sheen, severity marks and enter/leave motion.
+   Every selector is scoped under .aui-agent-findings. Dark values apply under a .dark / [data-theme=dark] ancestor. */
+.aui-agent-findings {
+  --afc-card: #ffffff;
+  --afc-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.06), 0 1px 1px -1px rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --afc-ink: #000000;
+  --afc-ink-2: rgba(0, 0, 0, 0.88);
+  --afc-mute: rgba(0, 0, 0, 0.45);
+  --afc-sub: rgba(0, 0, 0, 0.61);
+  --afc-faint: rgba(0, 0, 0, 0.27);
+  --afc-line: rgba(0, 0, 0, 0.06);
+  --afc-track: rgba(0, 0, 0, 0.06);
+  --afc-hover: rgba(0, 0, 0, 0.024);
+  --afc-pressed: rgba(0, 0, 0, 0.04);
+  --afc-chip: rgba(0, 0, 0, 0.06);
+  --afc-focus: rgba(0, 96, 226, 0.7);
+  --afc-spark: rgba(0, 96, 226, 0.765);
+  --afc-critical: rgb(196, 50, 10);
+  --afc-warning: rgb(178, 94, 0);
+  --afc-note: rgba(0, 96, 226, 0.8);
+  --afc-fill: rgba(0, 96, 226, 0.1);
+  --afc-fill-edge: rgba(0, 96, 226, 0.32);
+  --afc-sheen: rgb(255, 255, 255);
+  --afc-done: rgba(0, 0, 0, 0.08);
+  --afc-done-edge: rgba(0, 0, 0, 0.12);
+  --afc-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  container-type: inline-size;
+}
+:where(.dark, [data-theme=dark]) .aui-agent-findings {
+  --afc-card: rgb(28, 28, 31);
+  --afc-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.4);
+  --afc-ink: #ffffff;
+  --afc-ink-2: rgba(255, 255, 255, 0.9);
+  --afc-mute: rgba(255, 255, 255, 0.45);
+  --afc-sub: rgba(255, 255, 255, 0.62);
+  --afc-faint: rgba(255, 255, 255, 0.28);
+  --afc-line: rgba(255, 255, 255, 0.08);
+  --afc-track: rgba(255, 255, 255, 0.08);
+  --afc-hover: rgba(255, 255, 255, 0.04);
+  --afc-pressed: rgba(255, 255, 255, 0.06);
+  --afc-chip: rgba(255, 255, 255, 0.08);
+  --afc-focus: rgba(77, 141, 255, 0.8);
+  --afc-spark: rgb(79, 176, 254);
+  --afc-critical: rgb(255, 138, 122);
+  --afc-warning: rgb(255, 179, 92);
+  --afc-note: rgb(79, 176, 254);
+  --afc-fill: rgba(79, 176, 254, 0.18);
+  --afc-fill-edge: rgba(79, 176, 254, 0.5);
+  --afc-sheen: rgba(255, 255, 255, 0.14);
+  --afc-done: rgba(255, 255, 255, 0.08);
+  --afc-done-edge: rgba(255, 255, 255, 0.14);
+}
+
+/* Agent rows and findings: one focus ring, drawn inside the row */
+.aui-agent-findings .afc-row:focus-visible {
+  outline: 2px solid var(--afc-focus);
+  outline-offset: -2px;
+}
+
+/* Logo tile: any mark is drawn at 14px (beats the toggle's default svg size) */
+.aui-agent-findings .afc-agent .afc-logo svg { width: 14px; height: 14px; }
+
+/* Severity colours */
+.aui-agent-findings [data-sev=critical] { --afc-sev: var(--afc-critical); }
+.aui-agent-findings [data-sev=warning] { --afc-sev: var(--afc-warning); }
+.aui-agent-findings [data-sev=note] { --afc-sev: var(--afc-note); }
+.aui-agent-findings [data-sev][data-zero] { --afc-sev: var(--afc-faint); }
+
+/* Header totals: a small dot in front of each count */
+.aui-agent-findings .afc-total::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/* Progress fill: a soft sheen travels through it and its leading edge breathes while the agent runs */
+.aui-agent-findings .afc-fill {
+  transition: width 0.7s var(--afc-ease), background-color 0.3s ease;
+}
+.aui-agent-findings .afc-fill[data-running]::before,
+.aui-agent-findings .afc-fill[data-running]::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+}
+.aui-agent-findings .afc-fill[data-running]::before {
+  left: 0;
+  width: 40px;
+  opacity: 0.7;
+  background: linear-gradient(90deg, transparent, var(--afc-sheen), transparent);
+  animation: afc-sheen 1.5s linear infinite;
+}
+.aui-agent-findings .afc-fill[data-running]::after {
+  right: 0;
+  width: 18px;
+  background: linear-gradient(90deg, transparent, var(--afc-fill-edge));
+  animation: afc-breathe 1.1s ease-in-out infinite alternate;
+}
+
+/* Motion */
+.aui-agent-findings .afc-roll { animation: afc-roll 0.42s var(--afc-ease); }
+.aui-agent-findings .afc-swap { animation: afc-swap 0.36s var(--afc-ease); }
+.aui-agent-findings .afc-in { animation: afc-in 0.56s var(--afc-ease); }
+.aui-agent-findings .afc-slot {
+  transition: transform 0.52s var(--afc-ease), opacity 0.32s ease, visibility 0s;
+}
+.aui-agent-findings .afc-slot[data-leaving] {
+  opacity: 0;
+  visibility: hidden;
+  transition: transform 0.52s var(--afc-ease), opacity 0.32s ease, visibility 0s linear 0.32s;
+}
+
+@keyframes afc-sheen { from { transform: translateX(-40px); } to { transform: translateX(160px); } }
+@keyframes afc-breathe { from { opacity: 0.45; } to { opacity: 1; } }
+@keyframes afc-roll { from { transform: translateY(-5px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes afc-swap { from { transform: translateY(3px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes afc-in { from { transform: translateY(-10px); opacity: 0; filter: blur(2px); } to { transform: none; opacity: 1; filter: none; } }
+
+/* Narrow: drop the check counts and the locations so every row stays on one line */
+@container (max-width: 479px) {
+  .aui-agent-findings .afc-agent { grid-template-columns: 24px minmax(0, 1fr) 72px 60px; }
+  .aui-agent-findings .afc-count,
+  .aui-agent-findings .afc-where,
+  .aui-agent-findings .afc-where-dot { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aui-agent-findings .afc-fill[data-running]::before { animation: none; opacity: 0; }
+  .aui-agent-findings .afc-fill[data-running]::after { animation: none; opacity: 0.8; }
+  .aui-agent-findings .afc-roll,
+  .aui-agent-findings .afc-swap,
+  .aui-agent-findings .afc-in { animation: none; }
+  .aui-agent-findings .afc-slot,
+  .aui-agent-findings .afc-fill,
+  .aui-agent-findings .afc-feed { transition-duration: 1ms; }
+}

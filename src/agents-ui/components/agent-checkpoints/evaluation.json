@@ -1,0 +1,17 @@
+{
+  "slug": "agent-checkpoints",
+  "round": 1,
+  "verdict": "close",
+  "score": 82,
+  "date": "2026-12-07",
+  "notes": [
+    "Stopped checkpoint has no visible label: a running checkpoint that is rewound away from gets status stopped (aria says so) but still shows files + time; the original replaces them with a muted 'Stopped' text in the meta column.",
+    "Demo resumes its autoplay loop after the user rewinds: ~6.7 s after the pointer leaves, ours resets to 1 checkpoint and wipes the user's rewind; the original stops the loop after any user rewind (state kept for 20 s+, still unchanged).",
+    "Replay pace after a rewind is ~3x slower: ours adds the new attempt's rows every ~1.2 s; the original adds the first row at once and the next two within ~1 s (~0.4 s apart).",
+    "Many lanes overflow horizontally: at 9 attempts the rows grow wider than the 480px card (time column and Rewind button clipped at the right edge); the original truncates the title with an ellipsis and keeps meta/time inside the card.",
+    "Autoplay cadence is uniform 1.24 s per checkpoint (loop 15.4 s); the original varies 1.3-1.6 s (5th checkpoint at ~5.6 s vs ours 5.1 s, loop ~16.6 s). Within 20% but ours runs ~8-10% fast.",
+    "Rewind button icon: lucide rotate-ccw at stroke-width 2px; original's icon is 1.4px, so ours reads heavier.",
+    "Notion icon (row 3) is a different, smaller glyph than the original's boxed N mark; GitHub mark path is also slightly smaller (9.3x9.1 vs 11x10.7 inside the 11px box).",
+    "Reset entrance: the original stage content fades/blurs in over ~320 ms (look-in) at 0 ms; ours is fully crisp at 0 ms (harness-level, low impact)."
+  ]
+}

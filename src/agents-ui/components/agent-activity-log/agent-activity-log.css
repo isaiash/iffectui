@@ -1,0 +1,101 @@
+/* Agent Activity Log – rail drawing, sparks, pulses and entry motion. Everything is scoped under .aui-agent-activity-log. */
+.aui-agent-activity-log {
+  --aal-link: #83c7fe;
+  --aal-head: #0070d6;
+  --aal-fail: #f04438;
+  --aal-agent: rgba(0, 96, 226, 0.78);
+  --aal-ease: cubic-bezier(0.32, 0.72, 0.24, 1);
+  --aal-draw-ease: cubic-bezier(0.45, 0, 0.25, 1);
+  --aal-max: 440px;
+  --aal-shine: rgba(0, 0, 0, 0.45);
+  --aal-shine-dip: rgba(0, 0, 0, 0.25);
+  --aal-title: rgb(0, 0, 0);
+  --aal-ink: rgba(0, 0, 0, 0.88);
+  --aal-sub: rgba(0, 0, 0, 0.61);
+  --aal-mute: rgba(0, 0, 0, 0.45);
+  container-type: inline-size;
+}
+.dark .aui-agent-activity-log,
+.aui-agent-activity-log:where(.dark, [data-theme=dark]) {
+  --aal-link: #0190fe;
+  --aal-head: #4fb0fe;
+  --aal-fail: #ff6b5f;
+  --aal-agent: rgba(77, 141, 255, 0.85);
+  --aal-shine: rgba(255, 255, 255, 0.45);
+  --aal-shine-dip: rgba(255, 255, 255, 0.28);
+  --aal-title: rgb(255, 255, 255);
+  --aal-ink: rgba(255, 255, 255, 0.9);
+  --aal-sub: rgba(255, 255, 255, 0.62);
+  --aal-mute: rgba(255, 255, 255, 0.45);
+}
+
+/* Scroll region: fades at its edges, scroll height from --aal-max */
+.aui-agent-activity-log .aal-scroll {
+  -webkit-mask-image: linear-gradient(transparent, #000 10px, #000 calc(100% - 10px), transparent);
+  mask-image: linear-gradient(transparent, #000 10px, #000 calc(100% - 10px), transparent);
+}
+.aui-agent-activity-log .aal-scroll > [data-slot=scroll-area-viewport] { max-height: var(--aal-max); }
+
+/* Rail */
+.aui-agent-activity-log .aal-wire { fill: none; stroke: var(--aal-link); stroke-width: 1.5px; }
+.aui-agent-activity-log .aal-wire[data-new] { stroke-dasharray: 1 1; animation: aal-draw 0.7s var(--aal-draw-ease) both; }
+.aui-agent-activity-log .aal-spark { filter: blur(0.4px) drop-shadow(0 0 2.5px var(--aal-head)); }
+.aui-agent-activity-log .aal-spark path {
+  fill: none; stroke: var(--aal-head); stroke-width: 1.5px; stroke-dasharray: 0.05 3;
+  animation: aal-spark 0.945s var(--aal-draw-ease) both;
+}
+.aui-agent-activity-log .aal-dot { transform-box: fill-box; transform-origin: center; }
+.aui-agent-activity-log .aal-dot[data-new] { animation: aal-pop 0.26s var(--aal-ease) 0.56s both; }
+.aui-agent-activity-log .aal-dot circle { fill: var(--aal-link); stroke: var(--card); stroke-width: 2px; transition: fill 0.2s ease; }
+.aui-agent-activity-log .aal-dot[data-head] circle { fill: var(--aal-head); }
+.aui-agent-activity-log .aal-dot[data-failed] circle { fill: var(--aal-fail); }
+.aui-agent-activity-log .aal-dot circle.aal-pulse {
+  fill: var(--aal-head); stroke: none; transform-box: fill-box; transform-origin: center;
+  animation: aal-pulse 1.4s ease-out infinite;
+}
+
+/* Entries */
+.aui-agent-activity-log .aal-in { animation: aal-in 0.42s var(--aal-ease) both; }
+.aui-agent-activity-log .aal-in-sm { animation: aal-in 0.36s var(--aal-ease) both; }
+.aui-agent-activity-log .aal-entry[data-status=running] {
+  -webkit-mask-image: linear-gradient(90deg, #000 40%, rgba(0, 0, 0, 0.4) 50%, #000 60%);
+  mask-image: linear-gradient(90deg, #000 40%, rgba(0, 0, 0, 0.4) 50%, #000 60%);
+  -webkit-mask-size: 250% 100%; mask-size: 250% 100%;
+  -webkit-mask-position: 100% 0; mask-position: 100% 0;
+  animation: aal-in 0.42s var(--aal-ease) both, aal-sweep 1.2s cubic-bezier(0.4, 0, 0.6, 1) 0.12s both;
+}
+.aui-agent-activity-log .aal-entry[data-status=running][data-static] { animation: aal-sweep 1.2s cubic-bezier(0.4, 0, 0.6, 1) 0.12s both; }
+.aui-agent-activity-log .aal-mark[data-busy] i[data-on] { animation: aal-twinkle 1.2s ease-in-out infinite; }
+.aui-agent-activity-log .aal-working {
+  color: transparent;
+  background: linear-gradient(90deg, var(--aal-shine) 0, var(--aal-shine) 40%, var(--aal-shine-dip) 50%, var(--aal-shine) 60%, var(--aal-shine) 100%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text; background-clip: text;
+  animation: aal-shine 1.1s linear infinite;
+}
+
+/* Narrow: the task steps back, the time moves under the sentence */
+@container (max-width: 420px) {
+  .aui-agent-activity-log .aal-task { display: none; }
+  .aui-agent-activity-log .aal-entry { grid-template-columns: minmax(0, 1fr); }
+  .aui-agent-activity-log .aal-time { line-height: 18px; }
+}
+
+@keyframes aal-in { from { opacity: 0; transform: translateY(4px); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes aal-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes aal-spark { from { stroke-dashoffset: var(--a); } to { stroke-dashoffset: var(--b); } }
+@keyframes aal-pop { from { opacity: 0; transform: scale(0.3); } to { opacity: 1; transform: none; } }
+@keyframes aal-pulse { from { opacity: 0.35; transform: scale(1); } to { opacity: 0; transform: scale(2.6); } }
+@keyframes aal-sweep { from { -webkit-mask-position: 100% 0; mask-position: 100% 0; } to { -webkit-mask-position: 0 0; mask-position: 0 0; } }
+@keyframes aal-twinkle { 0%, 100% { opacity: 1; } 50% { opacity: 0.2; } }
+@keyframes aal-shine { from { background-position: 100% 0; } to { background-position: 0 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .aui-agent-activity-log .aal-in, .aui-agent-activity-log .aal-in-sm, .aui-agent-activity-log .aal-entry[data-status=running],
+  .aui-agent-activity-log .aal-wire[data-new], .aui-agent-activity-log .aal-dot[data-new], .aui-agent-activity-log .aal-mark i,
+  .aui-agent-activity-log .aal-working { animation: none !important; }
+  .aui-agent-activity-log .aal-wire[data-new] { stroke-dasharray: none; }
+  .aui-agent-activity-log .aal-spark, .aui-agent-activity-log .aal-pulse { display: none; }
+  .aui-agent-activity-log .aal-entry[data-status=running] { -webkit-mask-image: none; mask-image: none; }
+  .aui-agent-activity-log .aal-working { color: inherit; background: none; }
+}

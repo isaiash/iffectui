@@ -1,0 +1,6 @@
+body { margin: 0; }
+main[data-theme] { min-height: 100vh; box-sizing: border-box; padding: 16px; color-scheme: light; color: #202124; background: #fff; font-family: system-ui, sans-serif; }
+main[data-theme="dark"] { color-scheme: dark; color: #eee; background: #17181a; }
+[data-testid$="-preview"] { max-width: 560px; }
+a { color: inherit; }
+nav[aria-label="Agent management"] { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-block: 0 16px; }

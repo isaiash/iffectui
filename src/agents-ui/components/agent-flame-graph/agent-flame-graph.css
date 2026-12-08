@@ -1,0 +1,204 @@
+/* Agent Flame Graph – tokens, block kinds, running sheen, pixel marks and keyframes.
+   Every selector is scoped under .aui-agent-flame-graph (the graph root and its floating card). */
+.aui-agent-flame-graph {
+  --afg-ease: cubic-bezier(0.32, 0.72, 0, 1);
+  --afg-card: #ffffff;
+  --afg-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.06), 0 1px 1px -1px rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --afg-thumb-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.06), 0 1px 2px 0 rgba(0, 0, 0, 0.1);
+  --afg-tip-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.08), 0 12px 28px -10px rgba(0, 0, 0, 0.22);
+  --afg-ink: rgba(0, 0, 0, 0.88);
+  --afg-ink-2: rgba(0, 0, 0, 0.88);
+  --afg-name: rgba(0, 0, 0, 0.78);
+  --afg-sub: rgba(0, 0, 0, 0.61);
+  --afg-mute: rgba(0, 0, 0, 0.45);
+  --afg-faint: rgba(0, 0, 0, 0.27);
+  --afg-shine: rgba(0, 0, 0, 0.22);
+  --afg-rule: rgba(0, 0, 0, 0.06);
+  --afg-switch: rgba(0, 0, 0, 0.05);
+  --afg-field: rgba(0, 0, 0, 0.043);
+  --afg-field-edge: rgba(0, 0, 0, 0.2);
+  --afg-hover: rgba(0, 0, 0, 0.05);
+  --afg-tick0: rgba(0, 0, 0, 0.1);
+  --afg-tick: rgba(0, 0, 0, 0.05);
+  --afg-blue: rgba(0, 96, 226, 0.78);
+  --afg-now: rgba(0, 96, 226, 0.5);
+  --afg-focus: rgba(0, 96, 226, 0.7);
+  --afg-live-bg: rgba(0, 143, 245, 0.098);
+  --afg-live-ink: rgba(0, 109, 203, 0.95);
+  --afg-edge: rgba(0, 0, 0, 0.1);
+  /* block kinds: fill, hairline, strong ring (hover / match / zoomed), text */
+  --afg-agent-bg: rgba(0, 0, 0, 0.043);
+  --afg-agent-ring: rgba(0, 0, 0, 0.1);
+  --afg-agent-strong: rgba(0, 0, 0, 0.28);
+  --afg-llm-bg: rgba(91, 91, 214, 0.1);
+  --afg-llm-ring: rgba(91, 91, 214, 0.3);
+  --afg-llm-strong: rgba(91, 91, 214, 0.62);
+  --afg-llm-ink: rgb(74, 74, 194);
+  --afg-tool-bg: rgba(0, 123, 172, 0.086);
+  --afg-tool-ring: rgba(0, 123, 172, 0.28);
+  --afg-tool-strong: rgba(0, 123, 172, 0.6);
+  --afg-tool-ink: rgb(0, 106, 148);
+  --afg-fail-bg: rgba(245, 43, 0, 0.094);
+  --afg-fail-ring: rgba(215, 36, 0, 0.34);
+  --afg-fail-strong: rgba(215, 36, 0, 0.62);
+  --afg-fail-ink: rgba(215, 36, 0, 0.855);
+}
+.dark .aui-agent-flame-graph, .aui-agent-flame-graph.dark, [data-theme=dark] .aui-agent-flame-graph {
+  --afg-card: rgb(28, 28, 31);
+  --afg-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.4);
+  --afg-thumb-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.4);
+  --afg-tip-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.12), 0 12px 28px -10px rgba(0, 0, 0, 0.6);
+  --afg-ink: rgba(255, 255, 255, 0.92);
+  --afg-ink-2: rgba(255, 255, 255, 0.88);
+  --afg-name: rgba(255, 255, 255, 0.82);
+  --afg-sub: rgba(255, 255, 255, 0.62);
+  --afg-mute: rgba(255, 255, 255, 0.45);
+  --afg-faint: rgba(255, 255, 255, 0.28);
+  --afg-shine: rgba(255, 255, 255, 0.35);
+  --afg-rule: rgba(255, 255, 255, 0.08);
+  --afg-switch: rgba(255, 255, 255, 0.07);
+  --afg-field: rgba(255, 255, 255, 0.06);
+  --afg-field-edge: rgba(255, 255, 255, 0.24);
+  --afg-hover: rgba(255, 255, 255, 0.06);
+  --afg-tick0: rgba(255, 255, 255, 0.12);
+  --afg-tick: rgba(255, 255, 255, 0.05);
+  --afg-blue: rgba(77, 141, 255, 0.85);
+  --afg-now: rgba(77, 141, 255, 0.6);
+  --afg-focus: rgba(77, 141, 255, 0.8);
+  --afg-live-bg: rgba(0, 119, 255, 0.227);
+  --afg-live-ink: rgb(112, 184, 255);
+  --afg-edge: rgba(255, 255, 255, 0.14);
+  --afg-agent-bg: rgba(255, 255, 255, 0.07);
+  --afg-agent-ring: rgba(255, 255, 255, 0.14);
+  --afg-agent-strong: rgba(255, 255, 255, 0.32);
+  --afg-llm-bg: rgba(129, 129, 255, 0.16);
+  --afg-llm-ring: rgba(129, 129, 255, 0.38);
+  --afg-llm-strong: rgba(129, 129, 255, 0.7);
+  --afg-llm-ink: rgb(185, 185, 255);
+  --afg-tool-bg: rgba(56, 178, 224, 0.13);
+  --afg-tool-ring: rgba(56, 178, 224, 0.36);
+  --afg-tool-strong: rgba(56, 178, 224, 0.7);
+  --afg-tool-ink: rgb(127, 210, 242);
+  --afg-fail-bg: rgba(255, 53, 35, 0.17);
+  --afg-fail-ring: rgba(255, 107, 95, 0.4);
+  --afg-fail-strong: rgba(255, 107, 95, 0.72);
+  --afg-fail-ink: rgb(255, 138, 122);
+}
+
+/* kind palette, picked up by blocks, card icons and crumbs */
+.aui-agent-flame-graph [data-kind=agent] { --k-bg: var(--afg-agent-bg); --k-ring: var(--afg-agent-ring); --k-strong: var(--afg-agent-strong); --k-ink: var(--afg-name); }
+.aui-agent-flame-graph [data-kind=llm] { --k-bg: var(--afg-llm-bg); --k-ring: var(--afg-llm-ring); --k-strong: var(--afg-llm-strong); --k-ink: var(--afg-llm-ink); }
+.aui-agent-flame-graph [data-kind=tool] { --k-bg: var(--afg-tool-bg); --k-ring: var(--afg-tool-ring); --k-strong: var(--afg-tool-strong); --k-ink: var(--afg-tool-ink); }
+.aui-agent-flame-graph [data-kind][data-failed] { --k-bg: var(--afg-fail-bg); --k-ring: var(--afg-fail-ring); --k-strong: var(--afg-fail-strong); --k-ink: var(--afg-fail-ink); }
+
+/* ---- blocks */
+.aui-agent-flame-graph .afg-block {
+  position: absolute;
+  top: 1px;
+  left: 0;
+  height: 20px;
+  border-radius: 4px;
+  overflow: hidden;
+  cursor: pointer;
+  background-color: var(--afg-card);
+  background-image: linear-gradient(var(--k-bg), var(--k-bg));
+  box-shadow: inset 0 0 0 0.5px var(--k-ring);
+  transition: transform 0.14s linear, width 0.14s linear, opacity 0.24s ease, box-shadow 0.16s ease;
+  animation: afg-grow 0.56s var(--afg-ease);
+  outline: none;
+}
+.aui-agent-flame-graph[data-glide] .afg-block {
+  transition: transform 0.45s var(--afg-ease), width 0.45s var(--afg-ease), opacity 0.24s ease, box-shadow 0.16s ease;
+}
+.aui-agent-flame-graph .afg-block:not([data-kind=agent]):hover,
+.aui-agent-flame-graph .afg-block[data-match],
+.aui-agent-flame-graph .afg-block[data-zoomed] { box-shadow: inset 0 0 0 1px var(--k-strong); }
+.aui-agent-flame-graph .afg-block[data-dim] { opacity: 0.28; }
+.aui-agent-flame-graph .afg-block[data-ancestor] { opacity: 0.55; }
+.aui-agent-flame-graph .afg-block:focus-visible { outline: 2px solid var(--afg-focus); outline-offset: 1px; }
+
+/* running: a card-coloured sheen sweeps across, the leading edge breathes */
+.aui-agent-flame-graph .afg-block[data-running]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.7;
+  background: linear-gradient(90deg, transparent, var(--afg-card), transparent) no-repeat;
+  background-size: 60px 100%;
+  animation: afg-sweep 1.5s linear infinite;
+}
+.aui-agent-flame-graph .afg-block[data-running]::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 28px;
+  height: 100%;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, var(--afg-edge));
+  animation: afg-glow 1.1s ease-in-out infinite alternate;
+}
+.aui-agent-flame-graph .afg-in { transition: opacity 0.16s ease; }
+
+/* 3x3 pixel mark of an agent; running agents twinkle diagonally */
+.aui-agent-flame-graph .afg-mark { display: grid; grid-template-columns: repeat(3, 3px); grid-auto-rows: 3px; gap: 1.5px; place-content: center; flex: none; }
+.aui-agent-flame-graph .afg-mark > i { display: block; width: 3px; height: 3px; border-radius: 0.75px; background: var(--afg-blue); }
+.aui-agent-flame-graph .afg-mark > i[data-off] { opacity: 0; }
+.aui-agent-flame-graph .afg-mark[data-running] > i:not([data-off]) { animation: afg-pixel 1.2s ease-in-out infinite; }
+
+/* header bits */
+.aui-agent-flame-graph .afg-pulse { animation: afg-pulse 1.4s ease-in-out infinite; }
+.aui-agent-flame-graph .afg-total[data-live] {
+  background-image: linear-gradient(90deg, var(--afg-mute) 0%, var(--afg-mute) 38%, var(--afg-shine) 50%, var(--afg-mute) 62%, var(--afg-mute) 100%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: afg-shine 1.4s linear infinite;
+}
+.aui-agent-flame-graph .afg-crumb-item { animation: afg-crumb 0.26s var(--afg-ease); }
+.aui-agent-flame-graph .afg-tick { animation: afg-fade 0.32s ease; transition: transform 0.45s var(--afg-ease); }
+.aui-agent-flame-graph .afg-now { transition: transform 0.14s linear; }
+.aui-agent-flame-graph[data-glide] .afg-now { transition: transform 0.45s var(--afg-ease); }
+.aui-agent-flame-graph .afg-now::before {
+  content: "";
+  position: absolute;
+  top: 20px;
+  left: -2px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--afg-blue);
+  box-shadow: 0 0 0 3px var(--afg-card);
+}
+.aui-agent-flame-graph .afg-view { scrollbar-width: none; }
+.aui-agent-flame-graph .afg-view::-webkit-scrollbar { display: none; }
+
+/* floating card (portalled) */
+.aui-agent-flame-graph.afg-tip[data-state=open] { animation: afg-tip 0.16s var(--afg-ease); }
+.aui-agent-flame-graph.afg-tip[data-state=closed] { animation: none; }
+
+@keyframes afg-grow { from { clip-path: inset(0 100% 0 0 round 4px); } to { clip-path: inset(0 round 4px); } }
+@keyframes afg-sweep { from { background-position: -60px 0; } to { background-position: calc(100% + 60px) 0; } }
+@keyframes afg-glow { from { opacity: 0.45; } to { opacity: 1; } }
+@keyframes afg-pixel { 0%, 100% { opacity: 1; } 50% { opacity: 0.2; } }
+@keyframes afg-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+@keyframes afg-shine { from { background-position: 100% 0; } to { background-position: 0 0; } }
+@keyframes afg-crumb { from { opacity: 0; transform: translateX(-4px); } to { opacity: 1; transform: none; } }
+@keyframes afg-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes afg-tip { from { opacity: 0; transform: translateY(-3px) scale(0.98); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .aui-agent-flame-graph .afg-block,
+  .aui-agent-flame-graph .afg-block::before,
+  .aui-agent-flame-graph .afg-block::after,
+  .aui-agent-flame-graph .afg-mark > i,
+  .aui-agent-flame-graph .afg-pulse,
+  .aui-agent-flame-graph .afg-total,
+  .aui-agent-flame-graph .afg-crumb-item,
+  .aui-agent-flame-graph .afg-tick,
+  .aui-agent-flame-graph .afg-now,
+  .aui-agent-flame-graph.afg-tip { animation: none !important; transition: none !important; }
+  .aui-agent-flame-graph .afg-block[data-running]::before { display: none; }
+}

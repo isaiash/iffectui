@@ -1,0 +1,120 @@
+/* Agent Fleet – tokens, keyframes, connector drawing and shimmer.
+   Every selector is scoped under .aui-agent-fleet (the fleet root and its floating task windows). */
+.aui-agent-fleet {
+  --afl-card: #ffffff;
+  --afl-ink: #000000;
+  --afl-ink-2: rgba(0, 0, 0, 0.88);
+  --afl-sub: rgba(0, 0, 0, 0.61);
+  --afl-mute: rgba(0, 0, 0, 0.45);
+  --afl-faint: rgba(0, 0, 0, 0.27);
+  --afl-shine: rgba(0, 0, 0, 0.3);
+  --afl-line: rgba(0, 0, 0, 0.06);
+  --afl-well: rgba(0, 0, 0, 0.035);
+  --afl-press: rgba(0, 0, 0, 0.05);
+  --afl-primary: rgba(0, 0, 0, 0.88);
+  --afl-primary-ink: rgb(252, 252, 252);
+  --afl-link: rgb(131, 199, 254);
+  --afl-link-mute: rgba(0, 0, 0, 0.12);
+  --afl-spark: rgba(0, 96, 226, 0.765);
+  --afl-focus: rgba(0, 96, 226, 0.7);
+  --afl-dim: 0.5;
+  --afl-run-bg: rgba(0, 143, 245, 0.098);
+  --afl-run-ink: rgba(0, 109, 203, 0.95);
+  --afl-done-bg: rgba(0, 164, 51, 0.098);
+  --afl-done-ink: rgba(0, 125, 46, 0.88);
+  --afl-wait-bg: rgba(255, 156, 0, 0.16);
+  --afl-wait-ink: rgb(178, 94, 0);
+  --afl-fail-bg: rgba(245, 43, 0, 0.094);
+  --afl-fail-ink: rgba(215, 36, 0, 0.855);
+  --afl-rest-bg: rgba(0, 0, 0, 0.06);
+  --afl-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.06), 0 1px 1px -1px rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --afl-shadow-hover: 0 0 0 0.5px rgba(0, 0, 0, 0.1), 0 2px 6px -2px rgba(0, 0, 0, 0.12);
+  --afl-pop: 0 0 0 0.5px rgba(0, 0, 0, 0.08), 0 12px 28px -10px rgba(0, 0, 0, 0.18), 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --afl-ease: cubic-bezier(0.32, 0.72, 0.24, 1);
+}
+.dark .aui-agent-fleet,
+.aui-agent-fleet:where(.dark, [data-theme=dark]),
+[data-theme=dark] .aui-agent-fleet {
+  --afl-card: #1c1c1f;
+  --afl-ink: #ffffff;
+  --afl-ink-2: rgba(255, 255, 255, 0.9);
+  --afl-sub: rgba(255, 255, 255, 0.62);
+  --afl-mute: rgba(255, 255, 255, 0.45);
+  --afl-faint: rgba(255, 255, 255, 0.28);
+  --afl-shine: rgba(255, 255, 255, 0.35);
+  --afl-line: rgba(255, 255, 255, 0.08);
+  --afl-well: rgba(255, 255, 255, 0.04);
+  --afl-press: rgba(255, 255, 255, 0.08);
+  --afl-primary: rgba(255, 255, 255, 0.92);
+  --afl-primary-ink: rgb(20, 20, 22);
+  --afl-link: rgb(84, 178, 254);
+  --afl-link-mute: rgba(255, 255, 255, 0.14);
+  --afl-spark: rgb(79, 176, 254);
+  --afl-focus: rgba(77, 141, 255, 0.8);
+  --afl-run-bg: rgba(0, 119, 255, 0.227);
+  --afl-run-ink: rgb(112, 184, 255);
+  --afl-done-bg: rgba(0, 240, 74, 0.12);
+  --afl-done-ink: rgb(95, 200, 138);
+  --afl-wait-bg: rgba(251, 106, 0, 0.145);
+  --afl-wait-ink: rgb(255, 179, 92);
+  --afl-fail-bg: rgba(255, 53, 35, 0.17);
+  --afl-fail-ink: rgb(255, 138, 122);
+  --afl-rest-bg: rgba(255, 255, 255, 0.08);
+  --afl-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.4);
+  --afl-shadow-hover: 0 0 0 0.5px rgba(255, 255, 255, 0.16), 0 2px 6px -2px rgba(0, 0, 0, 0.5);
+  --afl-pop: 0 0 0 0.5px rgba(255, 255, 255, 0.12), 0 12px 28px -10px rgba(0, 0, 0, 0.6);
+}
+
+/* Connectors draw out of the card (pathLength = 1), pull back when the tree leaves */
+.aui-agent-fleet .afl-link {
+  fill: none;
+  stroke-width: 1.5px;
+  stroke-dasharray: 1 1;
+  transition: stroke 0.24s ease;
+  animation: afl-draw 420ms var(--afl-ease) both;
+}
+.aui-agent-fleet .afl-link[data-leaving] { animation: afl-undraw 220ms cubic-bezier(0.4, 0, 1, 1) both; }
+@keyframes afl-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes afl-undraw { from { stroke-dashoffset: 0; } to { stroke-dashoffset: 1; } }
+.aui-agent-fleet .afl-dot { stroke-width: 1.5px; fill: var(--afl-card); stroke: var(--afl-link); transition: stroke 0.24s ease; animation: afl-fade 200ms ease both; }
+.aui-agent-fleet .afl-dot[data-leaving] { animation: afl-fade 200ms ease reverse both; }
+@keyframes afl-fade { from { opacity: 0; } to { opacity: 1; } }
+
+/* Sub-agent cards rise in one after another; leave bottom card first */
+.aui-agent-fleet .afl-rise { animation: afl-rise 360ms var(--afl-ease) both; }
+.aui-agent-fleet .afl-rise[data-leaving] { animation: afl-leave 200ms cubic-bezier(0.4, 0, 1, 1) both; }
+@keyframes afl-rise { from { opacity: 0; transform: translateX(-8px) scale(0.98); } to { opacity: 1; transform: none; } }
+@keyframes afl-leave { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateX(-8px) scale(0.97); } }
+
+/* The tree that is open on mount does not animate in */
+.aui-agent-fleet [data-static] { animation: none; }
+
+/* Running costs and running steps shimmer */
+.aui-agent-fleet .afl-shine {
+  background-image: linear-gradient(90deg, var(--afl-ink-2) 0%, var(--afl-ink-2) 38%, var(--afl-shine) 50%, var(--afl-ink-2) 62%, var(--afl-ink-2) 100%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: afl-shine 1.1s linear infinite;
+}
+@keyframes afl-shine { from { background-position: 100% 0; } to { background-position: 0 0; } }
+
+.aui-agent-fleet .afl-spin { animation: afl-spin 0.9s linear infinite; }
+@keyframes afl-spin { to { transform: rotate(360deg); } }
+
+/* Progress ring: a pie inside a ring (pathLength = 1) */
+.aui-agent-fleet .afl-ring { transform: rotate(-90deg); }
+.aui-agent-fleet .afl-ring-pie { stroke-dasharray: 1 1; transition: stroke-dashoffset 0.6s var(--afl-ease); }
+
+/* Task window drops from its card, tasks fade in one after another */
+.aui-agent-fleet.afl-pop, .aui-agent-fleet.afl-pop[data-state] { animation: afl-drop 220ms var(--afl-ease) both; }
+@keyframes afl-drop { from { opacity: 0; transform: translateY(-4px) scale(0.98); } to { opacity: 1; transform: none; } }
+.aui-agent-fleet .afl-step { animation: afl-step 260ms var(--afl-ease) both; }
+@keyframes afl-step { from { opacity: 0; transform: translateY(-3px); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .aui-agent-fleet *, .aui-agent-fleet.afl-pop { animation: none !important; transition: none !important; }
+  .aui-agent-fleet .afl-rise[data-leaving], .aui-agent-fleet .afl-link[data-leaving], .aui-agent-fleet .afl-dot[data-leaving] { opacity: 0; }
+  .aui-agent-fleet .afl-shine { -webkit-text-fill-color: currentColor; background: none; }
+}

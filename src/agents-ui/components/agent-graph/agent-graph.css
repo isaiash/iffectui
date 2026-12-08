@@ -1,0 +1,250 @@
+/* Agent Graph – tokens, node states, keyframes and SVG link/pulse styling.
+   Every selector is scoped under .aui-agent-graph. */
+@property --agr-turn {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.aui-agent-graph {
+  --agr-panel: #ffffff;
+  --agr-card: #ffffff;
+  --agr-strong: #000000;
+  --agr-ink: rgba(0, 0, 0, 0.88);
+  --agr-text: rgba(0, 0, 0, 0.61);
+  --agr-muted: rgba(0, 0, 0, 0.45);
+  --agr-faint: rgba(0, 0, 0, 0.27);
+  --agr-line: rgba(0, 0, 0, 0.06);
+  --agr-fill: rgba(0, 0, 0, 0.06);
+  --agr-link: rgba(0, 0, 0, 0.07);
+  --agr-pulse: rgba(0, 96, 226, 0.8);
+  --agr-ok: #30a465;
+  --agr-ok-bg: rgba(0, 164, 51, 0.098);
+  --agr-ok-fg: rgba(0, 125, 46, 0.88);
+  --agr-warn: #e6c24d;
+  --agr-warn-bg: rgba(255, 156, 0, 0.16);
+  --agr-warn-fg: #b25e00;
+  --agr-danger: #f04438;
+  --agr-danger-bg: rgba(245, 43, 0, 0.094);
+  --agr-danger-fg: rgba(215, 36, 0, 0.855);
+  --agr-brand-bg: rgba(0, 143, 245, 0.098);
+  --agr-brand-fg: rgba(0, 109, 203, 0.95);
+  --agr-glow: color-mix(in srgb, #0190fe 16%, transparent);
+  --agr-breath: rgba(0, 96, 226, 0.12);
+  --agr-breath-out: rgba(0, 96, 226, 0.02);
+  --agr-user-bg: rgba(0, 0, 0, 0.88);
+  --agr-user-fg: #fcfcfc;
+  --agr-focus: rgba(0, 96, 226, 0.7);
+  --agr-shine: rgba(255, 255, 255, 0.75);
+  --agr-db: rgb(19, 179, 160);
+  --agr-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.06), 0 1px 1px -1px rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --agr-lift: 0 0 0 0.5px rgba(0, 0, 0, 0.08), 0 1px 2px 0 rgba(0, 0, 0, 0.06), 0 4px 12px -4px rgba(0, 0, 0, 0.12);
+  --agr-pop: 0 0 0 0.5px rgba(0, 0, 0, 0.08), 0 12px 28px -10px rgba(0, 0, 0, 0.18), 0 1px 2px rgba(0, 0, 0, 0.05);
+  --agr-ease: cubic-bezier(0.32, 0.72, 0.24, 1);
+  position: relative;
+  color: var(--agr-text);
+  font-size: 13px;
+  line-height: 20px;
+}
+.dark .aui-agent-graph,
+.aui-agent-graph:where(.dark, [data-theme=dark]),
+[data-theme=dark] .aui-agent-graph {
+  --agr-panel: #1c1c1f;
+  --agr-card: #232326;
+  --agr-strong: #ffffff;
+  --agr-ink: rgba(255, 255, 255, 0.9);
+  --agr-text: rgba(255, 255, 255, 0.62);
+  --agr-muted: rgba(255, 255, 255, 0.45);
+  --agr-faint: rgba(255, 255, 255, 0.28);
+  --agr-line: rgba(255, 255, 255, 0.08);
+  --agr-fill: rgba(255, 255, 255, 0.08);
+  --agr-link: rgba(255, 255, 255, 0.08);
+  --agr-pulse: #4fb0fe;
+  --agr-ok: #5fc88a;
+  --agr-ok-bg: rgba(0, 240, 74, 0.12);
+  --agr-ok-fg: #5fc88a;
+  --agr-warn: #ffb35c;
+  --agr-warn-bg: rgba(251, 106, 0, 0.145);
+  --agr-warn-fg: #ffb35c;
+  --agr-danger: #ff6b5f;
+  --agr-danger-bg: rgba(255, 53, 35, 0.17);
+  --agr-danger-fg: #ff8a7a;
+  --agr-brand-bg: rgba(0, 119, 255, 0.227);
+  --agr-brand-fg: #70b8ff;
+  --agr-glow: color-mix(in srgb, #4fb0fe 14%, transparent);
+  --agr-breath: color-mix(in srgb, #4fb0fe 16%, transparent);
+  --agr-breath-out: color-mix(in srgb, #4fb0fe 3%, transparent);
+  --agr-user-bg: rgba(255, 255, 255, 0.92);
+  --agr-user-fg: #141416;
+  --agr-focus: rgba(77, 141, 255, 0.8);
+  --agr-shine: rgba(255, 255, 255, 0.16);
+  --agr-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.4);
+  --agr-lift: 0 0 0 0.5px rgba(255, 255, 255, 0.14), 0 1px 2px 0 rgba(0, 0, 0, 0.4), 0 4px 12px -4px rgba(0, 0, 0, 0.5);
+  --agr-pop: 0 0 0 0.5px rgba(255, 255, 255, 0.12), 0 12px 28px -10px rgba(0, 0, 0, 0.6);
+}
+
+/* ---------------------------------------------------------------- links */
+.aui-agent-graph .agr-edge {
+  fill: none;
+  stroke: var(--agr-link);
+  stroke-width: 1.5px;
+  stroke-dasharray: 1 1;
+  transition: opacity 0.32s ease, stroke 0.3s ease;
+  animation: agr-draw 0.56s var(--agr-ease) backwards;
+}
+.aui-agent-graph .agr-edge[data-state=ask] { stroke: color-mix(in srgb, var(--agr-warn) 70%, transparent); }
+.aui-agent-graph .agr-edge[data-state=error] { stroke: color-mix(in srgb, var(--agr-danger) 80%, transparent); }
+.aui-agent-graph .agr-edge[data-leaving] { animation: agr-undraw 0.42s var(--agr-ease) forwards; }
+.aui-agent-graph[data-hot] .agr-edge:not([data-near]) { opacity: 0.1; }
+@keyframes agr-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes agr-undraw { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -1; } }
+
+.aui-agent-graph .agr-halo { animation: agr-fade-in 1.2s ease both; }
+@keyframes agr-fade-in { from { opacity: 0; } to { opacity: 1; } }
+
+.aui-agent-graph .agr-streak { fill: none; stroke-width: 2px; stroke-linecap: round; }
+.aui-agent-graph .agr-streak-glow { fill: none; stroke-width: 4px; stroke-linecap: round; opacity: 0.2; }
+.aui-agent-graph .agr-ripple { fill: none; stroke-width: 1px; }
+.aui-agent-graph [data-kind=req] { --agr-k: var(--agr-pulse); }
+.aui-agent-graph [data-kind=res] { --agr-k: var(--agr-ok); }
+.aui-agent-graph [data-kind=ask] { --agr-k: var(--agr-warn); }
+.aui-agent-graph [data-kind=err] { --agr-k: var(--agr-danger); }
+.aui-agent-graph .agr-stop { stop-color: var(--agr-k); }
+.aui-agent-graph .agr-ripple { stroke: var(--agr-k); }
+
+/* ---------------------------------------------------------------- nodes */
+.aui-agent-graph .agr-node {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  --agr-state: transparent;
+  --agr-state-bg: transparent;
+  transition: opacity 0.32s ease, --agr-state 0.48s ease, --agr-state-bg 0.48s ease;
+}
+.aui-agent-graph .agr-node[data-status=waiting] { --agr-state: var(--agr-warn); --agr-state-bg: var(--agr-warn-bg); }
+.aui-agent-graph .agr-node[data-status=error] { --agr-state: var(--agr-danger); --agr-state-bg: var(--agr-danger-bg); }
+.aui-agent-graph[data-hot] .agr-node:not([data-near]) { opacity: 0.3; }
+.aui-agent-graph .agr-node[data-leaving] .agr-body { animation: agr-leave 0.42s var(--agr-ease) forwards; }
+
+.aui-agent-graph .agr-body { position: absolute; left: 0; top: 0; animation: agr-pop 0.56s var(--agr-ease) both; }
+@keyframes agr-pop { from { transform: scale(0.4); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes agr-leave { from { transform: none; opacity: 1; } to { transform: scale(0.4); opacity: 0; } }
+
+.aui-agent-graph .agr-disc {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: var(--agr-card);
+  box-shadow: inset 0 0 0 999px var(--agr-state-bg), var(--agr-shadow);
+  cursor: pointer;
+  outline: none;
+  transition: box-shadow 0.24s var(--agr-ease), transform 0.24s var(--agr-ease);
+}
+.aui-agent-graph .agr-node[data-rank=lead] .agr-disc,
+.aui-agent-graph .agr-node[data-rank=agent] .agr-disc { box-shadow: inset 0 0 0 999px var(--agr-state-bg), var(--agr-lift); }
+.aui-agent-graph .agr-node[data-kind=user] .agr-disc { background: var(--agr-user-bg); color: var(--agr-user-fg); box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.16); }
+.aui-agent-graph .agr-disc:hover,
+.aui-agent-graph .agr-disc[aria-expanded=true] { transform: scale(1.06); }
+.aui-agent-graph .agr-disc:focus-visible { outline: 2px solid var(--agr-focus); outline-offset: 2px; }
+.aui-agent-graph .agr-disc > svg { position: relative; z-index: 1; }
+/* shine sweeping across waiting / failed agents */
+.aui-agent-graph .agr-disc::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: linear-gradient(105deg, transparent 30%, var(--agr-shine) 50%, transparent 70%);
+  background-size: 250% 100%;
+  background-position: 120% 0;
+}
+.aui-agent-graph .agr-node[data-status=waiting] .agr-disc::after,
+.aui-agent-graph .agr-node[data-status=error] .agr-disc::after { opacity: 1; animation: agr-shine 2.4s ease-in-out infinite; }
+@keyframes agr-shine { from { background-position: 120% 0; } 60%, to { background-position: -20% 0; } }
+
+.aui-agent-graph .agr-stroke {
+  position: absolute;
+  padding: 1px;
+  pointer-events: none;
+  background: conic-gradient(from var(--agr-turn), transparent 0deg, transparent 40deg, var(--agr-state) 360deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: agr-turn 1.2s linear infinite;
+}
+@keyframes agr-turn { to { --agr-turn: 360deg; } }
+
+.aui-agent-graph .agr-ring { position: absolute; pointer-events: none; opacity: 0; transition: opacity 0.4s ease; }
+.aui-agent-graph .agr-node[data-status=working] .agr-ring { opacity: 1; animation: agr-breathe 2.6s ease-in-out infinite; }
+.aui-agent-graph .agr-node[data-status=waiting] .agr-ring { opacity: 1; animation: agr-breathe-warn 1.6s ease-in-out infinite; }
+@keyframes agr-breathe {
+  0%, 100% { box-shadow: 0 0 0 5px var(--agr-breath); }
+  50% { box-shadow: 0 0 0 11px var(--agr-breath-out); }
+}
+@keyframes agr-breathe-warn {
+  0%, 100% { box-shadow: 0 0 0 4px color-mix(in srgb, var(--agr-warn) 22%, transparent); }
+  50% { box-shadow: 0 0 0 10px color-mix(in srgb, var(--agr-warn) 4%, transparent); }
+}
+
+.aui-agent-graph .agr-badge {
+  position: absolute;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  color: #fff;
+  box-shadow: 0 0 0 2px var(--agr-panel);
+  animation: agr-pop 0.36s var(--agr-ease) both;
+}
+.aui-agent-graph .agr-badge[data-tone=waiting] { background: var(--agr-warn); }
+.aui-agent-graph .agr-badge[data-tone=error] { background: var(--agr-danger); }
+.aui-agent-graph .agr-badge[data-tone=done] { background: color-mix(in srgb, var(--agr-ok) 22%, var(--agr-panel)); color: var(--agr-ok); }
+
+.aui-agent-graph .agr-label {
+  position: absolute;
+  display: grid;
+  justify-items: center;
+  padding: 0 5px;
+  border-radius: 5px;
+  background: var(--agr-panel);
+  box-shadow: 0 0 6px 2px var(--agr-panel);
+  transform: translateX(-50%);
+  white-space: nowrap;
+  text-align: center;
+  pointer-events: none;
+}
+
+/* ---------------------------------------------------------------- bar, card */
+.aui-agent-graph .agr-chip { animation: agr-rise 0.32s var(--agr-ease) both; }
+.aui-agent-graph .agr-card { animation: agr-rise 0.22s var(--agr-ease) both; }
+.aui-agent-graph .agr-call { animation: agr-rise 0.26s var(--agr-ease) both; }
+@keyframes agr-rise { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+.aui-agent-graph .agr-spin { animation: agr-spin 0.9s linear infinite; }
+@keyframes agr-spin { to { transform: rotate(360deg); } }
+
+.aui-agent-graph .agr-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aui-agent-graph .agr-edge,
+  .aui-agent-graph .agr-body,
+  .aui-agent-graph .agr-halo,
+  .aui-agent-graph .agr-stroke,
+  .aui-agent-graph .agr-ring,
+  .aui-agent-graph .agr-disc::after,
+  .aui-agent-graph .agr-badge,
+  .aui-agent-graph .agr-card,
+  .aui-agent-graph .agr-chip,
+  .aui-agent-graph .agr-call { animation: none !important; }
+  .aui-agent-graph .agr-disc { transition: none; }
+}

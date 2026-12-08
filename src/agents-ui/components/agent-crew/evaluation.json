@@ -1,0 +1,18 @@
+{
+  "slug": "agent-crew",
+  "round": 1,
+  "verdict": "close",
+  "score": 88,
+  "date": "2026-12-08",
+  "notes": [
+    "Details panel steering for a paused agent: the original shows Message, Stop and Resume (Resume is a filled primary button, Stop a filled grey button, Message plain text, no icons). Ours shows Message and Resume only, both as shadowed card buttons, and Resume has a play icon. Stop is missing while paused (agent-crew.tsx acts: only 'resume' when paused).",
+    "Pause activity text: the original sets the card to 'Paused by you' and keeps it while the demo runs on. Ours sets 'Paused' (demo.tsx steer pause), and the next demo step overwrites it ('Assigning the patch', 'Watching the patch') while the status chip still says Paused.",
+    "Handoff light is about 20% faster than the original: Lead to Researcher (2 segments) takes 597 ms vs 728 ms, one-segment hops take 300 ms vs 380 ms (same cubic-bezier(0.45,0,0.3,1) and the same 8 dashes from 44 down to 5.5). Because of this the Gradient Floor starts about 80 ms early (+212 ms vs +293 ms after the state change).",
+    "Message field: the original uses placeholder 'Tell Coder…' and aria-label 'Message to Coder', and Send stays disabled while the field is empty. Ours uses 'Message Coder…' and 'Message Coder', and Send is always enabled.",
+    "Details stats: the original labels elapsed time 'Running' while the agent is active and 'Time' otherwise. Ours always says 'Time'.",
+    "Tool tiles: the GitHub logo is drawn as a filled disc with a knocked-out cat, where the original uses the octocat mark. Linear is a circle with three stroked stripes, where the original uses the Linear mark. You can see this at 2x zoom and on the panel chips.",
+    "Connector junction dots: ours have r=2.25 (4.5 px), the original r=3 (6 px). Both use a 1.5 px stroke and card fill.",
+    "Demo data: the Lead task reads '…and ship it' where the original reads '…get it reviewed and merged'. The Postgres crew script also differs: the original's Lead says 'Reading the runbook' then 'Watching the copy', its Migrator says 'Preparing the copy', and its handoff says 'Start with the copy'. Ours shows 'Delegating', 'Preparing step 1' and 'Run the plan, step…'. The Backup pixel pattern differs too.",
+    "These match: the main checkout timeline (every handoff within 30 ms over 20 s), the settled layout in both themes (compare 100/100, card/chip/meter/link colours identical), keyboard tree navigation, Enter/Esc/focus return, project listbox and the floor entry edges."
+  ]
+}

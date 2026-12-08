@@ -1,0 +1,105 @@
+/* Agent Checkpoints – rail, dots, row motion. Everything is scoped under .aui-agent-checkpoints. */
+.aui-agent-checkpoints {
+  --ackc-link: #83c7fe;
+  --ackc-head: #0070d6;
+  --ackc-dim: rgba(0, 0, 0, 0.12);
+  --ackc-card: #ffffff;
+  --ackc-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.06), 0 1px 1px -1px rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --ackc-hover: rgba(0, 0, 0, 0.024);
+  --ackc-fail: #f04438;
+  --ackc-ease: cubic-bezier(0.32, 0.72, 0.24, 1);
+  --ackc-title: rgb(0, 0, 0);
+  --ackc-ink: rgba(0, 0, 0, 0.88);
+  --ackc-sub: rgba(0, 0, 0, 0.62);
+  --ackc-mute: rgba(0, 0, 0, 0.45);
+  --ackc-faint: rgba(0, 0, 0, 0.27);
+  --ackc-off-opacity: 0.5;
+  container-type: inline-size;
+}
+.dark .aui-agent-checkpoints,
+.aui-agent-checkpoints:where(.dark, [data-theme=dark]) {
+  --ackc-link: #0190fe;
+  --ackc-head: #83c7fe;
+  --ackc-dim: rgba(255, 255, 255, 0.16);
+  --ackc-card: #1c1c1f;
+  --ackc-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.4);
+  --ackc-hover: rgba(255, 255, 255, 0.04);
+  --ackc-fail: #ff6b5f;
+  --ackc-title: rgb(255, 255, 255);
+  --ackc-ink: rgba(255, 255, 255, 0.9);
+  --ackc-sub: rgba(255, 255, 255, 0.62);
+  --ackc-mute: rgba(255, 255, 255, 0.45);
+  --ackc-faint: rgba(255, 255, 255, 0.28);
+}
+
+/* The list grows smoothly; past 14 rows it scrolls inside the card. */
+.aui-agent-checkpoints .ackc-list { transition: height 0.22s var(--ackc-ease); }
+.aui-agent-checkpoints .ackc-scroll > [data-slot=scroll-area-viewport] { max-height: var(--ackc-max); }
+/* Radix wraps content in a display:table box that grows with its content; keep it at the card width so titles truncate. */
+.aui-agent-checkpoints .ackc-scroll > [data-slot=scroll-area-viewport] > div { display: block !important; min-width: 0 !important; }
+
+/* Rail */
+.aui-agent-checkpoints .ackc-line {
+  fill: none; stroke: var(--ackc-link); stroke-width: 1.5px; stroke-linecap: round;
+  transition: stroke 0.2s ease;
+}
+.aui-agent-checkpoints .ackc-line[data-off] { stroke: var(--ackc-dim); }
+.aui-agent-checkpoints .ackc-line[data-new] { stroke-dasharray: 1 1; animation: ackc-draw 0.22s linear both; }
+.aui-agent-checkpoints .ackc-line[data-new][data-branch] { animation-duration: 0.38s; }
+.aui-agent-checkpoints .ackc-dot { transform-box: fill-box; transform-origin: center; }
+.aui-agent-checkpoints .ackc-dot > circle { fill: var(--ackc-link); stroke: var(--ackc-card); stroke-width: 1.5px; transition: fill 0.2s ease, stroke 0.2s ease; }
+.aui-agent-checkpoints .ackc-dot[data-head] > circle { fill: var(--ackc-head); }
+.aui-agent-checkpoints .ackc-dot[data-failed] > circle { fill: var(--ackc-fail); }
+/* Left behind: a hollow grey ring. */
+.aui-agent-checkpoints .ackc-dot[data-off] > circle { fill: var(--ackc-card); stroke: var(--ackc-dim); }
+.aui-agent-checkpoints .ackc-dot[data-new] { animation: ackc-pop 0.18s var(--ackc-ease) both; }
+/* One short shine sweeping across a new dot. */
+.aui-agent-checkpoints .ackc-glint {
+  opacity: 0; transform-box: fill-box; transform-origin: center;
+  animation: ackc-glint 0.7s ease-in-out 0.12s both;
+}
+
+/* Rows */
+.aui-agent-checkpoints .ackc-row[data-new] { animation: ackc-rise 0.18s var(--ackc-ease) both; }
+.aui-agent-checkpoints .ackc-title { color: var(--ackc-ink); }
+.aui-agent-checkpoints .ackc-icon,
+.aui-agent-checkpoints .ackc-name { transition: opacity 0.2s ease; }
+.aui-agent-checkpoints .ackc-row[data-off] .ackc-icon,
+.aui-agent-checkpoints .ackc-row[data-off] .ackc-name { opacity: var(--ackc-off-opacity); }
+/* Hover / focus strip behind rows that can be rewound to. */
+.aui-agent-checkpoints .ackc-row[data-rewind]::before {
+  content: ""; position: absolute; inset: 2px 6px; border-radius: 7px;
+  background: var(--ackc-hover); opacity: 0; transition: opacity 0.15s;
+}
+.aui-agent-checkpoints .ackc-row[data-rewind]:hover::before,
+.aui-agent-checkpoints .ackc-row[data-rewind]:focus-visible::before { opacity: 1; }
+.aui-agent-checkpoints .ackc-row:focus-visible { box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--ackc-head) 55%, transparent); border-radius: 8px; }
+
+/* Working toward a checkpoint: the title shimmers. */
+.aui-agent-checkpoints .ackc-title[data-running] {
+  color: transparent;
+  background-image: linear-gradient(90deg, var(--ackc-ink) 0%, var(--ackc-ink) 40%, var(--ackc-faint) 50%, var(--ackc-ink) 60%, var(--ackc-ink) 100%);
+  background-size: 300% 100%;
+  -webkit-background-clip: text; background-clip: text;
+  animation: ackc-shimmer 0.8s linear infinite;
+}
+
+@container (max-width: 380px) {
+  .aui-agent-checkpoints .ackc-task, .aui-agent-checkpoints .ackc-files { display: none; }
+}
+
+@keyframes ackc-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes ackc-pop { 0% { transform: scale(0); } 70% { transform: scale(1.25); } 100% { transform: scale(1); } }
+@keyframes ackc-glint { 0% { opacity: 0; transform: translateX(-7px) rotate(20deg); } 40% { opacity: 1; } 100% { opacity: 0; transform: translateX(7px) rotate(20deg); } }
+@keyframes ackc-rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes ackc-shimmer { from { background-position: 100% 0; } to { background-position: 0% 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .aui-agent-checkpoints .ackc-line[data-new],
+  .aui-agent-checkpoints .ackc-dot[data-new],
+  .aui-agent-checkpoints .ackc-row[data-new],
+  .aui-agent-checkpoints .ackc-title[data-running] { animation: none; }
+  .aui-agent-checkpoints .ackc-title[data-running] { color: var(--ackc-ink); background: none; }
+  .aui-agent-checkpoints .ackc-glint { display: none; }
+  .aui-agent-checkpoints .ackc-list { transition: none; }
+}

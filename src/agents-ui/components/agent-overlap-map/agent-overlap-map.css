@@ -1,0 +1,175 @@
+/* Agent Overlap Map – palette, curves, pixel marks, badge states and motion. Every selector is scoped under .aui-agent-overlap-map. */
+.aui-agent-overlap-map {
+  --aom-title: rgb(0, 0, 0);
+  --aom-strong: rgba(0, 0, 0, 0.88);
+  --aom-sub: rgba(0, 0, 0, 0.61);
+  --aom-mute: rgba(0, 0, 0, 0.45);
+  --aom-line: rgba(0, 0, 0, 0.06);
+  --aom-panel: rgb(255, 255, 255);
+  --aom-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.06), 0 1px 1px -1px rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --aom-raised: 0 0 0 0.5px rgba(0, 0, 0, 0.14), 0 1px 1px -1px rgba(0, 0, 0, 0.12), 0 2px 4px 0 rgba(0, 0, 0, 0.06);
+  --aom-pop-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.08), 0 2px 6px -1px rgba(0, 0, 0, 0.06), 0 14px 32px -8px rgba(0, 0, 0, 0.18);
+  --aom-count-bg: rgba(0, 0, 0, 0.04);
+  --aom-agent: rgba(0, 96, 226, 0.78);
+  --aom-focus: rgba(0, 96, 226, 0.7);
+  --aom-high: rgb(229, 72, 77);
+  --aom-medium: rgb(232, 162, 0);
+  --aom-low: rgba(0, 0, 0, 0.3);
+  --aom-high-tint: rgba(245, 43, 0, 0.094);
+  --aom-medium-tint: rgba(255, 156, 0, 0.16);
+  --aom-low-tint: rgba(0, 0, 0, 0.05);
+  --aom-high-ink: rgba(215, 36, 0, 0.855);
+  --aom-medium-ink: rgb(178, 94, 0);
+  --aom-low-ink: rgba(0, 0, 0, 0.61);
+  --aom-ring-mix: 100%;
+  --aom-ease: cubic-bezier(0.32, 0.72, 0.24, 1);
+  background: var(--aom-panel);
+  box-shadow: var(--aom-shadow);
+  color: var(--aom-sub);
+  letter-spacing: -0.15px;
+  font-feature-settings: normal;
+}
+:where(.dark, [data-theme=dark]) .aui-agent-overlap-map,
+.aui-agent-overlap-map:where(.dark, [data-theme=dark]) {
+  --aom-title: rgb(255, 255, 255);
+  --aom-strong: rgba(255, 255, 255, 0.9);
+  --aom-sub: rgba(255, 255, 255, 0.62);
+  --aom-mute: rgba(255, 255, 255, 0.46);
+  --aom-line: rgba(255, 255, 255, 0.1);
+  --aom-panel: rgb(28, 28, 30);
+  --aom-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.08), 0 1px 2px 0 rgba(0, 0, 0, 0.4);
+  --aom-raised: 0 0 0 0.5px rgba(255, 255, 255, 0.2), 0 1px 3px 0 rgba(0, 0, 0, 0.5);
+  --aom-pop-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.1), 0 2px 6px -1px rgba(0, 0, 0, 0.4), 0 14px 32px -8px rgba(0, 0, 0, 0.6);
+  --aom-count-bg: rgba(255, 255, 255, 0.07);
+  --aom-agent: rgba(77, 141, 255, 0.85);
+  --aom-focus: rgba(77, 141, 255, 0.8);
+  --aom-high: rgb(255, 99, 105);
+  --aom-medium: rgb(230, 194, 77);
+  --aom-low: rgba(255, 255, 255, 0.34);
+  --aom-high-tint: rgba(255, 90, 80, 0.16);
+  --aom-medium-tint: rgba(255, 170, 60, 0.16);
+  --aom-low-tint: rgba(255, 255, 255, 0.08);
+  --aom-high-ink: rgb(255, 143, 138);
+  --aom-medium-ink: rgb(255, 179, 92);
+  --aom-low-ink: rgba(255, 255, 255, 0.7);
+  --aom-ring-mix: 60%;
+}
+
+.aui-agent-overlap-map .aom-title { color: var(--aom-title); }
+.aui-agent-overlap-map .aom-ink { color: var(--aom-strong); }
+.aui-agent-overlap-map .aom-sub { color: var(--aom-sub); }
+.aui-agent-overlap-map .aom-sub-mute,
+.aui-agent-overlap-map .aom-legend { color: var(--aom-mute); }
+.aui-agent-overlap-map .aom-count { background: var(--aom-count-bg); color: var(--aom-sub); }
+
+/* legend */
+.aui-agent-overlap-map .aom-dot { width: 6px; height: 6px; border-radius: 50%; flex: none; background: var(--aom-sev); }
+.aui-agent-overlap-map [data-sev=high] { --aom-sev: var(--aom-high); --aom-tint: var(--aom-high-tint); --aom-ink: var(--aom-high-ink); }
+.aui-agent-overlap-map [data-sev=medium] { --aom-sev: var(--aom-medium); --aom-tint: var(--aom-medium-tint); --aom-ink: var(--aom-medium-ink); }
+.aui-agent-overlap-map [data-sev=low] { --aom-sev: var(--aom-low); --aom-tint: var(--aom-low-tint); --aom-ink: var(--aom-low-ink); }
+
+/* pixel mark: a 3×3 grid of 3px squares in a 16px box */
+.aui-agent-overlap-map .aom-mark {
+  display: grid; width: 16px; height: 16px; flex: none;
+  grid-template-columns: repeat(3, 3px); grid-auto-rows: 3px; gap: 1.5px;
+  align-content: center; justify-content: center;
+}
+.aui-agent-overlap-map .aom-mark > i { display: block; border-radius: 0.75px; background: var(--aom-m); opacity: 0; transition: opacity 0.24s ease; }
+.aui-agent-overlap-map .aom-mark > i[data-on] { opacity: 1; }
+.aui-agent-overlap-map .aom-mark[data-twinkle] > i { animation: aom-pixel 1.2s linear infinite both; }
+.aui-agent-overlap-map .aom-mark--sync { opacity: 0.4; overflow: hidden; }
+
+/* curves */
+.aui-agent-overlap-map .aom-line {
+  fill: none; stroke-width: 1.25px;
+  stroke: color-mix(in srgb, var(--aom-sev) 32%, transparent);
+  stroke-dasharray: 1px;
+  transition: stroke 0.28s ease, opacity 0.28s ease;
+  animation: aom-draw 0.72s var(--aom-ease) 0.12s both;
+}
+.aui-agent-overlap-map .aom-line[data-sev=low] { stroke-dasharray: 3px 4px; animation: aom-fade 0.48s ease 0.2s both; }
+.aui-agent-overlap-map .aom-line[data-lit] { stroke: var(--aom-sev); }
+
+/* agents */
+.aui-agent-overlap-map .aom-agent {
+  background: var(--aom-panel);
+  box-shadow: var(--aom-shadow);
+  color: var(--aom-mute);
+  letter-spacing: -0.15px;
+  transform: translateY(-50%);
+  transition: box-shadow 0.2s ease, background-color 0.2s ease, opacity 0.28s ease;
+  animation: aom-fade 0.36s ease backwards;
+}
+.aui-agent-overlap-map .aom-agent:hover { background: var(--aom-panel); color: var(--aom-mute); }
+.aui-agent-overlap-map .aom-agent .aom-who { color: var(--aom-strong); }
+.aui-agent-overlap-map .aom-agent[data-raised] { box-shadow: var(--aom-raised); }
+.aui-agent-overlap-map[data-lit] .aom-agent:not([data-shown]) { opacity: 0.4; }
+
+/* conflict badges */
+.aui-agent-overlap-map .aom-badge {
+  background: linear-gradient(var(--aom-tint), var(--aom-tint)), var(--aom-panel);
+  color: var(--aom-ink);
+  letter-spacing: -0.15px;
+  transform: translate(-50%, -50%);
+  transition: box-shadow 0.2s ease, opacity 0.28s ease;
+  animation: aom-in 0.36s var(--aom-ease) backwards;
+}
+.aui-agent-overlap-map .aom-badge:hover { background: linear-gradient(var(--aom-tint), var(--aom-tint)), var(--aom-panel); color: var(--aom-ink); }
+.aui-agent-overlap-map:not([data-lit]) .aom-badge[data-sev=high] {
+  animation: aom-in 0.36s var(--aom-ease) backwards, aom-pulse 2.4s ease-in-out infinite;
+}
+.aui-agent-overlap-map .aom-badge[data-lit] { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--aom-sev) var(--aom-ring-mix), transparent); }
+.aui-agent-overlap-map[data-lit] .aom-badge:not([data-lit]) { opacity: 0.4; }
+
+/* keyboard focus ring */
+.aui-agent-overlap-map .aom-agent:focus-visible,
+.aui-agent-overlap-map .aom-badge:focus-visible { outline: 2px solid var(--aom-focus); outline-offset: 2px; }
+
+/* chips in cards */
+.aui-agent-overlap-map .aom-chip { background: var(--aom-tint); color: var(--aom-ink); letter-spacing: -0.15px; }
+
+/* card */
+.aui-agent-overlap-map .aom-pop {
+  background: var(--aom-panel);
+  box-shadow: var(--aom-pop-shadow);
+  color: var(--aom-sub);
+  animation: aom-pop 0.2s var(--aom-ease) both;
+}
+.aui-agent-overlap-map .aom-pop[data-above] { translate: 0 -100%; }
+.aui-agent-overlap-map .aom-pop-list { border-top: 0.5px solid var(--aom-line); }
+.aui-agent-overlap-map .aom-pop-list .aom-tool { color: var(--aom-mute); }
+.aui-agent-overlap-map .aom-clamp { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.aui-agent-overlap-map .aom-pop .aom-tool { color: var(--aom-mute); }
+
+/* in-sync footer */
+.aui-agent-overlap-map .aom-sync { border-top: 0.5px solid var(--aom-line); }
+
+@keyframes aom-draw { from { stroke-dashoffset: 1px; } to { stroke-dashoffset: 0; } }
+@keyframes aom-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes aom-in {
+  from { opacity: 0; transform: translate(-50%, -50%) scale(0.9); }
+  to { opacity: 1; transform: translate(-50%, -50%); }
+}
+@keyframes aom-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--aom-high) 40%, transparent); }
+  50% { box-shadow: 0 0 0 4px transparent; }
+}
+@keyframes aom-pixel { 0%, 100% { opacity: 1; } 50% { opacity: 0.2; } }
+@keyframes aom-pop {
+  from { opacity: 0; transform: translateY(-4px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aui-agent-overlap-map .aom-line,
+  .aui-agent-overlap-map .aom-agent,
+  .aui-agent-overlap-map .aom-badge,
+  .aui-agent-overlap-map:not([data-lit]) .aom-badge[data-sev=high],
+  .aui-agent-overlap-map .aom-mark[data-twinkle] > i,
+  .aui-agent-overlap-map .aom-pop { animation: none; }
+  .aui-agent-overlap-map .aom-line,
+  .aui-agent-overlap-map .aom-agent,
+  .aui-agent-overlap-map .aom-badge,
+  .aui-agent-overlap-map .aom-mark > i { transition: none; }
+}
+.aui-agent-overlap-map .aom-logo svg { width: 14px; height: 14px; }

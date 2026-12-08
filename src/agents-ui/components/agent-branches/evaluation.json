@@ -1,0 +1,17 @@
+{
+  "slug": "agent-branches",
+  "round": 2,
+  "verdict": "close",
+  "score": 86,
+  "date": "2026-12-07",
+  "notes": [
+    "Context tray marks never pulse: original animates the tray mark of every working agent (all 9 cells, ui-abrc-pixel, same delays as the lane label); ours passes on={false} to every tray Mark, so it shows the static pattern.",
+    "Tray reveal motion: original wipes the tray down with clip-path inset(0 -2px 100%) -> inset(0 -2px 0) at opacity 1 (0.52s cubic-bezier(.32,.72,.24,1), 0.2s delay); ours fades it in from opacity 0 with translateY(-14px), so frame 0 shows a faint full tray where the original shows only the top edge.",
+    "Running-chip shimmer: original ::after is a white glint linear-gradient(90deg, transparent, rgba(255,255,255,.55) light / .12 dark, transparent) with background-size 50% 100%; ours uses a tone tint at 14% with background-size 200% 100%.",
+    "Focus rings: original is outline 2px solid, offset 2px, rgba(0,96,226,.7) light / rgba(77,141,255,.8) dark, on the Play/Pause button too. Ours: sub-agent labels 2px, offset 0, light colour in both themes; Report lead shows 3px solid in the text colour; Play/Pause shows the shadcn 3px grey box-shadow ring.",
+    "Dark lane dividers: original rgba(255,255,255,.12); ours --abr-divider .08.",
+    "Lane label entry: original ui-abrc-fade goes from opacity 0 + translateX(-4px) (0.3s ease, fill both); ours fades opacity only.",
+    "Chip tooltip: original title is 'label · m:ss–m:ss' (or '–now' while running), e.g. 'Search · 0:08–0:14'; ours is 'label · tool', e.g. 'Search · web.search'.",
+    "Join badge '3 / 3' is 1.3px wider than the original (28.8 vs 27.5px); the original badge does not appear to use tabular-nums."
+  ]
+}
