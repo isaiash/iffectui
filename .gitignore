@@ -22,3 +22,6 @@ eval/
 .vscode/
 .idea/
 .claude/settings.local.json
+
+# agents-dashboard event log
+.data/

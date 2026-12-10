@@ -11,5 +11,7 @@ export default defineConfig({
     '@/registry/cuelark': `${vendor}/registry/cuelark`,
     '@/lib': `${vendor}/lib`,
   } },
+  // agents-dashboard: the CQRS API runs on its own port (npm run dashboard).
+  server: { proxy: { '/api': { target: `http://127.0.0.1:${process.env.API_PORT ?? 4174}`, changeOrigin: false } } },
   oxc: { jsx: { runtime: 'automatic' } },
 });
