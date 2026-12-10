@@ -107,7 +107,14 @@ open http://127.0.0.1:4173/agents-dashboard
 
 ![Proposed crew waiting for confirmation](docs/agents-dashboard/proposal.png)
 
-It works without any key: providers without credentials run in a clearly labelled **simulated** mode, and a built-in **Mock** provider is always available. Add `#fail` to a request to see a failure and a retry.
+It runs on your **subscriptions, not API keys**: agents go through the Claude Code and Codex CLIs on your computer, signed in to your Claude and ChatGPT plans.
+
+```sh
+claude auth login      # Claude Pro or Max
+npx codex login        # choose "Sign in with ChatGPT"
+```
+
+Until a CLI is signed in, its agents run in a clearly labelled **simulated** mode, and a built-in **Mock** provider is always available, so you can try the whole flow first. Add `#fail` to a request to see a failure and a retry.
 
 ### How it works
 
@@ -119,8 +126,8 @@ Tabs:
 
 | Tab | What it does |
 | --- | --- |
-| Crew | Request composer, proposal review and confirmation, and the live crew (`AgentCrew`) with handoffs, status, context use, cost and steering (stop, retry, message). |
-| Execution | Per-agent live output (Markdown, tool calls, activity), timing, tokens and cost; stop or retry an agent, stop or resume the run, leave a note for an agent's next attempt, browse earlier runs. |
+| Crew | Request composer, proposal review and confirmation, and the live crew (`AgentCrew`) with handoffs, status, context use and steering (stop, retry, message). |
+| Execution | Per-agent live output (Markdown, tool calls, activity), timing and tokens; stop or retry an agent, stop or resume the run, leave a note for an agent's next attempt, browse earlier runs. |
 | Sessions | Create, open, rename, archive and restore sessions. Each one has its own requests, crews and runs, and several can run at once. |
 | Providers | Which providers are configured or simulated, their environment variables and models, and the planner model for the session. |
 | Event log | The raw, live event log the read models are built from, per session or for all of them. |
@@ -149,17 +156,23 @@ Tabs:
 - Fastify is fast, has first-class TypeScript types, and SSE needs nothing more than a raw response. SSE fits better than WebSockets because updates only flow from the server to the browser; commands go over plain HTTP.
 - An append-only JSONL file keeps it a zero-setup local tool while keeping the event-sourcing guarantees. `EventPersistence` is a two-method interface, so Postgres or EventStoreDB can replace it.
 
-### Providers
+### Providers: your subscriptions, no API keys
 
-Providers implement one interface (`server/providers/types.ts`): `plan()` turns a request into a crew, and `run()` streams one agent's work and stops when its `AbortSignal` fires. Register a new one in `server/providers/registry.ts`, and it appears in the Providers tab and in every model picker.
+Providers implement one interface (`server/providers/types.ts`): `refresh()` checks the sign-in, `plan()` turns a request into a crew, and `run()` streams one agent's work and stops when its `AbortSignal` fires. Register a new one in `server/providers/registry.ts`, and it appears in the Providers tab and in every model picker.
 
-| Provider | SDK | Credentials | Notes |
+| Provider | Runs through | Sign in with | Notes |
 | --- | --- | --- | --- |
-| Claude | `@anthropic-ai/sdk` (Messages API, streaming, adaptive thinking) | `ANTHROPIC_API_KEY`, or `ant auth login` then `CLAUDE_PROVIDER_ENABLED=1` | Models: Claude Opus 5.5 (default), Sonnet 5.5, Haiku 5.5. `CLAUDE_MODEL` sets the default. Requests use server-side refusal fallbacks (`fallbacks: "default"`), so a declined request is retried on a fallback model chosen by the API. |
-| Codex | `@openai/codex-sdk` (drives the Codex CLI) | `OPENAI_API_KEY` / `CODEX_API_KEY`, or `codex login` then `CODEX_PROVIDER_ENABLED=1` | Runs read-only in `CODEX_WORKDIR` (default: the current directory). `CODEX_MODELS` and `CODEX_MODEL` set the model list and the default. |
-| Mock | none | none | Canned output, for demos and tests. |
+| Claude | The Claude Code CLI in print mode (`claude -p --output-format stream-json`) | `claude auth login` with your Claude Pro or Max account | Models are Claude Code aliases (`opus` by default, `sonnet`, `haiku`) that follow the newest model on your plan; `CLAUDE_MODEL` sets the default. Agents get read-only tools (Read, Grep, Glob, WebSearch, WebFetch). `CLAUDE_CLI_PATH` and `CLAUDE_WORKDIR` are optional. |
+| Codex | `@openai/codex-sdk`, which drives the Codex CLI | `codex login` → "Sign in with ChatGPT" | Read-only sandbox in `CODEX_WORKDIR` (default: the current directory). `CODEX_MODELS` and `CODEX_MODEL` set the model list and the default; `CODEX_CLI_PATH` points at your own `codex`. |
+| Mock | nothing | nothing | Canned output, for demos and tests. |
 
-Set `SIMULATE_UNCONFIGURED=0` to make providers without credentials fail instead of simulating. Costs are estimated from each model's list price; simulated agents report no cost.
+How subscriptions are enforced:
+
+- The dashboard never reads an API key. Before starting a CLI it removes `ANTHROPIC_API_KEY`, `ANTHROPIC_AUTH_TOKEN`, `OPENAI_API_KEY`, `CODEX_API_KEY` and the base-URL overrides from its environment, so the CLI falls back to its own subscription login.
+- `claude auth status` and `codex login status` are checked at start-up, every minute, and when you press **Check sign-in** in the Providers tab, which shows the CLI version, whether you are signed in, and the plan. A CLI signed in with an API key instead of a subscription is reported and not used.
+- Runs show tokens, not dollars: usage counts against your plan's limits.
+
+Set `SIMULATE_UNCONFIGURED=0` to make providers that are not signed in fail instead of simulating.
 
 ### Dashboard scripts
 
@@ -168,7 +181,7 @@ Set `SIMULATE_UNCONFIGURED=0` to make providers without credentials fail instead
 | `npm run dashboard` | API (with reload) and Vite dev server together |
 | `npm run dashboard:api` | Only the API, on `PORT` (default 4174) |
 | `npm run dashboard:start` | Production: build, then serve the UI and the API from one port |
-| `npm run test:dashboard` | CQRS tests: the full flow, rule violations, failure and retry, stopping, rebuilding read models from the log |
+| `npm run test:dashboard` | CQRS tests (the full flow, rule violations, failure and retry, stopping, rebuilding read models from the log) and the Claude CLI provider against a stand-in CLI, including that no API key reaches it |
 | `npm run typecheck` | TypeScript check for the server and the dashboard |
 
 ## Development workflow
